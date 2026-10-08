@@ -135,7 +135,7 @@ export const captureOne = async (input: CaptureInput, { onProgress }: SaveOption
           : userText || extracted.slice(0, 280) || imageDesc || ""),
       content_type:
         input.kind === "image"
-          ? extracted.split(/\s+/).length > 12 ? "screenshot" : "screenshot"
+          ? "screenshot"
           : refineContentType(r ?? ({} as EnrichResult), combinedText),
       sentiment: r?.sentiment || "neutral",
       language: r?.language || "en",
