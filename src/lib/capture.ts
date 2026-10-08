@@ -1,6 +1,8 @@
 import { analyzeImage } from "./imageAnalysis";
 import { createItem, enrich, uploadImage } from "./api";
 import { detectPlatformFromUrl } from "./platforms";
+import { metaOEmbed, type MetaOEmbed } from "./meta";
+import { canonicalKey, type DuplicateIndex } from "./dedupe";
 import type { EnrichResult, StashItem } from "./types";
 
 export type CaptureInput =
@@ -8,7 +10,15 @@ export type CaptureInput =
   | { id: string; kind: "image"; file: File; text?: string }
   | { id: string; kind: "note"; text: string };
 
-export type CaptureStage = "queued" | "uploading" | "reading" | "enriching" | "saving" | "done" | "error";
+export type CaptureStage =
+  | "queued"
+  | "uploading"
+  | "reading"
+  | "enriching"
+  | "saving"
+  | "done"
+  | "duplicate"
+  | "error";
 
 export interface CaptureProgress {
   stage: CaptureStage;
@@ -16,9 +26,13 @@ export interface CaptureProgress {
   label: string;
   error?: string;
   item?: StashItem;
+  /** set when the stage is "duplicate": the item that was already in the library */
+  existing?: StashItem;
 }
 
 const URL_RX = /(https?:\/\/[^\s<>"')]+|(?:www\.)[^\s<>"')]+|(?:[a-z0-9-]+\.)+(?:com|org|net|io|co|ai|dev|app|me|tv|ly|so|to|xyz)\/[^\s<>"')]*)/gi;
+
+const trimUrl = (u: string) => u.replace(/[.,;:!?)\]]+$/, "");
 
 /** Split pasted text into any number of link / note inputs. */
 export const parsePasted = (raw: string): Array<{ kind: "link" | "note"; value: string; extra?: string }> => {
@@ -28,18 +42,35 @@ export const parsePasted = (raw: string): Array<{ kind: "link" | "note"; value: 
   const allLinks = lines.every((l) => /^(https?:\/\/|www\.)\S+$/i.test(l));
   if (allLinks) return lines.map((l) => ({ kind: "link" as const, value: l }));
 
-  const urls = text.match(URL_RX);
-  if (urls && urls.length === 1) {
+  const urls = (text.match(URL_RX) ?? []).map(trimUrl);
+  if (urls.length === 1) {
     const url = urls[0];
     const rest = text.replace(url, "").trim();
     return [{ kind: "link", value: url, extra: rest || undefined }];
   }
-  if (urls && urls.length > 1) {
-    // Several URLs mixed with text: one item per URL, text attached to the first
+  if (urls.length > 1) {
     const rest = text.replace(URL_RX, " ").replace(/\s+/g, " ").trim();
     return urls.map((u, i) => ({ kind: "link" as const, value: u, extra: i === 0 && rest ? rest : undefined }));
   }
   return [{ kind: "note", value: text }];
+};
+
+/**
+ * Bulk import: pull every link out of a blob of text (a browser export, a
+ * spreadsheet column, a chat log, CSV, Markdown). Order is kept, repeats inside
+ * the blob are removed, and trailing punctuation is trimmed.
+ */
+export const extractLinks = (raw: string): string[] => {
+  const found = (raw.match(URL_RX) ?? []).map(trimUrl).filter((u) => u.length > 6);
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const u of found) {
+    const k = canonicalKey(u) ?? u.toLowerCase();
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(/^https?:\/\//i.test(u) ? u : `https://${u}`);
+  }
+  return out;
 };
 
 const normaliseUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : `https://${u}`);
@@ -47,12 +78,24 @@ const normaliseUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : `https://${u}
 const cleanEntities = (list: string[] | undefined): string[] =>
   [...new Set((list ?? []).filter((e) => {
     const name = e.includes(":") ? e.split(":").slice(1).join(":") : e;
-    // drop generic capitalised words that are not real entities
     return name.length > 2 && !/^(Video|Official|Image|Photo|Post|Link|Page|Home|Read|More|Click|Today|Subscribe)$/i.test(name);
   }))].slice(0, 12);
 
 const cleanTopics = (list: string[] | undefined): string[] =>
   [...new Set((list ?? []).map((t) => t.replace(/[.,;:!?]+$/g, "").trim()).filter((t) => t.length > 2))].slice(0, 8);
+
+const uniq = (list: string[]): string[] => {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const v of list) {
+    const k = v.toLowerCase();
+    if (v && !seen.has(k)) {
+      seen.add(k);
+      out.push(v);
+    }
+  }
+  return out;
+};
 
 /** Opinion-style language outranks product keywords picked up from a subject. */
 const refineContentType = (r: EnrichResult, text: string): string => {
@@ -63,13 +106,74 @@ const refineContentType = (r: EnrichResult, text: string): string => {
 
 export interface SaveOptions {
   onProgress: (p: CaptureProgress) => void;
+  /** Items already saved. When given, a link that matches one is not saved again. */
+  known?: DuplicateIndex;
+  /** Save even when the link is already in the library. */
+  allowDuplicates?: boolean;
 }
 
+const EMPTY_ENRICH: EnrichResult = {
+  platform: "instagram",
+  author: "",
+  posted_at: null,
+  title: "",
+  thumbnail_url: "",
+  embed_html: "",
+  preview_status: "limited",
+  summary: "",
+  topics: [],
+  entities: [],
+  hashtags: [],
+  content_type: "social post",
+  sentiment: "neutral",
+  language: "en",
+  suggested_tags: [],
+  notes: [],
+  page_text: "",
+};
+
+/**
+ * Merge Instagram's own data (oEmbed embed + caption) into the generic enrich
+ * result. Caption hashtags, @mentions and topics are the most reliable signal
+ * on Instagram, so they are added in front of the generic ones.
+ */
+const mergeInstagram = (r: EnrichResult | null, ig: MetaOEmbed | null): EnrichResult | null => {
+  if (!ig || !ig.ok) return r;
+  const base: EnrichResult = r ?? EMPTY_ENRICH;
+
+  const hashtags = uniq([...(ig.hashtags ?? []), ...(base.hashtags ?? [])]);
+  const mentions = (ig.mentions ?? []).map((m) => `person:${m}`);
+  const author = base.author || ig.handle || ig.author;
+  const display = ig.handle && ig.author && !author.includes(ig.handle) ? `${ig.author} (${ig.handle})` : author;
+  const genericTitle = !base.title || /^Instagram (post|reel)/i.test(base.title);
+  const genericSummary = !base.summary || /^Instagram (post|reel)/i.test(base.summary);
+  return {
+    ...base,
+    author: display || author,
+    title: genericTitle ? ig.title || base.title : base.title,
+    summary: genericSummary ? ig.caption?.slice(0, 400) || base.summary : base.summary,
+    thumbnail_url: base.thumbnail_url || ig.thumbnail_url,
+    embed_html: ig.html || base.embed_html,
+    hashtags,
+    entities: uniq([...(base.entities ?? []), ...mentions]),
+    topics: uniq([...(ig.topics ?? []), ...(base.topics ?? [])]).slice(0, 8),
+    suggested_tags: uniq([...hashtags.slice(0, 3).map((h) => h.toLowerCase()), ...(base.suggested_tags ?? [])]).slice(0, 8),
+  };
+};
+
 /** Runs the whole capture pipeline for one input and stores the item. */
-export const captureOne = async (input: CaptureInput, { onProgress }: SaveOptions): Promise<StashItem> => {
+export const captureOne = async (input: CaptureInput, { onProgress, known, allowDuplicates }: SaveOptions): Promise<StashItem> => {
   const emit = (stage: CaptureStage, pct: number, label: string) => onProgress({ stage, pct, label });
 
   try {
+    if (input.kind === "link" && known && !allowDuplicates) {
+      const existing = known.find(input.url);
+      if (existing) {
+        onProgress({ stage: "duplicate", pct: 100, label: "Already in your library", existing, item: existing });
+        return existing;
+      }
+    }
+
     let imageUrl: string | null = null;
     let imagePath: string | null = null;
     let extracted = "";
@@ -91,20 +195,18 @@ export const captureOne = async (input: CaptureInput, { onProgress }: SaveOption
     emit("enriching", 72, input.kind === "link" ? "Fetching preview and generating metadata" : "Generating metadata");
 
     const url = input.kind === "link" ? normaliseUrl(input.url) : undefined;
-    const userText = input.kind === "note" ? input.text : input.text;
+    const userText = input.text;
+    const isInstagram = !!url && detectPlatformFromUrl(url) === "instagram";
 
-    let r: EnrichResult | null = null;
-    try {
-      r = await enrich({
-        url,
-        text: userText,
-        kind: input.kind,
-        extracted_text: extracted,
-        image_description: imageDesc,
-      });
-    } catch (err) {
-      console.warn("[StashSense] enrich failed, saving with basics only", err);
-    }
+    const [enrichRes, igRes] = await Promise.allSettled([
+      enrich({ url, text: userText, kind: input.kind, extracted_text: extracted, image_description: imageDesc }),
+      isInstagram && url ? metaOEmbed(url) : Promise.resolve(null),
+    ]);
+
+    let r: EnrichResult | null = enrichRes.status === "fulfilled" ? enrichRes.value : null;
+    if (enrichRes.status === "rejected") console.warn("[StashSense] enrich failed, saving with basics only", enrichRes.reason);
+    const ig = igRes.status === "fulfilled" ? igRes.value : null;
+    r = mergeInstagram(r, ig);
 
     emit("saving", 90, "Saving");
 
@@ -119,7 +221,8 @@ export const captureOne = async (input: CaptureInput, { onProgress }: SaveOption
         ? input.text.split(/\n/)[0].slice(0, 90)
         : input.url;
 
-    const loginNeeded = r?.notes?.includes("login-required") && !r?.title;
+    const igLimited = isInstagram && !!ig && (!ig.caption || ig.login_required);
+    const loginNeeded = (r?.notes?.includes("login-required") && !r?.title) || (isInstagram && igLimited && !userText);
 
     const item = await createItem({
       kind: input.kind,

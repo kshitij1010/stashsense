@@ -1,0 +1,268 @@
+import { analyzeImage } from "./imageAnalysis";
+import { createItem, enrich, uploadImage } from "./api";
+import { detectPlatformFromUrl } from "./platforms";
+import { metaOEmbed, type MetaOEmbed } from "./meta";
+import { canonicalKey, type DuplicateIndex } from "./dedupe";
+import type { EnrichResult, StashItem } from "./types";
+
+export type CaptureInput =
+  | { id: string; kind: "link"; url: string; text?: string }
+  | { id: string; kind: "image"; file: File; text?: string }
+  | { id: string; kind: "note"; text: string };
+
+export type CaptureStage =
+  | "queued"
+  | "uploading"
+  | "reading"
+  | "enriching"
+  | "saving"
+  | "done"
+  | "duplicate"
+  | "error";
+
+export interface CaptureProgress {
+  stage: CaptureStage;
+  pct: number;
+  label: string;
+  error?: string;
+  item?: StashItem;
+  /** set when the stage is "duplicate": the item that was already in the library */
+  existing?: StashItem;
+}
+
+const URL_RX = /(https?:\/\/[^\s<>"')]+|(?:www\.)[^\s<>"')]+|(?:[a-z0-9-]+\.)+(?:com|org|net|io|co|ai|dev|app|me|tv|ly|so|to|xyz)\/[^\s<>"')]*)/gi;
+
+const trimUrl = (u: string) => u.replace(/[.,;:!?)\]]+$/, "");
+
+/** Split pasted text into any number of link / note inputs. */
+export const parsePasted = (raw: string): Array<{ kind: "link" | "note"; value: string; extra?: string }> => {
+  const text = raw.trim();
+  if (!text) return [];
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const allLinks = lines.every((l) => /^(https?:\/\/|www\.)\S+$/i.test(l));
+  if (allLinks) return lines.map((l) => ({ kind: "link" as const, value: l }));
+
+  const urls = (text.match(URL_RX) ?? []).map(trimUrl);
+  if (urls.length === 1) {
+    const url = urls[0];
+    const rest = text.replace(url, "").trim();
+    return [{ kind: "link", value: url, extra: rest || undefined }];
+  }
+  if (urls.length > 1) {
+    const rest = text.replace(URL_RX, " ").replace(/\s+/g, " ").trim();
+    return urls.map((u, i) => ({ kind: "link" as const, value: u, extra: i === 0 && rest ? rest : undefined }));
+  }
+  return [{ kind: "note", value: text }];
+};
+
+/**
+ * Bulk import: pull every link out of a blob of text (a browser export, a
+ * spreadsheet column, a chat log, CSV, Markdown). Order is kept, repeats inside
+ * the blob are removed, and trailing punctuation is trimmed.
+ */
+export const extractLinks = (raw: string): string[] => {
+  const found = (raw.match(URL_RX) ?? []).map(trimUrl).filter((u) => u.length > 6);
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const u of found) {
+    const k = canonicalKey(u) ?? u.toLowerCase();
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(/^https?:\/\//i.test(u) ? u : `https://${u}`);
+  }
+  return out;
+};
+
+const normaliseUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : `https://${u}`);
+
+const cleanEntities = (list: string[] | undefined): string[] =>
+  [...new Set((list ?? []).filter((e) => {
+    const name = e.includes(":") ? e.split(":").slice(1).join(":") : e;
+    return name.length > 2 && !/^(Video|Official|Image|Photo|Post|Link|Page|Home|Read|More|Click|Today|Subscribe)$/i.test(name);
+  }))].slice(0, 12);
+
+const cleanTopics = (list: string[] | undefined): string[] =>
+  [...new Set((list ?? []).map((t) => t.replace(/[.,;:!?]+$/g, "").trim()).filter((t) => t.length > 2))].slice(0, 8);
+
+const uniq = (list: string[]): string[] => {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const v of list) {
+    const k = v.toLowerCase();
+    if (v && !seen.has(k)) {
+      seen.add(k);
+      out.push(v);
+    }
+  }
+  return out;
+};
+
+/** Opinion-style language outranks product keywords picked up from a subject. */
+const refineContentType = (r: EnrichResult, text: string): string => {
+  const low = text.toLowerCase();
+  if (/\b(unpopular opinion|hot take|i think|i believe|my take|in my opinion)\b/.test(low)) return "opinion";
+  return r.content_type || "article";
+};
+
+export interface SaveOptions {
+  onProgress: (p: CaptureProgress) => void;
+  /** Items already saved. When given, a link that matches one is not saved again. */
+  known?: DuplicateIndex;
+  /** Save even when the link is already in the library. */
+  allowDuplicates?: boolean;
+}
+
+/**
+ * Merge Instagram's own data (oEmbed embed + caption) into the generic enrich
+ * result. Caption hashtags, @mentions and topics are the most reliable signal
+ * on Instagram, so they are added in front of the generic ones.
+ */
+const mergeInstagram = (r: EnrichResult | null, ig: MetaOEmbed | null): EnrichResult | null => {
+  if (!ig || !ig.ok) return r;
+  const base: EnrichResult = r ?? ({
+    platform: "instagram",
+    author: "",
+    posted_at: null,
+    title: "",
+    thumbnail_url: "",
+    embed_html: "",
+    preview_status: "limited",
+    summary: "",
+    topics: [],
+    entities: [],
+    hashtags: [],
+    content_type: "social post",
+    sentiment: "neutral",
+    language: "en",
+    suggested_tags: [],
+    notes: [],
+  } as unknown as EnrichResult);
+
+  const hashtags = uniq([...(ig.hashtags ?? []), ...(base.hashtags ?? [])]);
+  const mentions = (ig.mentions ?? []).map((m) => `person:${m}`);
+  const author = base.author || ig.handle || ig.author;
+  const handleNote = ig.handle && ig.author && !author.includes(ig.handle) ? `${ig.author} (${ig.handle})` : author;
+  const hasTitle = base.title && !/^Instagram (post|reel)/i.test(base.title);
+  return {
+    ...base,
+    author: handleNote || author,
+    title: hasTitle ? base.title : ig.title || base.title,
+    summary: base.summary && !/^Instagram (post|reel)/i.test(base.summary) ? base.summary : ig.caption?.slice(0, 400) || base.summary,
+    thumbnail_url: base.thumbnail_url || ig.thumbnail_url,
+    embed_html: ig.html || base.embed_html,
+    hashtags,
+    entities: uniq([...(base.entities ?? []), ...mentions]),
+    topics: uniq([...(ig.topics ?? []), ...(base.topics ?? [])]).slice(0, 8),
+    suggested_tags: uniq([...hashtags.slice(0, 3).map((h) => h.toLowerCase()), ...(base.suggested_tags ?? [])]).slice(0, 8),
+    notes: base.notes ?? [],
+  };
+};
+
+/** Runs the whole capture pipeline for one input and stores the item. */
+export const captureOne = async (input: CaptureInput, { onProgress, known, allowDuplicates }: SaveOptions): Promise<StashItem> => {
+  const emit = (stage: CaptureStage, pct: number, label: string) => onProgress({ stage, pct, label });
+
+  try {
+    if (input.kind === "link" && known && !allowDuplicates) {
+      const existing = known.find(input.url);
+      if (existing) {
+        onProgress({ stage: "duplicate", pct: 100, label: "Already in your library", existing, item: existing });
+        return existing;
+      }
+    }
+
+    let imageUrl: string | null = null;
+    let imagePath: string | null = null;
+    let extracted = "";
+    let imageDesc = "";
+
+    if (input.kind === "image") {
+      emit("reading", 5, "Reading the image");
+      const analysis = await analyzeImage(input.file, (pct, phase) =>
+        emit("reading", Math.min(60, Math.round(pct * 0.6)), phase)
+      );
+      extracted = analysis.text;
+      imageDesc = analysis.description;
+      emit("uploading", 62, "Uploading to your library");
+      const up = await uploadImage(input.file);
+      imageUrl = up.url;
+      imagePath = up.path;
+    }
+
+    emit("enriching", 72, input.kind === "link" ? "Fetching preview and generating metadata" : "Generating metadata");
+
+    const url = input.kind === "link" ? normaliseUrl(input.url) : undefined;
+    const userText = input.kind === "note" ? input.text : input.text;
+    const isInstagram = !!url && detectPlatformFromUrl(url) === "instagram";
+
+    const [enrichRes, igRes] = await Promise.allSettled([
+      enrich({ url, text: userText, kind: input.kind, extracted_text: extracted, image_description: imageDesc }),
+      isInstagram && url ? metaOEmbed(url) : Promise.resolve(null),
+    ]);
+
+    let r: EnrichResult | null = enrichRes.status === "fulfilled" ? enrichRes.value : null;
+    if (enrichRes.status === "rejected") console.warn("[StashSense] enrich failed, saving with basics only", enrichRes.reason);
+    const ig = igRes.status === "fulfilled" ? igRes.value : null;
+    r = mergeInstagram(r, ig);
+
+    emit("saving", 90, "Saving");
+
+    const platform =
+      input.kind === "link" ? r?.platform ?? detectPlatformFromUrl(input.url) : input.kind === "image" ? "image" : "note";
+
+    const combinedText = [r?.title, r?.summary, userText, extracted].filter(Boolean).join(" ");
+    const fallbackTitle =
+      input.kind === "image"
+        ? (extracted.split("\n")[0]?.slice(0, 90) || input.file.name.replace(/\.[^.]+$/, ""))
+        : input.kind === "note"
+        ? input.text.split(/\n/)[0].slice(0, 90)
+        : input.url;
+
+    const igLimited = isInstagram && !!ig && (!ig.caption || ig.login_required);
+    const loginNeeded = (r?.notes?.includes("login-required") && !r?.title) || (isInstagram && igLimited && !userText);
+
+    const item = await createItem({
+      kind: input.kind,
+      url: url ?? null,
+      platform,
+      author: r?.author || null,
+      posted_at: r?.posted_at || null,
+      title: (r?.title && !/^Untitled/.test(r.title) ? r.title : fallbackTitle) || "Untitled",
+      summary:
+        r?.summary ||
+        (loginNeeded
+          ? "This post needs a login, so only the public preview was saved. Add your own notes to make it easier to find."
+          : userText || extracted.slice(0, 280) || imageDesc || ""),
+      content_type:
+        input.kind === "image"
+          ? "screenshot"
+          : refineContentType(r ?? ({} as EnrichResult), combinedText),
+      sentiment: r?.sentiment || "neutral",
+      language: r?.language || "en",
+      thumbnail_url: r?.thumbnail_url || null,
+      image_path: imagePath,
+      image_url: imageUrl,
+      embed_html: r?.embed_html || null,
+      extracted_text: extracted || null,
+      image_description: imageDesc || null,
+      user_text: userText || null,
+      notes: "",
+      topics: cleanTopics(r?.topics),
+      entities: cleanEntities(r?.entities),
+      hashtags: r?.hashtags ?? [],
+      tags: [],
+      suggested_tags: (r?.suggested_tags ?? []).slice(0, 8),
+      is_favorite: false,
+      is_archived: false,
+      enrich_status: r ? (loginNeeded ? "limited" : "complete") : "basic",
+    });
+
+    emit("done", 100, "Saved");
+    onProgress({ stage: "done", pct: 100, label: "Saved", item });
+    return item;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Could not save this item";
+    onProgress({ stage: "error", pct: 0, label: "Failed", error: message });
+    throw err;
+  }
+};

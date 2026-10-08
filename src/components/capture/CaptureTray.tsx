@@ -13,9 +13,13 @@ import { useLibrary } from "../../contexts/library";
 export const CaptureTray: React.FC = () => {
   const { queue, clearQueue, quickAddOpen } = useLibrary();
   if (quickAddOpen || queue.length === 0) return null;
-  const active = queue.filter((q) => q.progress.stage !== "done" && q.progress.stage !== "error");
+  const active = queue.filter(
+    (q) => q.progress.stage !== "done" && q.progress.stage !== "error" && q.progress.stage !== "duplicate"
+  );
   const done = queue.filter((q) => q.progress.stage === "done").length;
+  const dupes = queue.filter((q) => q.progress.stage === "duplicate").length;
   const failed = queue.filter((q) => q.progress.stage === "error");
+  const dupeNote = dupes > 0 ? `, ${dupes} already saved` : "";
 
   return (
     <Paper
@@ -45,8 +49,10 @@ export const CaptureTray: React.FC = () => {
           {active.length > 0
             ? `Stashing ${active.length} ${active.length === 1 ? "item" : "items"}...`
             : failed.length
-            ? `${done} saved, ${failed.length} failed`
-            : `${done} ${done === 1 ? "item" : "items"} saved`}
+            ? `${done} saved${dupeNote}, ${failed.length} failed`
+            : done === 0 && dupes > 0
+            ? `Already in your library${dupes > 1 ? ` (${dupes})` : ""}`
+            : `${done} ${done === 1 ? "item" : "items"} saved${dupeNote}`}
         </Typography>
         {active.length === 0 && (
           <IconButton size="small" onClick={clearQueue} aria-label="Dismiss">

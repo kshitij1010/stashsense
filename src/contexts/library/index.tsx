@@ -21,6 +21,7 @@ import {
   updateItem as apiUpdateItem,
 } from "../../lib/api";
 import { captureOne, type CaptureInput, type CaptureProgress } from "../../lib/capture";
+import { buildDuplicateIndex, type DuplicateIndex } from "../../lib/dedupe";
 import { buildIndex, type SearchIndex } from "../../lib/semantic";
 import type { ItemCollectionLink, StashCollection, StashItem } from "../../lib/types";
 
@@ -38,13 +39,15 @@ interface LibraryContextValue {
   loading: boolean;
   error: string | null;
   index: SearchIndex;
+  /** Canonical-URL lookup used to stop the same link being saved twice */
+  duplicates: DuplicateIndex;
   queue: QueueEntry[];
   quickAddOpen: boolean;
   quickAddSeed: string;
   openQuickAdd: (seed?: string) => void;
   closeQuickAdd: () => void;
   refresh: () => Promise<void>;
-  capture: (inputs: CaptureInput[]) => Promise<StashItem[]>;
+  capture: (inputs: CaptureInput[], opts?: { allowDuplicates?: boolean }) => Promise<StashItem[]>;
   clearQueue: () => void;
   patchItem: (id: string, values: Partial<StashItem>) => Promise<void>;
   removeItem: (id: string) => Promise<void>;
@@ -137,6 +140,12 @@ export const LibraryProvider: React.FC<PropsWithChildren> = ({ children }) => {
   }, [refresh]);
 
   const index = useMemo(() => buildIndex(items), [items]);
+  const duplicates = useMemo(() => buildDuplicateIndex(items), [items]);
+  // Mutable mirror so a batch sees links saved earlier in the same batch.
+  const dupRef = useRef<DuplicateIndex>(duplicates);
+  useEffect(() => {
+    dupRef.current = duplicates;
+  }, [duplicates]);
 
   const openQuickAdd = useCallback((seed = "") => {
     setQuickAddSeed(seed);
@@ -149,7 +158,7 @@ export const LibraryProvider: React.FC<PropsWithChildren> = ({ children }) => {
     i.kind === "image" ? i.file.name :
     i.text.slice(0, 60);
 
-  const capture = useCallback(async (inputs: CaptureInput[]) => {
+  const capture = useCallback(async (inputs: CaptureInput[], opts: { allowDuplicates?: boolean } = {}) => {
     setQueue((q) => [
       ...q,
       ...inputs.map<QueueEntry>((i) => ({
@@ -167,12 +176,25 @@ export const LibraryProvider: React.FC<PropsWithChildren> = ({ children }) => {
       while (cursor < inputs.length) {
         const input = inputs[cursor++];
         try {
+          let wasDuplicate = false;
           const item = await captureOne(input, {
-            onProgress: (progress) =>
-              setQueue((q) => q.map((e) => (e.id === input.id ? { ...e, progress } : e))),
+            known: dupRef.current,
+            allowDuplicates: opts.allowDuplicates,
+            onProgress: (progress) => {
+              if (progress.stage === "duplicate") wasDuplicate = true;
+              setQueue((q) => q.map((e) => (e.id === input.id ? { ...e, progress } : e)));
+            },
           });
           saved.push(item);
-          if (mounted.current) setItems((prev) => [item, ...prev]);
+          if (!wasDuplicate) {
+            // register immediately so a later link in this batch is checked against it
+            const k = item.url;
+            if (k) {
+              const next = buildDuplicateIndex([item, ...Array.from(dupRef.current.byKey.values())]);
+              dupRef.current = next;
+            }
+            if (mounted.current) setItems((prev) => [item, ...prev]);
+          }
         } catch {
           /* progress already marked as error */
         }
@@ -183,7 +205,9 @@ export const LibraryProvider: React.FC<PropsWithChildren> = ({ children }) => {
   }, []);
 
   const clearQueue = useCallback(() => {
-    setQueue((q) => q.filter((e) => e.progress.stage !== "done" && e.progress.stage !== "error"));
+    setQueue((q) =>
+      q.filter((e) => e.progress.stage !== "done" && e.progress.stage !== "error" && e.progress.stage !== "duplicate")
+    );
   }, []);
 
   const patchItem = useCallback(async (id: string, values: Partial<StashItem>) => {
@@ -255,6 +279,7 @@ export const LibraryProvider: React.FC<PropsWithChildren> = ({ children }) => {
     loading,
     error,
     index,
+    duplicates,
     queue,
     quickAddOpen,
     quickAddSeed,

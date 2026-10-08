@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
 import { useNavigate } from "react-router";
-import { AlertCircle, CheckCircle2, FileText, ImagePlus, Link2, Sparkles, X } from "lucide-react";
+import { AlertCircle, CheckCircle2, Copy, FileText, ImagePlus, Link2, Sparkles, X } from "lucide-react";
 import { useLibrary } from "../../contexts/library";
 import { parsePasted, type CaptureInput } from "../../lib/capture";
 import { PlatformBadge } from "../ui/PlatformBadge";
@@ -32,7 +32,7 @@ const draftsFromText = (raw: string): Draft[] =>
   parsePasted(raw).map((p) => ({ id: uid(), kind: p.kind, value: p.value, extra: p.extra }));
 
 export const QuickAddDialog: React.FC = () => {
-  const { quickAddOpen, quickAddSeed, closeQuickAdd, capture, queue, clearQueue } = useLibrary();
+  const { quickAddOpen, quickAddSeed, closeQuickAdd, capture, queue, clearQueue, duplicates } = useLibrary();
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const navigate = useNavigate();
@@ -97,13 +97,22 @@ export const QuickAddDialog: React.FC = () => {
         ? { id: d.id, kind: "link", url: d.value, text: d.extra }
         : { id: d.id, kind: "note", text: d.value }
     );
+    // ids of items that already existed before this run, so a re-pasted link
+    // shows the "already saved" card instead of jumping to the item
+    const dupeIds = new Set<string>();
+    for (const i of inputs) {
+      if (i.kind !== "link") continue;
+      const hit = duplicates.find(i.url);
+      if (hit) dupeIds.add(hit.id);
+    }
     setRunning(true);
     setRunIds(inputs.map((i) => i.id));
     const saved = await capture(inputs);
     setRunning(false);
     setText("");
     setDrafts([]);
-    if (saved.length === 1 && inputs.length === 1) {
+    const dupeOnly = inputs.length === 1 && saved.length === 1 && !!saved[0].id && dupeIds.has(saved[0].id);
+    if (saved.length === 1 && inputs.length === 1 && !dupeOnly) {
       closeQuickAdd();
       navigate(`/item/${saved[0].id}`);
     }
@@ -275,19 +284,45 @@ export const QuickAddDialog: React.FC = () => {
         {runIds.length > 0 && (
           <Box sx={{ display: "flex", flexDirection: "column", gap: 1.3 }}>
             {runQueue.map((q) => {
-              const done = q.progress.stage === "done";
+              const dupe = q.progress.stage === "duplicate";
+              const done = q.progress.stage === "done" || dupe;
               const err = q.progress.stage === "error";
+              const existing = q.progress.existing;
               return (
-                <Box key={q.id} sx={{ p: 1.4, border: 1, borderColor: err ? "error.main" : "divider", borderRadius: "12px" }}>
+                <Box key={q.id} sx={{ p: 1.4, border: 1, borderColor: err ? "error.main" : dupe ? "warning.main" : "divider", borderRadius: "12px" }}>
                   <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-                    {done ? <CheckCircle2 size={18} color="#16A34A" /> : err ? <AlertCircle size={18} color="#DC2626" /> : <Link2 size={18} />}
+                    {dupe ? (
+                      <Copy size={18} color="#D97706" />
+                    ) : done ? (
+                      <CheckCircle2 size={18} color="#16A34A" />
+                    ) : err ? (
+                      <AlertCircle size={18} color="#DC2626" />
+                    ) : (
+                      <Link2 size={18} />
+                    )}
                     <Typography sx={{ flex: 1, fontSize: 13.5, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       {q.label}
                     </Typography>
-                    <Typography variant="caption" color={err ? "error" : "text.secondary"}>
+                    <Typography variant="caption" color={err ? "error" : dupe ? "warning.main" : "text.secondary"}>
                       {err ? q.progress.error : q.progress.label}
                     </Typography>
                   </Box>
+                  {dupe && existing && (
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 0.8, flexWrap: "wrap" }}>
+                      <Typography sx={{ fontSize: 12.5, color: "text.secondary", flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        Saved as "{existing.title || "Untitled"}"
+                      </Typography>
+                      <Button
+                        size="small"
+                        onClick={() => {
+                          closeQuickAdd();
+                          navigate(`/item/${existing.id}`);
+                        }}
+                      >
+                        Open it
+                      </Button>
+                    </Box>
+                  )}
                   {!done && !err && (
                     <LinearProgress variant="determinate" value={q.progress.pct} sx={{ mt: 1, height: 6, borderRadius: 3 }} />
                   )}
