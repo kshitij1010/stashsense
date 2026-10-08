@@ -1,5 +1,3 @@
-import { LoginRedirect } from "../../components/auth/LoginRedirect";
+import { StashSignIn } from "../../components/auth/StashSignIn";
 
-export const Login = () => {
-  return <LoginRedirect />;
-};
+export const Login = () => <StashSignIn />;

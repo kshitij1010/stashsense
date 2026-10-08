@@ -5,7 +5,7 @@ import React, {
   useEffect,
   useState,
 } from "react";
-import { lightThemeOptions, darkThemeOptions } from "../../../themeOptions";
+import { stashLightTheme, stashDarkTheme } from "../../theme/stashTheme";
 
 type ColorModeContextType = {
   mode: string;
@@ -16,48 +16,34 @@ export const ColorModeContext = createContext<ColorModeContextType>(
   {} as ColorModeContextType
 );
 
+/** Light is the default; dark is opt-in via the header toggle. */
 export const ColorModeContextProvider: React.FC<PropsWithChildren> = ({
   children,
 }) => {
-  const colorModeFromLocalStorage = localStorage.getItem("colorMode");
-  const isSystemPreferenceDark = window?.matchMedia(
-    "(prefers-color-scheme: dark)"
-  ).matches;
-
-  const systemPreference = isSystemPreferenceDark ? "dark" : "light";
-  const [mode, setMode] = useState(
-    colorModeFromLocalStorage || systemPreference
-  );
+  const stored = localStorage.getItem("stashsense-color-mode");
+  const [mode, setMode] = useState<string>(stored === "dark" ? "dark" : "light");
 
   useEffect(() => {
-    window.localStorage.setItem("colorMode", mode);
+    window.localStorage.setItem("stashsense-color-mode", mode);
+    document.documentElement.setAttribute("data-theme", mode);
   }, [mode]);
 
   const setColorMode = (newMode?: "light" | "dark") => {
     if (newMode) {
-      // Set specific mode
       setMode(newMode);
     } else {
-      // Toggle mode
-      setMode((prevMode) => prevMode === "light" ? "dark" : "light");
+      setMode((prev) => (prev === "light" ? "dark" : "light"));
     }
   };
 
   const theme = React.useMemo(
-    () => createTheme(mode === "light" ? lightThemeOptions : darkThemeOptions),
+    () => createTheme(mode === "light" ? stashLightTheme : stashDarkTheme),
     [mode]
   );
 
   return (
-    <ColorModeContext.Provider
-      value={{
-        setMode: setColorMode,
-        mode,
-      }}
-    >
-      <ThemeProvider theme={theme}>
-        {children}
-      </ThemeProvider>
+    <ColorModeContext.Provider value={{ setMode: setColorMode, mode }}>
+      <ThemeProvider theme={theme}>{children}</ThemeProvider>
     </ColorModeContext.Provider>
   );
 };

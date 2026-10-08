@@ -1,181 +1,108 @@
 import { Authenticated, Refine } from "@refinedev/core";
-import { DevtoolsPanel, DevtoolsProvider } from "@refinedev/devtools";
-import { RefineKbar, RefineKbarProvider } from "@refinedev/kbar";
-
-import {
-  ErrorComponent,
-  RefineSnackbarProvider,
-  ThemedLayout,
-  useNotificationProvider,
-} from "@refinedev/mui";
-import Navkit from '@taruvi/navkit';
-import Box from "@mui/material/Box";
+import { RefineKbarProvider } from "@refinedev/kbar";
+import { RefineSnackbarProvider, useNotificationProvider } from "@refinedev/mui";
 import CssBaseline from "@mui/material/CssBaseline";
-import GlobalStyles from "@mui/material/GlobalStyles";
 import routerProvider, { DocumentTitleHandler } from "@refinedev/react-router";
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router";
-import { taruviClient } from "./taruviClient";
 import {
   taruviDataProvider,
   taruviAuthProvider,
   taruviStorageProvider,
   taruviAppProvider,
   taruviUserProvider,
-  // taruviAccessControlProvider, // Uncomment to enable Cerbos-based access control
 } from "./providers/refineProviders";
-import { CustomSider, ErrorBoundary, UnsavedChangesDialog } from "./components";
+import { ErrorBoundary } from "./components";
 import { LoginRedirect } from "./components/auth/LoginRedirect";
-import { ColorModeContextProvider, ColorModeContext } from "./contexts/color-mode";
-import {AppSettingsProvider, useAppSettings} from "./contexts/app-settings";
-import { useContext, useRef, useEffect } from "react";
-import { Home } from "./pages/home";
-import { Login } from "./pages/login";
 import { AuthCheckPending } from "./components/auth/AuthCheckPending";
-import { useNavkitProfileMenuItems } from "./navkit/useNavkitProfileMenuItems";
+import { ColorModeContextProvider } from "./contexts/color-mode";
+import { LibraryProvider } from "./contexts/library";
+import { AppShell } from "./components/layout/AppShell";
+import { StashGlobalStyles } from "./theme/globalStyles";
+import { Login } from "./pages/login";
+import { LibraryPage, FavoritesPage, ArchivePage } from "./pages/library";
+import { ItemPage } from "./pages/item";
+import { CollectionsPage, CollectionDetailPage } from "./pages/collections";
+import { DashboardPage } from "./pages/dashboard";
+import { EmptyState } from "./components/ui/EmptyState";
 
-const AppContent = () => {
-  const { setMode } = useContext(ColorModeContext);
-  const navRef = useRef<HTMLDivElement>(null);
-  const { settings } = useAppSettings();
-  const profileMenuItems = useNavkitProfileMenuItems();
+const NotFound = () => (
+  <EmptyState kind="no-results" title="Page not found" body="That page doesn't exist. Head back to your library." />
+);
 
-  useEffect(() => {
-    if (navRef.current) {
-      const height = navRef.current.offsetHeight;
-      document.documentElement.style.setProperty('--nav-height', `${height}px`);
-    }
-  }, []);
-
-  return (
-    <>
-      {/*
-        Navkit is rendered only for a signed-in user.
-        It fetches protected account settings as soon as it mounts, in an
-        un-awaited promise with no catch, so mounting it before there is a
-        session guarantees an unhandled rejection - which index.html's global
-        handler turns into a full-screen "Fatal Error" overlay covering the
-        sign-in form. The result was that an unauthenticated app (every fresh
-        preview) looked broken rather than asking the user to sign in.
-        The nav bar has nothing to show pre-auth anyway.
-      */}
-      {taruviClient.tokenClient.isAuthenticated() && (
-        <div
-          ref={navRef}
-          data-nav-container
-          style={{
-            position: 'sticky',
-            top: 0,
-            zIndex: 1300,
-            width: '100%',
-          }}
+const AppContent = () => (
+  <RefineSnackbarProvider>
+    <Refine
+      dataProvider={{
+        default: taruviDataProvider,
+        storage: taruviStorageProvider,
+        app: taruviAppProvider,
+        user: taruviUserProvider,
+      }}
+      notificationProvider={useNotificationProvider}
+      routerProvider={routerProvider}
+      authProvider={taruviAuthProvider}
+      resources={[
+        { name: "stash_items", list: "/", show: "/item/:id" },
+        { name: "stash_collections", list: "/collections", show: "/collections/:id" },
+        { name: "stash_item_collections" },
+      ]}
+      options={{
+        syncWithLocation: true,
+        warnWhenUnsavedChanges: false,
+        projectId: "obEpHJ-M7JimA-31GF1J",
+      }}
+    >
+      <Routes>
+        <Route
+          element={
+            <Authenticated key="login-route" fallback={<Outlet />} loading={<AuthCheckPending />}>
+              <Navigate to="/" replace />
+            </Authenticated>
+          }
         >
-          <Navkit
-            client={taruviClient}
-            getTheme={(theme) => setMode(theme)}
-            profileMenuItems={profileMenuItems}
-          />
-        </div>
-      )}
-      <RefineSnackbarProvider>
-            <DevtoolsProvider>
-              <Refine
-                dataProvider={{
-                  default: taruviDataProvider,
-                  storage: taruviStorageProvider,
-                  app: taruviAppProvider,
-                  user: taruviUserProvider,
-                }}
-                notificationProvider={useNotificationProvider}
-                routerProvider={routerProvider}
-                authProvider={taruviAuthProvider}
-                // accessControlProvider={taruviAccessControlProvider} // Uncomment to enable Cerbos-based access control
-                resources={[
-                  // Add your resources here
-                ]}
-                options={{
-                  syncWithLocation: true,
-                  warnWhenUnsavedChanges: true,
-                  projectId: "obEpHJ-M7JimA-31GF1J",
-                }}
-              >
-                <Routes>
-                  <Route
-                    element={
-                      <Authenticated
-                        key="login-route"
-                        fallback={<Outlet />}
-                        loading={<AuthCheckPending />}
-                      >
-                        <Navigate to="/" replace />
-                      </Authenticated>
-                    }
-                  >
-                    <Route path="/login" element={<Login />} />
-                  </Route>
-                  <Route
-                    element={
-                      <Authenticated
-                        key="authenticated-inner"
-                        fallback={<LoginRedirect />}
-                        loading={<AuthCheckPending />}
-                      >
-                        <ThemedLayout
-                          Header={() => null}
-                          Sider={CustomSider}
-                          initialSiderCollapsed={true}
-                          childrenBoxProps={{ sx: { p: 0 } }}
-                        >
-                          <Box sx={{ ml: { xs: 0, md: '72px' }, transition: 'margin-left 0.2s ease-in-out' }}>
-                            <ErrorBoundary>
-                              <Outlet />
-                            </ErrorBoundary>
-                          </Box>
-                        </ThemedLayout>
-                      </Authenticated>
-                    }
-                  >
-                    <Route index element={<Home />} />
-                    <Route path="*" element={<ErrorComponent />} />
-                  </Route>
-                </Routes>
+          <Route path="/login" element={<Login />} />
+        </Route>
 
-                <RefineKbar />
-                <UnsavedChangesDialog />
-                <DocumentTitleHandler handler={() => settings?.displayName || ""}/>
-              </Refine>
-              <DevtoolsPanel />
-            </DevtoolsProvider>
-          </RefineSnackbarProvider>
-    </>
-  );
-};
+        <Route
+          element={
+            <Authenticated key="authenticated-inner" fallback={<LoginRedirect />} loading={<AuthCheckPending />}>
+              {/* Library data is fetched only once a session exists */}
+              <LibraryProvider>
+                <AppShell />
+              </LibraryProvider>
+            </Authenticated>
+          }
+        >
+          <Route
+            index
+            element={
+              <ErrorBoundary>
+                <LibraryPage />
+              </ErrorBoundary>
+            }
+          />
+          <Route path="/favorites" element={<FavoritesPage />} />
+          <Route path="/archive" element={<ArchivePage />} />
+          <Route path="/collections" element={<CollectionsPage />} />
+          <Route path="/collections/:id" element={<CollectionDetailPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/item/:id" element={<ItemPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+      <DocumentTitleHandler handler={() => "StashSense"} />
+    </Refine>
+  </RefineSnackbarProvider>
+);
 
 function App() {
   return (
     <BrowserRouter>
       <RefineKbarProvider>
         <ColorModeContextProvider>
-          <AppSettingsProvider>
-            <CssBaseline />
-            <GlobalStyles
-              styles={{
-                html: { WebkitFontSmoothing: 'antialiased' },
-                body: { fontFamily: "'Open Sans', sans-serif" },
-                'h1, h2, h3, h4, h5, h6': { fontFamily: "'Quicksand', sans-serif" },
-                '*::-webkit-scrollbar': { width: 8, height: 8 },
-                '*::-webkit-scrollbar-track': { background: 'transparent' },
-                '*::-webkit-scrollbar-thumb': {
-                  background: 'rgba(0,0,0,0.18)',
-                  borderRadius: 8,
-                },
-                '*::-webkit-scrollbar-thumb:hover': { background: 'rgba(0,0,0,0.32)' },
-                '[data-theme="dark"] *::-webkit-scrollbar-thumb': {
-                  background: 'rgba(255,255,255,0.18)',
-                },
-              }}
-            />
-            <AppContent />
-          </AppSettingsProvider>
+          <CssBaseline />
+          <StashGlobalStyles />
+          <AppContent />
         </ColorModeContextProvider>
       </RefineKbarProvider>
     </BrowserRouter>
