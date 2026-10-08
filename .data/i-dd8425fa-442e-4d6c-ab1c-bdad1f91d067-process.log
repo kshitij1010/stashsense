@@ -137,3 +137,18 @@
 [2026-10-08T10:20:14.250Z] [stdout] 10:20:14 AM [vite] (client) hmr update /src/components/capture/CaptureToolsCard.tsx
 [2026-10-08T10:20:14.720Z] [stdout] 10:20:14 AM [vite] (client) hmr update /src/components/capture/CaptureToolsCard.tsx
 [2026-10-08T10:20:19.104Z] [monitor] [MONITOR] Health check warning: No output for 340s
+[2026-10-08T10:20:29.092Z] [monitor] [MONITOR] Health check warning: No output for 350s
+[2026-10-08T10:20:39.091Z] [monitor] [MONITOR] Health check warning: No output for 360s
+[2026-10-08T10:20:44.629Z] [monitor] [MONITOR] Health check warning: No output for 30s
+[2026-10-08T10:20:49.090Z] [monitor] [MONITOR] Health check warning: No output for 370s
+[2026-10-08T10:20:54.629Z] [monitor] [MONITOR] Health check warning: No output for 40s
+[2026-10-08T10:20:59.091Z] [monitor] [MONITOR] Health check warning: No output for 380s
+[2026-10-08T10:21:04.628Z] [monitor] [MONITOR] Health check warning: No output for 50s
+[2026-10-08T10:21:09.091Z] [monitor] [MONITOR] Health check warning: No output for 390s
+[2026-10-08T10:21:14.636Z] [monitor] [MONITOR] Health check warning: No output for 60s
+[2026-10-08T10:21:17.759Z] [stdout] 10:21:17 AM [vite] (client) hmr update /src/components/capture/CaptureToolsCard.tsx
+[2026-10-08T10:21:19.092Z] [monitor] [MONITOR] Health check warning: No output for 400s
+[2026-10-08T10:21:20.021Z] [stdout] 10:21:20 AM [vite] (client) hmr update /src/components/capture/CaptureToolsCard.tsx
+[2026-10-08T10:21:20.665Z] [stdout] 10:21:20 AM [vite] (client) hmr update /src/components/capture/CaptureToolsCard.tsx
+[2026-10-08T10:21:21.353Z] [stdout] 10:21:21 AM [vite] (client) hmr update /src/components/capture/CaptureToolsCard.tsx
+[2026-10-08T10:21:29.099Z] [monitor] [MONITOR] Health check warning: No output for 410s

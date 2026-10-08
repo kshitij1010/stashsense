@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -8,6 +8,7 @@ import { Bookmark, ListPlus } from "lucide-react";
 import { useLibrary } from "../../contexts/library";
 import { buildBookmarklet } from "../../lib/exporters";
 import { BulkImportDialog } from "./BulkImportDialog";
+import { BookmarkletLink } from "./BookmarkletLink";
 import { ExportMenu } from "../items/ExportMenu";
 
 /** Bookmarklet, bulk import and full-library export, in one place. */
@@ -16,14 +17,6 @@ export const CaptureToolsCard: React.FC = () => {
   const location = useLocation();
   const [bulkOpen, setBulkOpen] = useState(location.hash === "#import");
   const href = useMemo(() => buildBookmarklet(window.location.origin), []);
-
-  // React refuses to render a javascript: URL in an href (it swaps in code that throws),
-  // which would make the dragged bookmark useless. Setting the attribute on the DOM node
-  // after render keeps a real, draggable anchor with the working bookmarklet.
-  const bookmarkRef = useRef<HTMLAnchorElement | null>(null);
-  useEffect(() => {
-    bookmarkRef.current?.setAttribute("href", href);
-  }, [href]);
 
   // Arriving from Quick add ("Bulk import") opens the importer straight away.
   useEffect(() => {
@@ -46,33 +39,11 @@ export const CaptureToolsCard: React.FC = () => {
           <Typography variant="body2" color="text.secondary" sx={{ mb: 1.6 }}>
             Drag this button to your bookmarks bar. On any page, click it to save the page and any text you selected.
           </Typography>
-          {/* A real anchor so it can be dragged to the bookmarks bar. Clicking it here only explains. */}
-          <Box
-            component="a"
+          <BookmarkletLink
             href={href}
-            draggable
-            onClick={(e: React.MouseEvent) => {
-              e.preventDefault();
-              window.alert("Drag this button to your bookmarks bar, then click it while viewing any page.");
-            }}
-            sx={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 0.8,
-              px: 1.8,
-              py: 0.9,
-              borderRadius: 999,
-              color: "#fff",
-              fontWeight: 700,
-              fontSize: 14,
-              textDecoration: "none",
-              cursor: "grab",
-              background: "linear-gradient(135deg,#7C3AED,#C026D3 60%,#F59E0B)",
-              "&:active": { cursor: "grabbing" },
-            }}
-          >
-            <Bookmark size={16} /> Stash it
-          </Box>
+            label="Stash it"
+            onClickHint={() => window.alert("Drag this button to your bookmarks bar, then click it while viewing any page.")}
+          />
           <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1.4 }}>
             Or open <b>{window.location.origin}/save?url=...</b> from a share sheet.
           </Typography>
