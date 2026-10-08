@@ -1,0 +1,7 @@
+[2026-10-08T13:45:07.405Z] [monitor] [MONITOR] Health check warning: Port 8001 not responding (failure 1/2, error="Unable to connect. Is the computer able to access the url?")
+[2026-10-08T13:45:17.407Z] [monitor] [MONITOR] Health-triggered restart: port 8001 unresponsive
+[2026-10-08T13:45:17.545Z] [stderr] error: script "dev" exited with code 143
+[2026-10-08T13:45:17.566Z] [monitor] [MONITOR] Process exited: code=143, signal=none, runtime=30s, wasRunning=true, wasStopping=false
+[2026-10-08T13:45:17.575Z] [monitor] [MONITOR] Process crashed: exitCode=143, signal=none, willRestart=true, restartCount=0/120
+[2026-10-08T13:45:17.581Z] [monitor] [MONITOR] Scheduling restart: attempt=1/120, delay=1000ms
+[2026-10-08T13:45:17.582Z] [monitor] [MONITOR] Health check warning: Port 8001 not responding (failure 2/2, error="Unable to connect. Is the computer able to access the url?")
