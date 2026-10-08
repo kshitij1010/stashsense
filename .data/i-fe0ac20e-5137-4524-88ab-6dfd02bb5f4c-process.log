@@ -5,3 +5,18 @@
 [2026-10-08T13:45:17.575Z] [monitor] [MONITOR] Process crashed: exitCode=143, signal=none, willRestart=true, restartCount=0/120
 [2026-10-08T13:45:17.581Z] [monitor] [MONITOR] Scheduling restart: attempt=1/120, delay=1000ms
 [2026-10-08T13:45:17.582Z] [monitor] [MONITOR] Health check warning: Port 8001 not responding (failure 2/2, error="Unable to connect. Is the computer able to access the url?")
+[2026-10-08T13:45:18.583Z] [monitor] [MONITOR] Restarting process now: attempt=1/120
+[2026-10-08T13:45:18.587Z] [monitor] [MONITOR] Starting process: command="bun run dev", cwd="/workspace/i-fe0ac20e-5137-4524-88ab-6dfd02bb5f4c", instanceId="i-fe0ac20e-5137-4524-88ab-6dfd02bb5f4c", restartCount=1
+[2026-10-08T13:45:18.595Z] [monitor] [MONITOR] Process started successfully: PID=1780, expectedPort=8001
+[2026-10-08T13:45:18.609Z] [stderr] $ vite --host 0.0.0.0 --port ${PORT:-3000}
+[2026-10-08T13:45:19.586Z] [stdout] VITE v6.4.3  ready in 876 ms
+[2026-10-08T13:45:19.588Z] [stdout] ➜  Local:   http://localhost:8001/
+[2026-10-08T13:45:19.590Z] [stdout] ➜  Network: http://10.0.0.1:8001/
+[2026-10-08T13:45:22.829Z] [monitor] [MONITOR] Port 8001 is now accepting connections
+[2026-10-08T13:45:30.052Z] [monitor] [MONITOR] Port 8001 is now accepting connections
+[2026-10-08T13:45:32.588Z] [monitor] [MONITOR] Health check warning: No output for 29s
+[2026-10-08T13:45:42.418Z] [monitor] [MONITOR] Health check warning: No output for 39s
+[2026-10-08T13:45:48.639Z] [monitor] [MONITOR] Health check warning: No output for 29s
+[2026-10-08T13:45:52.446Z] [monitor] [MONITOR] Health check warning: No output for 49s
+[2026-10-08T13:45:58.628Z] [monitor] [MONITOR] Health check warning: No output for 39s
+[2026-10-08T13:46:02.422Z] [monitor] [MONITOR] Health check warning: No output for 59s

@@ -15,7 +15,7 @@ GRAPH = "https://graph.facebook.com/v25.0"
 IG_GRAPH = "https://graph.instagram.com/v25.0"
 CRED_TABLE = "stash_meta_credentials"
 ITEM_TABLE = "stash_items"
-SECRET_KEY = "META_CREDENTIALS"
+SECRET_KEY = "META_CREDENTIALS_ADMIN"
 
 STOP = set("a an and are as at be but by for from has have he her his i in is it its me my of on or our she so than that the their them they this to us was we were what when which who will with you your just not no yes do does did can could would should about into over also more most very".split())
 
