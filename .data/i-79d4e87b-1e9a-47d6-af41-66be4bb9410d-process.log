@@ -170,3 +170,52 @@
 [2026-10-08T05:47:36.492Z] [stdout] 5:47:36 AM [vite] (client) hmr update /src/pages/item/index.tsx
 [2026-10-08T05:47:39.728Z] [monitor] [MONITOR] Health check warning: No output for 525s
 [2026-10-08T05:47:44.522Z] [monitor] [MONITOR] Health check warning: No output for 530s
+[2026-10-08T05:47:49.729Z] [monitor] [MONITOR] Health check warning: No output for 535s
+[2026-10-08T05:47:54.516Z] [monitor] [MONITOR] Health check warning: No output for 540s
+[2026-10-08T05:47:58.247Z] [monitor] [MONITOR] Health check warning: No output for 22s
+[2026-10-08T05:47:59.747Z] [monitor] [MONITOR] Health check warning: No output for 545s
+[2026-10-08T05:48:04.513Z] [monitor] [MONITOR] Health check warning: No output for 550s
+[2026-10-08T05:48:08.235Z] [monitor] [MONITOR] Health check warning: No output for 32s
+[2026-10-08T05:48:09.731Z] [monitor] [MONITOR] Health check warning: No output for 555s
+[2026-10-08T05:48:14.513Z] [monitor] [MONITOR] Health check warning: No output for 560s
+[2026-10-08T05:48:18.236Z] [monitor] [MONITOR] Health check warning: No output for 42s
+[2026-10-08T05:48:19.729Z] [monitor] [MONITOR] Health check warning: No output for 565s
+[2026-10-08T05:48:24.515Z] [monitor] [MONITOR] Health check warning: No output for 570s
+[2026-10-08T05:48:27.714Z] [stdout] 5:48:27 AM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx
+[2026-10-08T05:48:29.357Z] [stdout] 5:48:29 AM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-08T05:48:29.359Z] [stdout] 5:48:29 AM [vite] (client) hmr update /src/App.tsx, /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/components/layout/AppShell.tsx, /src/pages/item/index.tsx, /src/components/items/ItemCard.tsx, /src/pages/dashboard/index.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/QuickAddDialog.tsx
+[2026-10-08T05:48:30.066Z] [monitor] [MONITOR] Health check warning: No output for 575s
+[2026-10-08T05:48:30.863Z] [stdout] 5:48:30 AM [vite] (client) hmr invalidate /src/components/items/ItemCard.tsx Could not Fast Refresh ("itemImage" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-08T05:48:30.865Z] [stdout] 5:48:30 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/pages/item/index.tsx, /src/pages/dashboard/index.tsx
+[2026-10-08T05:48:31.848Z] [stdout] 5:48:31 AM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx
+[2026-10-08T05:48:32.312Z] [stdout] 5:48:32 AM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-08T05:48:32.314Z] [stdout] 5:48:32 AM [vite] (client) hmr update /src/App.tsx, /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/components/layout/AppShell.tsx, /src/pages/item/index.tsx, /src/components/items/ItemCard.tsx, /src/pages/dashboard/index.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/QuickAddDialog.tsx
+[2026-10-08T05:48:33.166Z] [stdout] 5:48:33 AM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx
+[2026-10-08T05:48:33.769Z] [stdout] 5:48:33 AM [vite] (client) hmr invalidate /src/components/items/ItemCard.tsx Could not Fast Refresh ("itemImage" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-08T05:48:33.769Z] [stdout] 5:48:33 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/pages/item/index.tsx, /src/pages/dashboard/index.tsx
+[2026-10-08T05:48:34.519Z] [monitor] [MONITOR] Health check warning: No output for 580s
+[2026-10-08T05:48:34.634Z] [stdout] 5:48:34 AM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx
+[2026-10-08T05:48:35.049Z] [stdout] 5:48:35 AM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-08T05:48:35.050Z] [stdout] 5:48:35 AM [vite] (client) hmr update /src/App.tsx, /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/components/layout/AppShell.tsx, /src/pages/item/index.tsx, /src/components/items/ItemCard.tsx, /src/pages/dashboard/index.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/QuickAddDialog.tsx
+[2026-10-08T05:48:36.062Z] [stdout] 5:48:36 AM [vite] (client) hmr invalidate /src/components/items/ItemCard.tsx Could not Fast Refresh ("itemImage" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-08T05:48:36.062Z] [stdout] 5:48:36 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/pages/item/index.tsx, /src/pages/dashboard/index.tsx
+[2026-10-08T05:48:39.339Z] [stdout] 5:48:39 AM [vite] (client) hmr update /src/contexts/library/index.tsx
+[2026-10-08T05:48:39.609Z] [stdout] 5:48:39 AM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-08T05:48:39.610Z] [stdout] 5:48:39 AM [vite] (client) hmr update /src/App.tsx, /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/components/layout/AppShell.tsx, /src/pages/item/index.tsx, /src/components/items/ItemCard.tsx, /src/pages/dashboard/index.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/QuickAddDialog.tsx
+[2026-10-08T05:48:39.731Z] [monitor] [MONITOR] Health check warning: No output for 585s
+[2026-10-08T05:48:40.728Z] [stdout] 5:48:40 AM [vite] (client) hmr invalidate /src/components/items/ItemCard.tsx Could not Fast Refresh ("itemImage" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-08T05:48:40.728Z] [stdout] 5:48:40 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/pages/item/index.tsx, /src/pages/dashboard/index.tsx
+[2026-10-08T05:48:41.648Z] [stdout] 5:48:41 AM [vite] (client) hmr update /src/contexts/library/index.tsx
+[2026-10-08T05:48:41.940Z] [stdout] 5:48:41 AM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-08T05:48:41.942Z] [stdout] 5:48:41 AM [vite] (client) hmr update /src/App.tsx, /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/components/layout/AppShell.tsx, /src/pages/item/index.tsx, /src/components/items/ItemCard.tsx, /src/pages/dashboard/index.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/QuickAddDialog.tsx
+[2026-10-08T05:48:43.039Z] [stdout] 5:48:43 AM [vite] (client) hmr invalidate /src/components/items/ItemCard.tsx Could not Fast Refresh ("itemImage" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-08T05:48:43.040Z] [stdout] 5:48:43 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/pages/item/index.tsx, /src/pages/dashboard/index.tsx
+[2026-10-08T05:48:43.951Z] [stdout] 5:48:43 AM [vite] (client) hmr update /src/contexts/library/index.tsx
+[2026-10-08T05:48:44.215Z] [stdout] 5:48:44 AM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-08T05:48:44.216Z] [stdout] 5:48:44 AM [vite] (client) hmr update /src/App.tsx, /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/components/layout/AppShell.tsx, /src/pages/item/index.tsx, /src/components/items/ItemCard.tsx, /src/pages/dashboard/index.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/QuickAddDialog.tsx
+[2026-10-08T05:48:44.683Z] [monitor] [MONITOR] Health check warning: No output for 590s
+[2026-10-08T05:48:45.247Z] [stdout] 5:48:45 AM [vite] (client) hmr invalidate /src/components/items/ItemCard.tsx Could not Fast Refresh ("itemImage" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-08T05:48:45.249Z] [stdout] 5:48:45 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/pages/item/index.tsx, /src/pages/dashboard/index.tsx
+[2026-10-08T05:48:49.743Z] [monitor] [MONITOR] Health check warning: No output for 595s
+[2026-10-08T05:48:54.520Z] [monitor] [MONITOR] Health check warning: No output for 600s
+[2026-10-08T05:48:59.733Z] [monitor] [MONITOR] Health check warning: No output for 605s

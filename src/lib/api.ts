@@ -1,5 +1,4 @@
-import { taruviDataProvider, taruviStorageProvider } from "../providers/refineProviders";
-import { taruviClient } from "../taruviClient";
+import { taruviAuthProvider, taruviDataProvider, taruviStorageProvider } from "../providers/refineProviders";
 import { executeFunction } from "../utils/functionHelpers";
 import type {
   EnrichResult,
@@ -18,32 +17,30 @@ const unwrap = <T>(res: unknown): T => {
 
 let cachedUserId: string | null = null;
 
-/** Current signed-in user's id (owner of every record they create). */
+/**
+ * Current signed-in user's id. Every record is stamped with it on create and
+ * every list is filtered by it, which is how a personal library stays private
+ * (datatable policies are table-level, so isolation is enforced in the query).
+ */
 export const getCurrentUserId = async (): Promise<string | null> => {
   if (cachedUserId) return cachedUserId;
   try {
-    const me = await taruviClient.httpClient.get<{ data?: { id?: string }; id?: string }>(
-      "_allauth/app/v1/auth/session"
-    );
-    const id = (me as { data?: { user?: { id?: string | number } } })?.data?.user?.id;
-    if (id !== undefined && id !== null && String(id).includes("-")) {
-      cachedUserId = String(id);
+    const identity = (await taruviAuthProvider.getIdentity?.()) as { id?: string | number } | null | undefined;
+    if (identity?.id !== undefined && identity.id !== null) {
+      cachedUserId = String(identity.id);
       return cachedUserId;
     }
   } catch {
-    /* fall through */
-  }
-  try {
-    const res = await taruviClient.httpClient.get<{ data?: { id?: string } }>("api/users/me/");
-    const id = (res as { data?: { id?: string } })?.data?.id ?? (res as { id?: string })?.id;
-    if (id) {
-      cachedUserId = String(id);
-      return cachedUserId;
-    }
-  } catch {
-    /* owner will be set by the server default if available */
+    /* handled by the caller */
   }
   return null;
+};
+
+/** Like getCurrentUserId but throws, for paths that must never run un-owned. */
+export const requireUserId = async (): Promise<string> => {
+  const id = await getCurrentUserId();
+  if (!id) throw new Error("Could not determine who you are signed in as. Please sign in again.");
+  return id;
 };
 
 export const resetCachedUser = () => {
@@ -54,12 +51,12 @@ export const resetCachedUser = () => {
 
 export const createItem = async (values: Partial<StashItem>): Promise<StashItem> => {
   const now = new Date().toISOString();
-  const owner = await getCurrentUserId();
+  const owner = await requireUserId();
   const res = await taruviDataProvider.create({
     resource: "stash_items",
     variables: {
       ...values,
-      ...(owner ? { owner_user_id: owner } : {}),
+      owner_user_id: owner,
       created_at: now,
       updated_at: now,
     },
@@ -87,14 +84,14 @@ export const deleteItem = async (id: string): Promise<void> => {
 export const createCollection = async (
   values: Pick<StashCollection, "name"> & Partial<StashCollection>
 ): Promise<StashCollection> => {
-  const owner = await getCurrentUserId();
+  const owner = await requireUserId();
   const res = await taruviDataProvider.create({
     resource: "stash_collections",
     variables: {
       color: "#7C3AED",
       emoji: "",
       ...values,
-      ...(owner ? { owner_user_id: owner } : {}),
+      owner_user_id: owner,
       created_at: new Date().toISOString(),
     },
     meta: {},

@@ -16,6 +16,7 @@ import {
   deleteImage,
   deleteItem as apiDeleteItem,
   removeFromCollection as apiRemoveFromCollection,
+  requireUserId,
   updateCollection as apiUpdateCollection,
   updateItem as apiUpdateItem,
 } from "../../lib/api";
@@ -59,7 +60,13 @@ const Ctx = createContext<LibraryContextValue | null>(null);
 
 const PAGE = 500;
 
-async function loadAll<T>(resource: string, sorters?: Array<{ field: string; order: "asc" | "desc" }>): Promise<T[]> {
+type LoadFilter = { field: string; operator: "eq" | "in"; value: unknown };
+
+async function loadAll<T>(
+  resource: string,
+  filters: LoadFilter[],
+  sorters?: Array<{ field: string; order: "asc" | "desc" }>
+): Promise<T[]> {
   const out: T[] = [];
   let page = 1;
   // paginate until exhausted so search covers the whole library
@@ -67,6 +74,7 @@ async function loadAll<T>(resource: string, sorters?: Array<{ field: string; ord
     const res = await taruviDataProvider.getList({
       resource,
       pagination: { currentPage: page, pageSize: PAGE },
+      filters: filters as never,
       sorters,
       meta: {},
     });
@@ -98,11 +106,19 @@ export const LibraryProvider: React.FC<PropsWithChildren> = ({ children }) => {
 
   const refresh = useCallback(async () => {
     try {
-      const [it, co, li] = await Promise.all([
-        loadAll<StashItem>("stash_items", [{ field: "created_at", order: "desc" }]),
-        loadAll<StashCollection>("stash_collections", [{ field: "created_at", order: "asc" }]),
-        loadAll<ItemCollectionLink>("stash_item_collections"),
+      // Always scoped to the signed-in user, in the query itself.
+      const me = await requireUserId();
+      const own: LoadFilter[] = [{ field: "owner_user_id", operator: "eq", value: me }];
+      const [it, co] = await Promise.all([
+        loadAll<StashItem>("stash_items", own, [{ field: "created_at", order: "desc" }]),
+        loadAll<StashCollection>("stash_collections", own, [{ field: "created_at", order: "asc" }]),
       ]);
+      // Links have no owner column: restrict them to this user's own collections.
+      const li = co.length
+        ? await loadAll<ItemCollectionLink>("stash_item_collections", [
+            { field: "collection_id", operator: "in", value: co.map((c) => c.id) },
+          ])
+        : [];
       if (!mounted.current) return;
       setItems(it);
       setCollections(co);
