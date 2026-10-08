@@ -258,3 +258,50 @@
 [2026-10-08T05:50:43.204Z] [stdout] 5:50:43 AM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx
 [2026-10-08T05:50:43.648Z] [stdout] 5:50:43 AM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
 [2026-10-08T05:50:43.648Z] [stdout] 5:50:43 AM [vite] (client) hmr update /src/App.tsx, /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/components/layout/AppShell.tsx, /src/pages/item/index.tsx, /src/components/items/ItemCard.tsx, /src/pages/dashboard/index.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/QuickAddDialog.tsx
+[2026-10-08T05:50:44.520Z] [monitor] [MONITOR] Health check warning: No output for 710s
+[2026-10-08T05:50:44.725Z] [stdout] 5:50:44 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/pages/item/index.tsx, /src/pages/dashboard/index.tsx
+[2026-10-08T05:50:44.725Z] [stdout] 5:50:44 AM [vite] (client) hmr invalidate /src/components/items/ItemCard.tsx Could not Fast Refresh ("itemImage" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-08T05:50:49.737Z] [monitor] [MONITOR] Health check warning: No output for 715s
+[2026-10-08T05:50:54.534Z] [monitor] [MONITOR] Health check warning: No output for 720s
+[2026-10-08T05:50:59.761Z] [monitor] [MONITOR] Health check warning: No output for 725s
+[2026-10-08T05:51:04.531Z] [monitor] [MONITOR] Health check warning: No output for 730s
+[2026-10-08T05:51:08.250Z] [monitor] [MONITOR] Health check warning: No output for 24s
+[2026-10-08T05:51:09.736Z] [monitor] [MONITOR] Health check warning: No output for 735s
+[2026-10-08T05:51:14.527Z] [monitor] [MONITOR] Health check warning: No output for 740s
+[2026-10-08T05:51:18.249Z] [monitor] [MONITOR] Health check warning: No output for 34s
+[2026-10-08T05:51:19.736Z] [monitor] [MONITOR] Health check warning: No output for 745s
+[2026-10-08T05:51:24.528Z] [monitor] [MONITOR] Health check warning: No output for 750s
+[2026-10-08T05:51:28.250Z] [monitor] [MONITOR] Health check warning: No output for 44s
+[2026-10-08T05:51:29.736Z] [monitor] [MONITOR] Health check warning: No output for 755s
+[2026-10-08T05:51:34.527Z] [monitor] [MONITOR] Health check warning: No output for 760s
+[2026-10-08T05:51:38.254Z] [monitor] [MONITOR] Health check warning: No output for 54s
+[2026-10-08T05:51:39.736Z] [monitor] [MONITOR] Health check warning: No output for 765s
+[2026-10-08T05:51:44.527Z] [monitor] [MONITOR] Health check warning: No output for 770s
+[2026-10-08T05:51:48.254Z] [monitor] [MONITOR] Health check warning: No output for 64s
+[2026-10-08T05:51:49.737Z] [monitor] [MONITOR] Health check warning: No output for 775s
+[2026-10-08T05:51:54.532Z] [monitor] [MONITOR] Health check warning: No output for 780s
+[2026-10-08T05:51:58.257Z] [monitor] [MONITOR] Health check warning: No output for 74s
+[2026-10-08T05:51:59.739Z] [monitor] [MONITOR] Health check warning: No output for 785s
+[2026-10-08T05:52:04.527Z] [monitor] [MONITOR] Health check warning: No output for 790s
+[2026-10-08T05:52:08.258Z] [monitor] [MONITOR] Health check warning: No output for 84s
+[2026-10-08T05:52:09.743Z] [monitor] [MONITOR] Health check warning: No output for 795s
+[2026-10-08T05:52:10.946Z] [stdout] 5:52:10 AM [vite] (client) hmr update /src/components/items/ItemCard.tsx
+[2026-10-08T05:52:12.335Z] [stdout] 5:52:12 AM [vite] (client) hmr invalidate /src/components/items/ItemCard.tsx Could not Fast Refresh ("itemImage" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-08T05:52:12.335Z] [stdout] 5:52:12 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/pages/collections/index.tsx, /src/pages/item/index.tsx, /src/pages/dashboard/index.tsx
+[2026-10-08T05:52:14.529Z] [monitor] [MONITOR] Health check warning: No output for 800s
+[2026-10-08T05:52:19.746Z] [monitor] [MONITOR] Health check warning: No output for 805s
+[2026-10-08T05:52:24.528Z] [monitor] [MONITOR] Health check warning: No output for 810s
+[2026-10-08T05:52:29.738Z] [monitor] [MONITOR] Health check warning: No output for 815s
+[2026-10-08T05:52:34.528Z] [monitor] [MONITOR] Health check warning: No output for 820s
+[2026-10-08T05:52:38.260Z] [monitor] [MONITOR] Health check warning: No output for 26s
+[2026-10-08T05:52:39.742Z] [monitor] [MONITOR] Health check warning: No output for 825s
+[2026-10-08T05:52:44.542Z] [monitor] [MONITOR] Health check warning: No output for 830s
+[2026-10-08T05:52:47.184Z] [stdout] 5:52:47 AM [vite] (client) hmr update /src/pages/item/index.tsx
+[2026-10-08T05:52:48.594Z] [stdout] 5:52:48 AM [vite] (client) hmr update /src/pages/item/index.tsx
+[2026-10-08T05:52:49.742Z] [monitor] [MONITOR] Health check warning: No output for 835s
+[2026-10-08T05:52:54.531Z] [monitor] [MONITOR] Health check warning: No output for 840s
+[2026-10-08T05:52:59.740Z] [monitor] [MONITOR] Health check warning: No output for 845s
+[2026-10-08T05:53:04.529Z] [monitor] [MONITOR] Health check warning: No output for 850s
+[2026-10-08T05:53:06.029Z] [stdout] 5:53:06 AM [vite] (client) hmr update /src/pages/item/index.tsx
+[2026-10-08T05:53:09.741Z] [monitor] [MONITOR] Health check warning: No output for 855s
+[2026-10-08T05:53:14.542Z] [monitor] [MONITOR] Health check warning: No output for 860s

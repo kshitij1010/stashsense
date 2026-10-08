@@ -257,7 +257,11 @@ export const ItemCard: React.FC<Props> = ({ item, index = 0, reasons, highlight 
             </Box>
             {reasons.slice(0, 3).map((r, i) => (
               <Typography key={i} sx={{ fontSize: 11.8, display: "flex", gap: 0.6, alignItems: "flex-start", color: "text.secondary" }}>
-                {r.semantic ? <Wand2 size={12} style={{ marginTop: 2, flexShrink: 0 }} /> : <Box sx={{ width: 12, flexShrink: 0 }} />}
+                {r.semantic ? (
+                  <Wand2 size={12} style={{ marginTop: 2, flexShrink: 0 }} />
+                ) : (
+                  <Box component="span" sx={{ display: "inline-block", width: 12, flexShrink: 0 }} />
+                )}
                 <span>{reasonText(r)}</span>
               </Typography>
             ))}

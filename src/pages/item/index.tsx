@@ -61,12 +61,29 @@ const splitEntity = (e: string): { kind: string; name: string } => {
   return { kind: "product", name: e };
 };
 
-const ENTITY_ICON: Record<string, React.ReactNode> = {
+const ENTITY_ICON: Record<string, React.ReactElement> = {
   person: <User size={13} />,
   company: <Building2 size={13} />,
   product: <Package size={13} />,
   place: <MapPin size={13} />,
 };
+
+/** Editable fields of an item, copied so edits stay local until saved. */
+const draftFrom = (item: StashItem): Partial<StashItem> => ({
+  title: item.title ?? "",
+  summary: item.summary ?? "",
+  author: item.author ?? "",
+  content_type: item.content_type ?? "",
+  sentiment: item.sentiment ?? "neutral",
+  language: item.language ?? "en",
+  posted_at: item.posted_at ?? null,
+  notes: item.notes ?? "",
+  extracted_text: item.extracted_text ?? "",
+  topics: item.topics ?? [],
+  entities: item.entities ?? [],
+  hashtags: item.hashtags ?? [],
+  tags: item.tags ?? [],
+});
 
 const youtubeId = (embed?: string | null): string | null => (embed?.startsWith("yt:") ? embed.slice(3) : null);
 
@@ -176,7 +193,7 @@ export const ItemPage = () => {
   const { items, loading, patchItem, removeItem, collections, collectionIdsForItem, addItemsToCollection, removeItemFromCollection, createCollection } = useLibrary();
   const item = items.find((i) => i.id === id);
 
-  const [draft, setDraft] = useState<Partial<StashItem>>({});
+  const [draft, setDraft] = useState<Partial<StashItem>>(() => (item ? draftFrom(item) : {}));
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -185,21 +202,7 @@ export const ItemPage = () => {
 
   useEffect(() => {
     if (item) {
-      setDraft({
-        title: item.title ?? "",
-        summary: item.summary ?? "",
-        author: item.author ?? "",
-        content_type: item.content_type ?? "",
-        sentiment: item.sentiment ?? "neutral",
-        language: item.language ?? "en",
-        posted_at: item.posted_at ?? null,
-        notes: item.notes ?? "",
-        extracted_text: item.extracted_text ?? "",
-        topics: item.topics ?? [],
-        entities: item.entities ?? [],
-        hashtags: item.hashtags ?? [],
-        tags: item.tags ?? [],
-      });
+      setDraft(draftFrom(item));
       setDirty(false);
     }
     // only reset when navigating to a different item or when it first loads
@@ -508,7 +511,7 @@ export const ItemPage = () => {
                   const { key, onDelete } = getTagProps({ index: i });
                   const { kind, name } = splitEntity(e);
                   return (
-                    <Chip key={key} size="small" icon={<>{ENTITY_ICON[kind]}</>} label={name} onDelete={onDelete} sx={{ fontWeight: 600 }} />
+                    <Chip key={key} size="small" icon={ENTITY_ICON[kind] ?? ENTITY_ICON.product} label={name} onDelete={onDelete} sx={{ fontWeight: 600 }} />
                   );
                 })
               }
@@ -563,21 +566,7 @@ export const ItemPage = () => {
             size="small"
             color="inherit"
             onClick={() => {
-              setDraft({
-                title: item.title ?? "",
-                summary: item.summary ?? "",
-                author: item.author ?? "",
-                content_type: item.content_type ?? "",
-                sentiment: item.sentiment ?? "neutral",
-                language: item.language ?? "en",
-                posted_at: item.posted_at ?? null,
-                notes: item.notes ?? "",
-                extracted_text: item.extracted_text ?? "",
-                topics: item.topics ?? [],
-                entities: item.entities ?? [],
-                hashtags: item.hashtags ?? [],
-                tags: item.tags ?? [],
-              });
+              setDraft(draftFrom(item));
               setDirty(false);
             }}
           >
