@@ -33,3 +33,25 @@
 [2026-10-08T07:13:33.286Z] [stdout] 7:13:33 AM [vite] (client) hmr update /src/components/capture/QuickAddDialog.tsx
 [2026-10-08T07:13:38.416Z] [monitor] [MONITOR] Health check warning: No output for 119s
 [2026-10-08T07:13:48.399Z] [monitor] [MONITOR] Health check warning: No output for 129s
+[2026-10-08T07:13:58.399Z] [monitor] [MONITOR] Health check warning: No output for 139s
+[2026-10-08T07:13:58.609Z] [monitor] [MONITOR] Health check warning: No output for 25s
+[2026-10-08T07:14:08.401Z] [monitor] [MONITOR] Health check warning: No output for 149s
+[2026-10-08T07:14:08.608Z] [monitor] [MONITOR] Health check warning: No output for 35s
+[2026-10-08T07:14:18.403Z] [monitor] [MONITOR] Health check warning: No output for 159s
+[2026-10-08T07:14:18.608Z] [monitor] [MONITOR] Health check warning: No output for 45s
+[2026-10-08T07:14:28.404Z] [monitor] [MONITOR] Health check warning: No output for 169s
+[2026-10-08T07:14:28.618Z] [monitor] [MONITOR] Health check warning: No output for 55s
+[2026-10-08T07:14:38.399Z] [monitor] [MONITOR] Health check warning: No output for 179s
+[2026-10-08T07:14:38.611Z] [monitor] [MONITOR] Health check warning: No output for 65s
+[2026-10-08T07:14:48.400Z] [monitor] [MONITOR] Health check warning: No output for 189s
+[2026-10-08T07:14:48.609Z] [monitor] [MONITOR] Health check warning: No output for 75s
+[2026-10-08T07:14:58.404Z] [monitor] [MONITOR] Health check warning: No output for 199s
+[2026-10-08T07:14:58.621Z] [monitor] [MONITOR] Health check warning: No output for 85s
+[2026-10-08T07:15:08.401Z] [monitor] [MONITOR] Health check warning: No output for 209s
+[2026-10-08T07:15:08.610Z] [monitor] [MONITOR] Health check warning: No output for 95s
+[2026-10-08T07:15:18.401Z] [monitor] [MONITOR] Health check warning: No output for 219s
+[2026-10-08T07:15:18.610Z] [monitor] [MONITOR] Health check warning: No output for 105s
+[2026-10-08T07:15:28.403Z] [monitor] [MONITOR] Health check warning: No output for 229s
+[2026-10-08T07:15:28.611Z] [monitor] [MONITOR] Health check warning: No output for 115s
+[2026-10-08T07:15:38.442Z] [monitor] [MONITOR] Health check warning: No output for 239s
+[2026-10-08T07:15:38.620Z] [monitor] [MONITOR] Health check warning: No output for 125s

@@ -51,8 +51,8 @@ Global capture dialog/bar for links, images and notes, supporting multiple at on
 - [x] Collections, favorites, archive, dashboard
 - [ ] Deploy, verify, typecheck (in progress)
 - [x] Round 3: stash-meta function (credentials, Instagram oEmbed, import reels, digest)
-- [ ] Round 3: meta API client + duplicate detection + capture wiring (in progress)
-- [ ] Round 3: Settings page (credentials, never displayed), Import reels, bookmarklet
+- [x] Round 3: meta API client + duplicate detection + capture wiring
+- [ ] Round 3: Settings page (credentials, never displayed), Import reels, bookmarklet (in progress)
 - [ ] Round 3: Save-from-anywhere route, bulk import, digest, CSV/Markdown export
 - [ ] Round 3: deploy, typecheck, end-to-end test as QA user, requirement checklist
 
