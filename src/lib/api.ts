@@ -9,10 +9,45 @@ import type {
 
 export const BUCKET = "stash-images";
 
-/** Unwrap a provider response that may arrive as `{data}` or as the record itself. */
+/**
+ * Unwrap a provider response down to the record itself.
+ *
+ * Datatable writes arrive as `{ data: <sdk body> }` and the SDK body may itself
+ * be `{ data: record }`, `{ data: [record] }` or the record, depending on the
+ * endpoint. Walk down through `data` wrappers and single-element arrays until an
+ * object that carries an `id` is found, so callers always get a usable record.
+ */
 const unwrap = <T>(res: unknown): T => {
-  const r = res as { data?: T };
-  return (r && typeof r === "object" && "data" in r ? (r.data as T) : (res as T));
+  let cur: unknown = res;
+  for (let depth = 0; depth < 5; depth++) {
+    if (Array.isArray(cur)) {
+      cur = cur[0];
+      continue;
+    }
+    if (cur && typeof cur === "object") {
+      const o = cur as Record<string, unknown>;
+      if ("id" in o && o.id !== undefined && o.id !== null) return cur as T;
+      if ("data" in o) {
+        cur = o.data;
+        continue;
+      }
+      if ("results" in o) {
+        cur = o.results;
+        continue;
+      }
+    }
+    break;
+  }
+  return cur as T;
+};
+
+/** Same as unwrap, but fails loudly when the server returned no record id. */
+const unwrapRecord = <T extends { id?: string }>(res: unknown, what: string): T => {
+  const rec = unwrap<T>(res);
+  if (!rec || typeof rec !== "object" || !rec.id) {
+    throw new Error(`The ${what} was saved but the server did not return its id. Refresh to see it.`);
+  }
+  return rec;
 };
 
 let cachedUserId: string | null = null;
@@ -62,7 +97,7 @@ export const createItem = async (values: Partial<StashItem>): Promise<StashItem>
     },
     meta: {},
   });
-  return unwrap<StashItem>(res);
+  return unwrapRecord<StashItem>(res, "item");
 };
 
 export const updateItem = async (id: string, values: Partial<StashItem>): Promise<StashItem> => {
@@ -96,7 +131,7 @@ export const createCollection = async (
     },
     meta: {},
   });
-  return unwrap<StashCollection>(res);
+  return unwrapRecord<StashCollection>(res, "collection");
 };
 
 export const updateCollection = async (id: string, values: Partial<StashCollection>) => {
@@ -119,7 +154,7 @@ export const addToCollection = async (itemId: string, collectionId: string) => {
     variables: { item_id: itemId, collection_id: collectionId, created_at: new Date().toISOString() },
     meta: {},
   });
-  return unwrap<ItemCollectionLink>(res);
+  return unwrapRecord<ItemCollectionLink>(res, "link");
 };
 
 export const removeFromCollection = async (linkId: string) => {
