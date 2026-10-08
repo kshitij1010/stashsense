@@ -58,7 +58,7 @@ interface Concept {
 const CONCEPTS: Concept[] = [
   {
     name: "pricing",
-    terms: "pricing price prices subscription subscriptions tier tiers plan plans monetization monetisation revenue billing freemium paywall arr mrr cost costs fee fees usage-based discount packaging".split(" "),
+    terms: "pricing price prices priced subscription subscriptions tier tiers plan plans monetization monetisation revenue billing freemium paywall arr mrr cost costs fee fees usage-based discount discounts packaging charge charges charging paid pay payment payments cheap expensive affordable quote rate rates".split(" "),
   },
   {
     name: "saas",
