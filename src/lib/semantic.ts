@@ -94,7 +94,7 @@ const CONCEPTS: Concept[] = [
   },
   {
     name: "finance",
-    terms: "finance money investing investment stock stocks etf crypto bitcoin budget savings tax taxes retirement portfolio market economy inflation".split(" "),
+    terms: "finance money investing investment invest stock stocks etf crypto bitcoin budget savings tax taxes retirement portfolio market economy inflation rich wealth wealthy income earn earning earnings profit profits equity financial freedom passive".split(" "),
   },
   {
     name: "health",
@@ -102,7 +102,7 @@ const CONCEPTS: Concept[] = [
   },
   {
     name: "food",
-    terms: "recipe recipes cooking cook food meal dinner lunch breakfast bake baking ingredients kitchen pasta vegan restaurant chef".split(" "),
+    terms: "recipe recipes cooking cook food meal dinner lunch breakfast bake baking baked bread dough sourdough loaf yeast flour ingredients kitchen pasta vegan restaurant chef".split(" "),
   },
   {
     name: "travel",
