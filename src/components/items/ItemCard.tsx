@@ -9,6 +9,7 @@ import { Archive, ArchiveRestore, Sparkles, Star, Wand2 } from "lucide-react";
 import { PlatformBadge } from "../ui/PlatformBadge";
 import { TagChip, hashIndex } from "../ui/TagChip";
 import { highlightSegments } from "../../lib/semantic";
+import { itemImage } from "../../lib/itemImage";
 import { platformMeta } from "../../lib/platforms";
 import { useLibrary } from "../../contexts/library";
 import type { MatchReason, StashItem } from "../../lib/types";
@@ -43,8 +44,6 @@ const Highlighted: React.FC<{ text: string; terms: string[] }> = ({ text, terms 
     )}
   </>
 );
-
-export const itemImage = (it: StashItem): string | null => it.image_url || it.thumbnail_url || null;
 
 interface Props {
   item: StashItem;
