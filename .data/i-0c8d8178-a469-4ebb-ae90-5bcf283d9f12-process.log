@@ -1,0 +1,5 @@
+[2026-10-08T10:24:56.164Z] [monitor] [MONITOR] Port 8001 is now accepting connections
+[2026-10-08T10:25:01.810Z] [monitor] [MONITOR] Port 8001 is now accepting connections
+[2026-10-08T10:25:15.881Z] [monitor] [MONITOR] Health check warning: No output for 24s
+[2026-10-08T10:25:21.675Z] [monitor] [MONITOR] Health check warning: No output for 28s
+[2026-10-08T10:25:26.003Z] [monitor] [MONITOR] Health check warning: No output for 34s
