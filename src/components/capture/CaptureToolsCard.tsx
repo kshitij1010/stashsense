@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -16,6 +16,14 @@ export const CaptureToolsCard: React.FC = () => {
   const location = useLocation();
   const [bulkOpen, setBulkOpen] = useState(location.hash === "#import");
   const href = useMemo(() => buildBookmarklet(window.location.origin), []);
+
+  // React refuses to render a javascript: URL in an href (it swaps in code that throws),
+  // which would make the dragged bookmark useless. Setting the attribute on the DOM node
+  // after render keeps a real, draggable anchor with the working bookmarklet.
+  const bookmarkRef = useRef<HTMLAnchorElement | null>(null);
+  useEffect(() => {
+    bookmarkRef.current?.setAttribute("href", href);
+  }, [href]);
 
   // Arriving from Quick add ("Bulk import") opens the importer straight away.
   useEffect(() => {
