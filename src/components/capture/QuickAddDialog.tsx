@@ -9,7 +9,7 @@ import Typography from "@mui/material/Typography";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
 import { useNavigate } from "react-router";
-import { AlertCircle, CheckCircle2, Copy, FileText, ImagePlus, Link2, Sparkles, X } from "lucide-react";
+import { AlertCircle, CheckCircle2, Copy, FileText, ImagePlus, Link2, ListPlus, Sparkles, X } from "lucide-react";
 import { useLibrary } from "../../contexts/library";
 import { parsePasted, type CaptureInput } from "../../lib/capture";
 import { PlatformBadge } from "../ui/PlatformBadge";
@@ -216,6 +216,17 @@ export const QuickAddDialog: React.FC = () => {
                 onClick={() => fileRef.current?.click()}
               >
                 Add screenshots
+              </Button>
+              <Button
+                variant="text"
+                size="small"
+                startIcon={<ListPlus size={16} />}
+                onClick={() => {
+                  closeQuickAdd();
+                  navigate("/settings#import");
+                }}
+              >
+                Bulk import
               </Button>
               <Typography variant="caption" color="text.secondary">
                 Tip: paste an image straight from your clipboard, or press Ctrl/Cmd + Enter to save.

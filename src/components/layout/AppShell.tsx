@@ -22,9 +22,11 @@ import {
   FolderOpen,
   LayoutDashboard,
   Library,
+  CalendarClock,
   LogOut,
   Moon,
   Plus,
+  Settings,
   Star,
   Sun,
 } from "lucide-react";
@@ -203,6 +205,28 @@ export const AppShell: React.FC = () => {
                   </Typography>
                 )}
               </Box>
+              <MenuItem
+                onClick={() => {
+                  setAnchor(null);
+                  navigate("/digest");
+                }}
+              >
+                <ListItemIcon>
+                  <CalendarClock size={16} />
+                </ListItemIcon>
+                Weekly digest
+              </MenuItem>
+              <MenuItem
+                onClick={() => {
+                  setAnchor(null);
+                  navigate("/settings");
+                }}
+              >
+                <ListItemIcon>
+                  <Settings size={16} />
+                </ListItemIcon>
+                Settings
+              </MenuItem>
               <MenuItem
                 onClick={() => {
                   setAnchor(null);

@@ -55,6 +55,12 @@ Global capture dialog/bar for links, images and notes, supporting multiple at on
 - [ ] Round 3: Settings page (credentials, never displayed), Import reels, bookmarklet (in progress)
 - [ ] Round 3: Save-from-anywhere route, bulk import, digest, CSV/Markdown export
 - [ ] Round 3: deploy, typecheck, end-to-end test as QA user, requirement checklist
+- [x] Settings page: per-user credentials (write-only) + secret-wins status + Test + Import my reels
+- [x] Bulk import dialog (paste/CSV/Markdown/file) with duplicate preview
+- [x] Export CSV and Markdown (library, filtered)
+- [x] Save-from-anywhere page /save + bookmarklet
+- [x] Weekly digest page
+- [ ] Wire routes/nav, deploy, typecheck, QA-user end-to-end test, checklist (in progress)
 
 ---
 

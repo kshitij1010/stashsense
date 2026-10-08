@@ -9,6 +9,7 @@ import { SearchPanel, type SearchState } from "../search/SearchPanel";
 import { ItemCard } from "./ItemCard";
 import { MasonryGrid } from "./MasonryGrid";
 import { EmptyState } from "../ui/EmptyState";
+import { ExportMenu } from "./ExportMenu";
 import { buildIndex, parseQuery, searchItems } from "../../lib/semantic";
 import { EMPTY_FILTERS, type StashItem } from "../../lib/types";
 
@@ -119,6 +120,14 @@ export const ItemBrowser: React.FC<Props> = ({ scope, emptyKind, emptyTitle, emp
           }
         />
       ) : (
+        <>
+        <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 1.2 }}>
+          <ExportMenu
+            items={hits.map((h) => h.item)}
+            filtered={isFiltered}
+            label={emptyKind === "empty-favorites" ? "favorites" : emptyKind === "empty-archive" ? "archive" : "library"}
+          />
+        </Box>
         <MasonryGrid>
           {hits.map((h, i) => (
             <ItemCard
@@ -136,6 +145,7 @@ export const ItemBrowser: React.FC<Props> = ({ scope, emptyKind, emptyTitle, emp
             />
           ))}
         </MasonryGrid>
+        </>
       )}
     </Box>
   );

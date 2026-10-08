@@ -1,0 +1,118 @@
+[2026-10-08T10:14:44.721Z] [monitor] [MONITOR] Port 8001 is now accepting connections
+[2026-10-08T10:14:49.100Z] [monitor] [MONITOR] Port 8001 is now accepting connections
+[2026-10-08T10:15:04.619Z] [monitor] [MONITOR] Health check warning: No output for 26s
+[2026-10-08T10:15:09.082Z] [monitor] [MONITOR] Health check warning: No output for 30s
+[2026-10-08T10:15:14.622Z] [monitor] [MONITOR] Health check warning: No output for 36s
+[2026-10-08T10:15:19.083Z] [monitor] [MONITOR] Health check warning: No output for 40s
+[2026-10-08T10:15:24.621Z] [monitor] [MONITOR] Health check warning: No output for 46s
+[2026-10-08T10:15:29.081Z] [monitor] [MONITOR] Health check warning: No output for 50s
+[2026-10-08T10:15:34.619Z] [monitor] [MONITOR] Health check warning: No output for 56s
+[2026-10-08T10:15:39.082Z] [monitor] [MONITOR] Health check warning: No output for 60s
+[2026-10-08T10:15:44.632Z] [monitor] [MONITOR] Health check warning: No output for 66s
+[2026-10-08T10:15:49.090Z] [monitor] [MONITOR] Health check warning: No output for 70s
+[2026-10-08T10:15:54.622Z] [monitor] [MONITOR] Health check warning: No output for 76s
+[2026-10-08T10:15:59.084Z] [monitor] [MONITOR] Health check warning: No output for 80s
+[2026-10-08T10:16:04.622Z] [monitor] [MONITOR] Health check warning: No output for 86s
+[2026-10-08T10:16:09.084Z] [monitor] [MONITOR] Health check warning: No output for 90s
+[2026-10-08T10:16:14.622Z] [monitor] [MONITOR] Health check warning: No output for 96s
+[2026-10-08T10:16:19.085Z] [monitor] [MONITOR] Health check warning: No output for 100s
+[2026-10-08T10:16:24.622Z] [monitor] [MONITOR] Health check warning: No output for 106s
+[2026-10-08T10:16:29.085Z] [monitor] [MONITOR] Health check warning: No output for 110s
+[2026-10-08T10:16:34.622Z] [monitor] [MONITOR] Health check warning: No output for 116s
+[2026-10-08T10:16:39.084Z] [monitor] [MONITOR] Health check warning: No output for 120s
+[2026-10-08T10:16:44.621Z] [monitor] [MONITOR] Health check warning: No output for 126s
+[2026-10-08T10:16:49.092Z] [monitor] [MONITOR] Health check warning: No output for 130s
+[2026-10-08T10:16:54.621Z] [monitor] [MONITOR] Health check warning: No output for 136s
+[2026-10-08T10:16:59.085Z] [monitor] [MONITOR] Health check warning: No output for 140s
+[2026-10-08T10:17:04.621Z] [monitor] [MONITOR] Health check warning: No output for 146s
+[2026-10-08T10:17:09.086Z] [monitor] [MONITOR] Health check warning: No output for 150s
+[2026-10-08T10:17:14.622Z] [monitor] [MONITOR] Health check warning: No output for 156s
+[2026-10-08T10:17:19.085Z] [monitor] [MONITOR] Health check warning: No output for 160s
+[2026-10-08T10:17:24.621Z] [monitor] [MONITOR] Health check warning: No output for 166s
+[2026-10-08T10:17:29.085Z] [monitor] [MONITOR] Health check warning: No output for 170s
+[2026-10-08T10:17:31.075Z] [stdout] 10:17:31 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx
+[2026-10-08T10:17:31.267Z] [stderr] 10:17:31 AM [vite] Internal server error: /workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/src/components/items/ItemBrowser.tsx: Expected corresponding JSX closing tag for <>. (148:4)
+[2026-10-08T10:17:31.268Z] [stderr] 146 |         </MasonryGrid>
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeConditional (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10911:17)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseConditional (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:9626:18)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseConditional (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10919:29)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeAssign (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:9809:20)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeAssign (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10857:21)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeConditional (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10911:17)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseConditional (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:9626:18)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseConditional (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10919:29)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeAssign (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:9809:20)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeAssign (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10857:21)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeConditional (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10911:17)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseConditional (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:9626:18)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseConditional (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10919:29)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeAssign (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:9809:20)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeAssign (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10857:21)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeConditional (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10911:17)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseConditional (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:9626:18)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseConditional (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10919:29)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeAssign (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:9809:20)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeAssign (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10857:21)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeConditional (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10907:23)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseExprOps (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10930:23)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10925:61)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeUnary (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:9860:18)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeUnary (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:11072:23)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseUpdate (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:11092:21)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseExprSubscripts (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:11107:23)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseExprAtom (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:4782:20)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseExprAtom (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:11362:23)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseParenAndDistinguishExpression (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:11706:28)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeAssignAllowInOrVoidPattern (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:12527:17)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeAssignAllowIn (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10826:17)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.allowInAnd (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:12460:12)
+[2026-10-08T10:17:31.269Z] [stderr] at /workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10826:39
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeAssign (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:9798:18)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.tryParse (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:6930:20)
+[2026-10-08T10:17:31.269Z] [stderr] at /workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:9798:39
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeAssign (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10857:21)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeConditional (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10907:23)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseExprOps (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10930:23)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeUnaryOrPrivate (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:10925:61)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeUnary (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:9860:18)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseMaybeUnary (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:11072:23)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseUpdate (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:11092:21)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseExprSubscripts (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:11107:23)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.parseExprAtom (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:4777:19)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.jsxParseElement (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:4767:17)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.jsxParseElementAt (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:4738:14)
+[2026-10-08T10:17:31.269Z] [stderr] at TypeScriptParserMixin.raise (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:6622:19)
+[2026-10-08T10:17:31.269Z] [stderr] at constructor (/workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/node_modules/@babel/parser/lib/index.js:369:19)
+[2026-10-08T10:17:31.269Z] [stderr] 150|  };
+[2026-10-08T10:17:31.269Z] [stderr] 149|    );
+[2026-10-08T10:17:31.269Z] [stderr] |      ^
+[2026-10-08T10:17:31.269Z] [stderr] 148|      </Box>
+[2026-10-08T10:17:31.269Z] [stderr] 147|        )}
+[2026-10-08T10:17:31.269Z] [stderr] 146|          </MasonryGrid>
+[2026-10-08T10:17:31.269Z] [stderr] File: /workspace/i-dd8425fa-442e-4d6c-ab1c-bdad1f91d067/src/components/items/ItemBrowser.tsx:148:4
+[2026-10-08T10:17:31.269Z] [stderr] Plugin: vite:react-babel
+[2026-10-08T10:17:31.269Z] [stderr] 151 |
+[2026-10-08T10:17:31.269Z] [stderr] 150 | };
+[2026-10-08T10:17:31.269Z] [stderr] 149 |   );
+[2026-10-08T10:17:31.269Z] [stderr] |     ^
+[2026-10-08T10:17:31.269Z] [stderr] > 148 |     </Box>
+[2026-10-08T10:17:31.269Z] [stderr] 147 |       )}
+[2026-10-08T10:17:31.919Z] [stdout] 10:17:31 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx
+[2026-10-08T10:17:32.476Z] [stdout] 10:17:32 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx
+[2026-10-08T10:17:39.084Z] [monitor] [MONITOR] Health check warning: No output for 180s
+[2026-10-08T10:17:49.086Z] [monitor] [MONITOR] Health check warning: No output for 190s
+[2026-10-08T10:17:54.622Z] [monitor] [MONITOR] Health check warning: No output for 22s
+[2026-10-08T10:17:58.805Z] [stdout] 10:17:58 AM [vite] (client) hmr update /src/App.tsx
+[2026-10-08T10:17:59.086Z] [monitor] [MONITOR] Health check warning: No output for 200s
+[2026-10-08T10:17:59.136Z] [stdout] 10:17:59 AM [vite] (client) hmr update /src/App.tsx
+[2026-10-08T10:17:59.599Z] [stdout] 10:17:59 AM [vite] (client) hmr update /src/components/layout/AppShell.tsx
+[2026-10-08T10:18:00.233Z] [stdout] 10:18:00 AM [vite] (client) hmr update /src/components/layout/AppShell.tsx
+[2026-10-08T10:18:02.581Z] [stdout] 10:18:02 AM [vite] (client) ✨ new dependencies optimized: @mui/material/FormControl, @mui/material/InputLabel, @mui/material/Select, @mui/material/Switch, @mui/material/FormControlLabel
+[2026-10-08T10:18:02.582Z] [stdout] 10:18:02 AM [vite] (client) ✨ optimized dependencies changed. reloading
+[2026-10-08T10:18:09.087Z] [monitor] [MONITOR] Health check warning: No output for 210s
+[2026-10-08T10:18:19.088Z] [monitor] [MONITOR] Health check warning: No output for 220s
+[2026-10-08T10:18:19.302Z] [stdout] 10:18:19 AM [vite] (client) hmr update /src/components/capture/QuickAddDialog.tsx
+[2026-10-08T10:18:20.082Z] [stdout] 10:18:20 AM [vite] (client) hmr update /src/components/capture/QuickAddDialog.tsx
+[2026-10-08T10:18:24.333Z] [stdout] 10:18:24 AM [vite] (client) hmr update /src/components/capture/CaptureToolsCard.tsx
+[2026-10-08T10:18:24.808Z] [stdout] 10:18:24 AM [vite] (client) hmr update /src/components/capture/CaptureToolsCard.tsx
+[2026-10-08T10:18:29.097Z] [monitor] [MONITOR] Health check warning: No output for 230s

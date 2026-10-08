@@ -23,6 +23,9 @@ import { LibraryPage, FavoritesPage, ArchivePage } from "./pages/library";
 import { ItemPage } from "./pages/item";
 import { CollectionsPage, CollectionDetailPage } from "./pages/collections";
 import { DashboardPage } from "./pages/dashboard";
+import { SettingsPage } from "./pages/settings";
+import { DigestPage } from "./pages/digest";
+import { SavePage } from "./pages/save";
 import { EmptyState } from "./components/ui/EmptyState";
 
 const NotFound = () => (
@@ -86,6 +89,9 @@ const AppContent = () => (
           <Route path="/collections" element={<CollectionsPage />} />
           <Route path="/collections/:id" element={<CollectionDetailPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/digest" element={<DigestPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/save" element={<SavePage />} />
           <Route path="/item/:id" element={<ItemPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
