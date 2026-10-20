@@ -13,7 +13,7 @@ import { canAnalyse, retagPatch } from "../../lib/capture";
 import { useLibrary } from "../../contexts/library";
 import type { StashItem } from "../../lib/types";
 
-/** Re-tag a non-video item (post, page, screenshot, note) from its saved text. */
+/** Re-tag a non-video item: screenshots are looked at again; posts, pages and notes are read from saved text. */
 export const ItemRetag: React.FC<{ item: StashItem }> = ({ item }) => {
   const { open } = useNotification();
   const { patchItem } = useLibrary();
@@ -31,7 +31,9 @@ export const ItemRetag: React.FC<{ item: StashItem }> = ({ item }) => {
     };
   }, []);
 
-  const enough = canAnalyse(item);
+  const isScreenshot = item.kind === "image" && !!item.image_url;
+  // a screenshot is looked at directly, so it needs no saved text
+  const enough = isScreenshot || canAnalyse(item);
 
   const run = async () => {
     setError("");
@@ -43,7 +45,13 @@ export const ItemRetag: React.FC<{ item: StashItem }> = ({ item }) => {
         return;
       }
       await patchItem(item.id, patch);
-      open?.({ type: "success", message: "Tags refreshed", description: "Gemini read this item and updated the metadata." });
+      open?.({
+        type: "success",
+        message: "Tags refreshed",
+        description: isScreenshot
+          ? "Gemini looked at the image and updated the description, text and tags."
+          : "Gemini read this item and updated the metadata.",
+      });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not refresh tags.");
     } finally {
@@ -73,7 +81,15 @@ export const ItemRetag: React.FC<{ item: StashItem }> = ({ item }) => {
           disabled={busy || configured !== true || !enough}
           onClick={() => void run()}
         >
-          {busy ? "Reading..." : item.ai_status === "tagged" ? "Retag with Gemini" : "Tag with Gemini"}
+          {busy
+            ? isScreenshot
+              ? "Looking..."
+              : "Reading..."
+            : item.ai_status === "tagged"
+            ? "Retag with Gemini"
+            : isScreenshot
+            ? "Look with Gemini"
+            : "Tag with Gemini"}
         </Button>
       </Box>
       {busy && <LinearProgress sx={{ borderRadius: 4 }} />}

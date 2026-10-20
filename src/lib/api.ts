@@ -280,6 +280,20 @@ export const geminiAnalyze = async (args: { text: string; platform?: string; url
   return unwrapResult<GeminiTags>(raw);
 };
 
+/**
+ * Gemini looks at a screenshot or image: describes it, transcribes visible text and returns tags.
+ * The image is sent as base64 (already downsized in the browser).
+ */
+export const geminiImage = async (args: { base64: string; mimeType: string; text?: string }): Promise<GeminiTags> => {
+  const raw = await executeFunction<unknown>("stash-gemini", {
+    action: "image",
+    image_base64: args.base64,
+    mime_type: args.mimeType,
+    ...(args.text ? { text: args.text } : {}),
+  });
+  return unwrapResult<GeminiTags>(raw);
+};
+
 /** Ask a question about a YouTube video; prior turns keep follow-ups in context. */
 export const geminiChat = async (
   url: string,

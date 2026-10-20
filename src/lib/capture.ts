@@ -1,5 +1,5 @@
-import { analyzeImage } from "./imageAnalysis";
-import { createItem, enrich, geminiAnalyze, geminiTags, uploadImage } from "./api";
+import { analyzeImage, prepareForVision } from "./imageAnalysis";
+import { createItem, enrich, geminiAnalyze, geminiImage, geminiTags, uploadImage } from "./api";
 import { detectPlatformFromUrl } from "./platforms";
 import { metaOEmbed, type MetaOEmbed } from "./meta";
 import { canonicalKey, type DuplicateIndex } from "./dedupe";
@@ -237,16 +237,68 @@ const MIN_ANALYSE = 60;
 /** True when an item has enough text for Gemini to say something useful about it. */
 export const canAnalyse = (i: Parameters<typeof analysableText>[0]): boolean => analysableText(i).length >= MIN_ANALYSE;
 
+/** Ask Gemini to look at a File. Returns null when it cannot (not configured, rate limit, unreadable). */
+export const lookWithGemini = async (
+  file: File,
+  hint?: string
+): Promise<{ g: GeminiTags | null; reason?: string; notConfigured?: boolean }> => {
+  try {
+    const { base64, mimeType } = await prepareForVision(file);
+    const g = await geminiImage({ base64, mimeType, text: hint });
+    if (!g.ok) return { g: null, reason: g.message || "Gemini could not read the image", notConfigured: g.status === "not-configured" };
+    return { g };
+  } catch (e) {
+    return { g: null, reason: e instanceof Error ? e.message : "Could not prepare the image" };
+  }
+};
+
+/** Fetch a stored image back as a File so Gemini can look at it again. */
+const fetchImageFile = async (url: string): Promise<File | null> => {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const blob = await res.blob();
+    if (!blob.type.startsWith("image/")) return null;
+    return new File([blob], "stored-image", { type: blob.type });
+  } catch {
+    return null;
+  }
+};
+
 /**
  * Fields to write back after Gemini re-tags an existing item. YouTube links are
- * watched end to end; everything else is read from its saved text. Returns null
- * with a reason when there is nothing to send or Gemini declines.
+ * watched end to end; screenshots are looked at again; everything else is read
+ * from its saved text. Returns null with a reason when there is nothing to send
+ * or Gemini declines.
  */
 export const retagPatch = async (
   item: StashItem
 ): Promise<{ patch: Partial<StashItem> | null; reason?: string; notConfigured?: boolean }> => {
   const isVideo = item.platform === "youtube" && !!item.url;
   let g: GeminiTags;
+  if (item.kind === "image" && item.image_url) {
+    const file = await fetchImageFile(item.image_url);
+    if (!file) return { patch: null, reason: "Could not load the saved image" };
+    const seen = await lookWithGemini(file, item.user_text ?? undefined);
+    if (!seen.g) return { patch: null, reason: seen.reason, notConfigured: seen.notConfigured };
+    const v = seen.g;
+    return {
+      patch: {
+        summary: v.summary || item.summary,
+        topics: v.topics?.length ? v.topics : item.topics,
+        suggested_tags: v.tags?.length ? v.tags : item.suggested_tags,
+        hashtags: v.hashtags?.length ? uniq([...v.hashtags, ...(item.hashtags ?? [])]).slice(0, 10) : item.hashtags,
+        entities: v.entities?.length ? cleanEntities(v.entities) : item.entities,
+        sentiment: v.sentiment || item.sentiment,
+        language: v.language || item.language,
+        image_description: v.description || item.image_description,
+        // never overwrite text the user corrected by hand with an empty read
+        extracted_text: v.extracted_text || item.extracted_text,
+        ai_status: "tagged",
+        ai_model: v.model ?? null,
+      },
+    };
+  }
   if (isVideo) {
     g = await geminiTags(item.url as string);
   } else {
@@ -289,14 +341,27 @@ export const captureOne = async (input: CaptureInput, { onProgress, known, allow
     let imagePath: string | null = null;
     let extracted = "";
     let imageDesc = "";
+    let visionTags: GeminiTags | null = null;
 
     if (input.kind === "image") {
-      emit("reading", 5, "Reading the image");
-      const analysis = await analyzeImage(input.file, (pct, phase) =>
-        emit("reading", Math.min(60, Math.round(pct * 0.6)), phase)
-      );
-      extracted = analysis.text;
-      imageDesc = analysis.description;
+      emit("reading", 5, "Looking at the image with Gemini");
+      // Gemini actually understands the picture (layout, charts, handwriting, what the screenshot is of).
+      // If it is unavailable, rate limited or fails, fall back to in-browser OCR so saving never blocks.
+      const seen = await lookWithGemini(input.file, input.text);
+      if (seen.g && (seen.g.extracted_text || seen.g.description)) {
+        visionTags = seen.g;
+        extracted = seen.g.extracted_text ?? "";
+        imageDesc = seen.g.description ?? "";
+        emit("reading", 55, "Gemini read the image");
+      } else {
+        if (seen.reason && !seen.notConfigured) console.warn("[StashSense] Gemini image understanding skipped:", seen.reason);
+        emit("reading", 10, "Reading text in the image");
+        const analysis = await analyzeImage(input.file, (pct, phase) =>
+          emit("reading", Math.min(60, Math.round(pct * 0.6)), phase)
+        );
+        extracted = analysis.text;
+        imageDesc = analysis.description;
+      }
       emit("uploading", 62, "Uploading to your library");
       const up = await uploadImage(input.file);
       imageUrl = up.url;
@@ -319,6 +384,8 @@ export const captureOne = async (input: CaptureInput, { onProgress, known, allow
 
     let r: EnrichResult | null = enrichRes.status === "fulfilled" ? enrichRes.value : null;
     let gem = gemRes.status === "fulfilled" && gemRes.value?.ok ? gemRes.value : null;
+    // a screenshot Gemini already looked at is tagged; no second text pass needed
+    if (!gem && visionTags) gem = visionTags;
 
     // Everything that is not a watchable video: let Gemini read the text we gathered
     // (caption, page text, transcript, OCR, note). Failures fall back to the rule-based tags.
@@ -363,7 +430,7 @@ export const captureOne = async (input: CaptureInput, { onProgress, known, allow
     const combinedText = [r?.title, r?.summary, userText, extracted].filter(Boolean).join(" ");
     const fallbackTitle =
       input.kind === "image"
-        ? (extracted.split("\n")[0]?.slice(0, 90) || input.file.name.replace(/\.[^.]+$/, ""))
+        ? (visionTags?.title?.slice(0, 90) || extracted.split("\n")[0]?.slice(0, 90) || input.file.name.replace(/\.[^.]+$/, ""))
         : input.kind === "note"
         ? input.text.split(/\n/)[0].slice(0, 90)
         : input.url;
@@ -375,7 +442,7 @@ export const captureOne = async (input: CaptureInput, { onProgress, known, allow
       kind: input.kind,
       url: url ?? null,
       platform,
-      author: r?.author || null,
+      author: r?.author || (input.kind === "image" ? visionTags?.author || null : null),
       posted_at: r?.posted_at || null,
       title: (r?.title && !/^Untitled/.test(r.title) ? r.title : fallbackTitle) || "Untitled",
       summary:

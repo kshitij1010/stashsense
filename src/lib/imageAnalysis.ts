@@ -124,6 +124,32 @@ const cleanOcr = (raw: string): string =>
     .join("\n")
     .trim();
 
+const MAX_SEND_EDGE = 1600;
+
+/**
+ * Downsize an image to a JPEG data payload small enough to send to Gemini.
+ * Keeps enough resolution (1600px on the long edge) for small screenshot text.
+ */
+export const prepareForVision = async (file: File): Promise<{ base64: string; mimeType: string }> => {
+  const img = await loadBitmap(file);
+  const scale = Math.min(1, MAX_SEND_EDGE / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.max(1, Math.round(img.naturalWidth * scale));
+  const h = Math.max(1, Math.round(img.naturalHeight * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas is unavailable");
+  // flatten transparency onto white so PNG screenshots do not turn black in JPEG
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(img, 0, 0, w, h);
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+  const base64 = dataUrl.split(",")[1] ?? "";
+  if (!base64) throw new Error("Could not encode the image");
+  return { base64, mimeType: "image/jpeg" };
+};
+
 export const analyzeImage = async (
   file: File,
   onProgress?: (pct: number, phase: string) => void

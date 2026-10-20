@@ -264,6 +264,18 @@ export const ItemPage = () => {
     }
   };
 
+  /**
+   * Append a block to the notes and store it right away. Only the notes field is
+   * written, so other unsaved edits in the draft are left alone, and the visible
+   * notes box is updated so a later Save cannot overwrite the appended text.
+   */
+  const appendToNotes = async (block: string) => {
+    const current = (draft.notes ?? item.notes ?? "").trimEnd();
+    const next = current ? `${current}\n\n${block}` : block;
+    await patchItem(item.id, { notes: next });
+    setDraft((d) => ({ ...d, notes: next }));
+  };
+
   const acceptSuggestion = (t: string) => {
     if ((draft.tags ?? []).includes(t)) return;
     set("tags", [...(draft.tags ?? []), t]);
@@ -390,7 +402,7 @@ export const ItemPage = () => {
 
           {item.platform === "youtube" && item.url && (
             <Section title="Chat with this video" icon={<MessageCircle size={17} />} action={<Typography variant="caption" color="text.secondary">ask follow-ups</Typography>}>
-              <VideoChat item={item} />
+              <VideoChat item={item} onSaveToNotes={appendToNotes} />
             </Section>
           )}
 

@@ -5,6 +5,7 @@ import Skeleton from "@mui/material/Skeleton";
 import { useSearchParams } from "react-router";
 import { Plus, Sparkles } from "lucide-react";
 import { BulkRetagDialog } from "./BulkRetagDialog";
+import { AutoRetagToggle } from "./AutoRetagToggle";
 import { useLibrary } from "../../contexts/library";
 import { SearchPanel, type SearchState } from "../search/SearchPanel";
 import { ItemCard } from "./ItemCard";
@@ -84,6 +85,13 @@ export const ItemBrowser: React.FC<Props> = ({ scope, emptyKind, emptyTitle, emp
         concepts={concepts}
       />
 
+      {/* kept mounted for the whole library page so a search never interrupts a background run */}
+      {emptyKind === "empty-library" && !loading && !error && items.length > 0 && (
+        <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 1 }}>
+          <AutoRetagToggle />
+        </Box>
+      )}
+
       {loading ? (
         <LoadingGrid />
       ) : error ? (
@@ -123,7 +131,7 @@ export const ItemBrowser: React.FC<Props> = ({ scope, emptyKind, emptyTitle, emp
         />
       ) : (
         <>
-        <Box sx={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 1, mb: 1.2 }}>
+        <Box sx={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 1.5, mb: 1.2, flexWrap: "wrap" }}>
           <Button size="small" color="inherit" startIcon={<Sparkles size={15} />} onClick={() => setRetagOpen(true)}>
             Retag {isFiltered ? "results" : "all"} with Gemini
           </Button>

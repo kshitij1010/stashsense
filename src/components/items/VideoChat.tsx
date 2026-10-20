@@ -7,14 +7,23 @@ import IconButton from "@mui/material/IconButton";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
-import { Bot, Send, Trash2, User } from "lucide-react";
+import { useNotification } from "@refinedev/core";
+import { Bot, Check, NotebookPen, Send, Trash2, User } from "lucide-react";
 import { geminiChat } from "../../lib/api";
 import type { StashItem } from "../../lib/types";
 
 interface Turn {
   role: "user" | "assistant";
   text: string;
+  /** true once this answer has been appended to the item's notes */
+  saved?: boolean;
 }
+
+/** One saved Q&A block, dated, appended below whatever the user already wrote. */
+export const formatChatNote = (question: string, answer: string, when = new Date()): string => {
+  const date = when.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+  return `Q: ${question.trim()}\nA: ${answer.trim()}\n(from video chat, ${date})`;
+};
 
 const STARTERS = [
   "What are the main points?",
@@ -26,9 +35,17 @@ const STARTERS = [
 /**
  * Ask follow-up questions about a YouTube video. Gemini re-reads the video for
  * every turn with the conversation so far, so answers stay grounded in it.
- * The conversation lives only in this panel; nothing is stored.
+ * The conversation itself lives only in this panel; individual answers can be
+ * saved into the item's notes with "Save to notes".
  */
-export const VideoChat: React.FC<{ item: StashItem; disabled?: boolean }> = ({ item, disabled }) => {
+export const VideoChat: React.FC<{
+  item: StashItem;
+  disabled?: boolean;
+  /** appends a block of text to the item's notes and stores it */
+  onSaveToNotes: (block: string) => Promise<void>;
+}> = ({ item, disabled, onSaveToNotes }) => {
+  const { open: notify } = useNotification();
+  const [savingIdx, setSavingIdx] = useState<number | null>(null);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -46,6 +63,34 @@ export const VideoChat: React.FC<{ item: StashItem; disabled?: boolean }> = ({ i
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [turns.length, busy]);
+
+  /** Save one answer (with the question that prompted it) into the item's notes. */
+  const saveAnswer = async (answerIndex: number) => {
+    const answer = turns[answerIndex];
+    if (!answer || answer.role !== "assistant" || answer.saved || savingIdx !== null) return;
+    // the question is the nearest user turn before this answer
+    let question = "";
+    for (let i = answerIndex - 1; i >= 0; i--) {
+      if (turns[i].role === "user") {
+        question = turns[i].text;
+        break;
+      }
+    }
+    setSavingIdx(answerIndex);
+    try {
+      await onSaveToNotes(formatChatNote(question || "Question about this video", answer.text));
+      setTurns((t) => t.map((x, i) => (i === answerIndex ? { ...x, saved: true } : x)));
+      notify?.({ type: "success", message: "Saved to notes", description: "Find it under Notes on this page." });
+    } catch (e) {
+      notify?.({
+        type: "error",
+        message: "Could not save to notes",
+        description: e instanceof Error ? e.message : "Please try again.",
+      });
+    } finally {
+      setSavingIdx(null);
+    }
+  };
 
   const ask = async (question: string) => {
     const q = question.trim();
@@ -131,6 +176,18 @@ export const VideoChat: React.FC<{ item: StashItem; disabled?: boolean }> = ({ i
                 }}
               >
                 <Typography sx={{ fontSize: 14, lineHeight: 1.6, whiteSpace: "pre-wrap" }}>{t.text}</Typography>
+                {t.role === "assistant" && (
+                  <Button
+                    size="small"
+                    color={t.saved ? "success" : "inherit"}
+                    disabled={t.saved || savingIdx !== null}
+                    onClick={() => void saveAnswer(i)}
+                    startIcon={t.saved ? <Check size={14} /> : <NotebookPen size={14} />}
+                    sx={{ mt: 0.8, ml: -0.8, fontSize: 12.5, fontWeight: 600, minHeight: 30 }}
+                  >
+                    {t.saved ? "Saved to notes" : savingIdx === i ? "Saving..." : "Save to notes"}
+                  </Button>
+                )}
               </Box>
             </Box>
           ))}

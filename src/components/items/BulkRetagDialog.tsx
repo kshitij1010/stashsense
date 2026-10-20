@@ -63,7 +63,7 @@ export const BulkRetagDialog: React.FC<Props> = ({ open, onClose, items, scopeLa
   }, [open]);
 
   const readable = useMemo(
-    () => items.filter((i) => (i.platform === "youtube" && !!i.url) || canAnalyse(i)),
+    () => items.filter((i) => (i.platform === "youtube" && !!i.url) || (i.kind === "image" && !!i.image_url) || canAnalyse(i)),
     [items]
   );
   const queue = useMemo(
@@ -167,7 +167,7 @@ export const BulkRetagDialog: React.FC<Props> = ({ open, onClose, items, scopeLa
         ) : (
           <Stack spacing={2}>
             <Typography variant="body2" color="text.secondary">
-              YouTube videos are watched end to end; posts, pages, screenshots and notes are read from their saved text.
+              YouTube videos are watched end to end, screenshots are looked at, and posts, pages and notes are read from their saved text.
               Your own tags and notes are never changed, only the generated metadata.
             </Typography>
 

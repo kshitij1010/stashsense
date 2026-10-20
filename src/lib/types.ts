@@ -159,6 +159,11 @@ export interface GeminiTags {
   language?: string;
   explanation?: string;
   answer?: string;
+  /** image action: what the picture shows, transcribed visible text, detected source app, visible author */
+  description?: string;
+  extracted_text?: string;
+  source_platform?: string;
+  author?: string;
 }
 
 export interface VideoExplanation {
