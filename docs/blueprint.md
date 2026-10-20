@@ -66,11 +66,11 @@ Global capture dialog/bar for links, images and notes, supporting multiple at on
 - [ ] Frontend: pass transcript, store new fields, Transcript section + re-analyze on item page
 - [ ] Index transcript/key points/mentions in semantic search
 - [ ] Deploy, test sentiment and enrichment with real inputs, typecheck
-- [ ] Add ElevenLabs Scribe transcript path to stash-enrich (secret ELEVENLABS_API_KEY) (in progress)
-- [ ] Wire frontend: api.ts/capture.ts send transcript + save new fields
-- [ ] Item page: Transcript section, paste box, re-transcribe, status explanation
-- [ ] Index transcript/key points in semantic search
-- [ ] Deploy, typecheck, verify in browser
+- [x] Add ElevenLabs Scribe transcript path to stash-enrich (secret ELEVENLABS_API_KEY)
+- [x] Wire frontend: api.ts/capture.ts send transcript + save new fields
+- [x] Item page: Transcript section, paste box, re-transcribe, status explanation
+- [x] Index transcript/key points in semantic search
+- [ ] Deploy, typecheck, verify in browser (in progress)
 
 ---
 

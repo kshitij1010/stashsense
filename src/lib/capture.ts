@@ -75,11 +75,26 @@ export const extractLinks = (raw: string): string[] => {
 
 const normaliseUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : `https://${u}`);
 
-const cleanEntities = (list: string[] | undefined): string[] =>
+const PLACE_WORDS = /\b(Zoo|Museum|Park|Beach|Island|Mountain|Mountains|Lake|River|Valley|Bridge|Airport|Station|Stadium|Square|Street|Avenue|Harbor|Harbour|Bay|Canyon|Desert|Forest|Falls|Castle|Palace|Cathedral|Temple|Square|Heights|County|City|Village)\b/;
+const COMPANY_WORDS = /\b(Inc|Corp|Corporation|LLC|Ltd|Labs|Technologies|Systems|Studios?|Group|Capital|Ventures|Partners|Foundation|University|Institute|Agency|Company|Bank|Media|Networks|Software|Solutions)\b/;
+
+/** The extractor types any capitalised multi-word name as a person; correct the obvious places and companies. */
+export const retypeEntity = (e: string): string => {
+  const i = e.indexOf(":");
+  if (i <= 0) return e;
+  const kind = e.slice(0, i);
+  const name = e.slice(i + 1);
+  if (kind !== "person") return e;
+  if (PLACE_WORDS.test(name)) return `place:${name}`;
+  if (COMPANY_WORDS.test(name)) return `company:${name}`;
+  return e;
+};
+
+export const cleanEntities = (list: string[] | undefined): string[] =>
   [...new Set((list ?? []).filter((e) => {
     const name = e.includes(":") ? e.split(":").slice(1).join(":") : e;
     return name.length > 2 && !/^(Video|Official|Image|Photo|Post|Link|Page|Home|Read|More|Click|Today|Subscribe)$/i.test(name);
-  }))].slice(0, 12);
+  }).map(retypeEntity))].slice(0, 12);
 
 const cleanTopics = (list: string[] | undefined): string[] =>
   [...new Set((list ?? []).map((t) => t.replace(/[.,;:!?]+$/g, "").trim()).filter((t) => t.length > 2))].slice(0, 8);
