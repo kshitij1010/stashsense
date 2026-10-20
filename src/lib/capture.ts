@@ -1,9 +1,9 @@
 import { analyzeImage } from "./imageAnalysis";
-import { createItem, enrich, uploadImage } from "./api";
+import { createItem, enrich, geminiTags, uploadImage } from "./api";
 import { detectPlatformFromUrl } from "./platforms";
 import { metaOEmbed, type MetaOEmbed } from "./meta";
 import { canonicalKey, type DuplicateIndex } from "./dedupe";
-import type { EnrichResult, StashItem } from "./types";
+import type { EnrichResult, GeminiTags, StashItem } from "./types";
 
 export type CaptureInput =
   | { id: string; kind: "link"; url: string; text?: string }
@@ -185,6 +185,26 @@ const mergeInstagram = (r: EnrichResult | null, ig: MetaOEmbed | null): EnrichRe
   };
 };
 
+/**
+ * Overlay Gemini's whole-video understanding on the generic enrich result.
+ * Gemini watched and listened to the video, so its tags, topics, entities and
+ * summary outrank the rule-based ones; the page fetch still supplies the
+ * thumbnail, author, date and embed.
+ */
+export const mergeGemini = (base: EnrichResult, g: GeminiTags): EnrichResult => ({
+  ...base,
+  title: base.title && !/^Untitled/.test(base.title) ? base.title : g.title || base.title,
+  summary: g.summary || base.summary,
+  topics: g.topics?.length ? g.topics : base.topics,
+  entities: g.entities?.length ? g.entities : base.entities,
+  hashtags: uniq([...(g.hashtags ?? []), ...(base.hashtags ?? [])]).slice(0, 10),
+  content_type: g.content_type && g.content_type !== "other" ? g.content_type : base.content_type,
+  sentiment: g.sentiment || base.sentiment,
+  language: g.language || base.language,
+  suggested_tags: g.tags?.length ? g.tags : base.suggested_tags,
+  key_points: [],
+});
+
 /** Runs the whole capture pipeline for one input and stores the item. */
 export const captureOne = async (input: CaptureInput, { onProgress, known, allowDuplicates }: SaveOptions): Promise<StashItem> => {
   const emit = (stage: CaptureStage, pct: number, label: string) => onProgress({ stage, pct, label });
@@ -222,12 +242,18 @@ export const captureOne = async (input: CaptureInput, { onProgress, known, allow
     const userText = input.text;
     const isInstagram = !!url && detectPlatformFromUrl(url) === "instagram";
 
-    const [enrichRes, igRes] = await Promise.allSettled([
+    const isYouTube = !!url && detectPlatformFromUrl(url) === "youtube";
+
+    const [enrichRes, igRes, gemRes] = await Promise.allSettled([
       enrich({ url, text: userText, kind: input.kind, extracted_text: extracted, image_description: imageDesc }),
       isInstagram && url ? metaOEmbed(url) : Promise.resolve(null),
+      isYouTube && url ? geminiTags(url) : Promise.resolve(null),
     ]);
 
     let r: EnrichResult | null = enrichRes.status === "fulfilled" ? enrichRes.value : null;
+    const gem = gemRes.status === "fulfilled" && gemRes.value?.ok ? gemRes.value : null;
+    if (gem && r) r = mergeGemini(r, gem);
+    else if (gem) r = mergeGemini(EMPTY_ENRICH, gem);
     if (enrichRes.status === "rejected") console.warn("[StashSense] enrich failed, saving with basics only", enrichRes.reason);
     const ig = igRes.status === "fulfilled" ? igRes.value : null;
     r = mergeInstagram(r, ig);
@@ -291,6 +317,8 @@ export const captureOne = async (input: CaptureInput, { onProgress, known, allow
       post_meta: r?.post_meta ? JSON.stringify(r.post_meta) : null,
       mentions: (r?.mentions ?? []).slice(0, 8),
       outbound_links: (r?.outbound_links ?? []).slice(0, 8),
+      ai_status: gem ? "tagged" : null,
+      ai_model: gem?.model ?? null,
     });
 
     emit("done", 100, "Saved");

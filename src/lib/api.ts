@@ -2,6 +2,7 @@ import { taruviAuthProvider, taruviDataProvider, taruviStorageProvider } from ".
 import { executeFunction } from "../utils/functionHelpers";
 import type {
   EnrichResult,
+  GeminiTags,
   ItemCollectionLink,
   StashCollection,
   StashItem,
@@ -254,3 +255,27 @@ export const reanalyzeItem = async (item: StashItem, transcript: string): Promis
     known_title: item.title ?? undefined,
     known_author: item.author ?? undefined,
   });
+
+/* ----------------------------- gemini ----------------------------- */
+
+/** Whether the server has a Gemini key configured (the key itself is never exposed). */
+export const geminiStatus = async (): Promise<GeminiTags> => {
+  try {
+    const raw = await executeFunction<unknown>("stash-gemini", { action: "status" });
+    return unwrapResult<GeminiTags>(raw);
+  } catch {
+    return { ok: false, configured: false };
+  }
+};
+
+/** Gemini watches the whole YouTube video and returns compact metadata tags. */
+export const geminiTags = async (url: string): Promise<GeminiTags> => {
+  const raw = await executeFunction<unknown>("stash-gemini", { action: "tags", url });
+  return unwrapResult<GeminiTags>(raw);
+};
+
+/** Gemini watches the whole YouTube video and writes a NotebookLM-style explanation. */
+export const geminiExplain = async (url: string): Promise<GeminiTags> => {
+  const raw = await executeFunction<unknown>("stash-gemini", { action: "explain", url });
+  return unwrapResult<GeminiTags>(raw);
+};

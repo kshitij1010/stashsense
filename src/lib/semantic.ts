@@ -180,6 +180,25 @@ interface FieldDef {
 const entityNames = (it: StashItem) =>
   (it.entities ?? []).map((e) => (e.includes(":") ? e.split(":").slice(1).join(":") : e));
 
+/** Readable text of a stored video explanation (overview, headings, takeaways), for indexing. */
+const explanationText = (raw: string | null | undefined): string => {
+  if (!raw) return "";
+  try {
+    const j = JSON.parse(raw) as {
+      overview?: string;
+      sections?: Array<{ heading?: string; explanation?: string }>;
+      key_takeaways?: string[];
+    };
+    return [
+      j.overview ?? "",
+      ...(j.sections ?? []).map((s) => `${s.heading ?? ""} ${s.explanation ?? ""}`),
+      ...(j.key_takeaways ?? []),
+    ].join(" ");
+  } catch {
+    return "";
+  }
+};
+
 const FIELDS: FieldDef[] = [
   { key: "title", label: "Title", weight: 5, get: (i) => i.title ?? "" },
   { key: "tags", label: "Tag", weight: 4.5, get: (i) => (i.tags ?? []).join(" ") },
@@ -197,6 +216,7 @@ const FIELDS: FieldDef[] = [
   { key: "key_points", label: "Key point", weight: 2, get: (i) => (i.key_points ?? []).join(" ") },
   { key: "mentions", label: "Mention", weight: 1.5, get: (i) => (i.mentions ?? []).join(" ") },
   { key: "transcript", label: "Transcript", weight: 1.3, get: (i) => (i.transcript ?? "").slice(0, 20000) },
+  { key: "ai_explanation", label: "Video explanation", weight: 1.1, get: (i) => explanationText(i.ai_explanation) },
 ];
 
 interface IndexedField {
@@ -435,6 +455,7 @@ const itemVector = (it: StashItem): Map<string, number> => {
   add((it.extracted_text ?? "").slice(0, 600), 0.5);
   add((it.key_points ?? []).join(" "), 0.9);
   add((it.transcript ?? "").slice(0, 1500), 0.4);
+  add(explanationText(it.ai_explanation).slice(0, 1500), 0.6);
   return v;
 };
 

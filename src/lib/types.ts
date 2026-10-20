@@ -38,6 +38,9 @@ export interface StashItem {
   post_meta?: string | null;
   mentions?: string[] | null;
   outbound_links?: string[] | null;
+  ai_explanation?: string | null;
+  ai_status?: string | null;
+  ai_model?: string | null;
   created_at?: string | null;
   updated_at?: string | null;
 }
@@ -137,4 +140,29 @@ export interface SearchHit {
   reasons: MatchReason[];
   /** highlight tokens (lowercased) to emphasise in the UI */
   highlight: string[];
+}
+
+export interface GeminiTags {
+  ok: boolean;
+  status?: string;
+  message?: string;
+  configured?: boolean;
+  model?: string;
+  title?: string;
+  summary?: string;
+  topics?: string[];
+  tags?: string[];
+  hashtags?: string[];
+  entities?: string[];
+  content_type?: string;
+  sentiment?: string;
+  language?: string;
+  explanation?: string;
+}
+
+export interface VideoExplanation {
+  overview: string;
+  sections: Array<{ heading: string; explanation: string; timestamp?: string }>;
+  key_takeaways: string[];
+  worth_knowing?: string;
 }

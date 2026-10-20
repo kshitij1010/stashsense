@@ -1,0 +1,189 @@
+[2026-10-20T18:15:20.328Z] [monitor] [MONITOR] Health check warning: No output for 59s
+[2026-10-20T18:15:30.328Z] [monitor] [MONITOR] Health check warning: No output for 69s
+[2026-10-20T18:15:40.329Z] [monitor] [MONITOR] Health check warning: No output for 79s
+[2026-10-20T18:15:50.330Z] [monitor] [MONITOR] Health check warning: No output for 89s
+[2026-10-20T18:16:00.331Z] [monitor] [MONITOR] Health check warning: No output for 99s
+[2026-10-20T18:16:10.330Z] [monitor] [MONITOR] Health check warning: No output for 109s
+[2026-10-20T18:16:20.329Z] [monitor] [MONITOR] Health check warning: No output for 119s
+[2026-10-20T18:16:30.331Z] [monitor] [MONITOR] Health check warning: No output for 129s
+[2026-10-20T18:16:40.337Z] [monitor] [MONITOR] Health check warning: No output for 139s
+[2026-10-20T18:16:50.333Z] [monitor] [MONITOR] Health check warning: No output for 149s
+[2026-10-20T18:17:00.330Z] [monitor] [MONITOR] Health check warning: No output for 159s
+[2026-10-20T18:17:10.333Z] [monitor] [MONITOR] Health check warning: No output for 169s
+[2026-10-20T18:17:20.333Z] [monitor] [MONITOR] Health check warning: No output for 179s
+[2026-10-20T18:17:30.333Z] [monitor] [MONITOR] Health check warning: No output for 189s
+[2026-10-20T18:17:40.332Z] [monitor] [MONITOR] Health check warning: No output for 199s
+[2026-10-20T18:17:50.332Z] [monitor] [MONITOR] Health check warning: No output for 209s
+[2026-10-20T18:18:00.334Z] [monitor] [MONITOR] Health check warning: No output for 219s
+[2026-10-20T18:18:10.333Z] [monitor] [MONITOR] Health check warning: No output for 229s
+[2026-10-20T18:18:20.335Z] [monitor] [MONITOR] Health check warning: No output for 239s
+[2026-10-20T18:18:26.872Z] [stdout] 6:18:26 PM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/BulkImportDialog.tsx
+[2026-10-20T18:18:27.539Z] [stdout] 6:18:27 PM [vite] (client) hmr update /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:18:27.990Z] [stdout] 6:18:27 PM [vite] (client) hmr update /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:18:28.340Z] [stdout] 6:18:28 PM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-20T18:18:28.341Z] [stdout] 6:18:28 PM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/item/index.tsx, /src/pages/digest/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:18:50.335Z] [monitor] [MONITOR] Health check warning: No output for 22s
+[2026-10-20T18:19:00.332Z] [monitor] [MONITOR] Health check warning: No output for 32s
+[2026-10-20T18:19:10.332Z] [monitor] [MONITOR] Health check warning: No output for 42s
+[2026-10-20T18:19:20.336Z] [monitor] [MONITOR] Health check warning: No output for 52s
+[2026-10-20T18:19:30.335Z] [monitor] [MONITOR] Health check warning: No output for 62s
+[2026-10-20T18:19:40.336Z] [monitor] [MONITOR] Health check warning: No output for 72s
+[2026-10-20T18:19:47.003Z] [stdout] 6:19:47 PM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:19:47.438Z] [stdout] 6:19:47 PM [vite] (client) hmr update /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:19:48.440Z] [stdout] 6:19:48 PM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-20T18:19:48.441Z] [stdout] 6:19:48 PM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/item/index.tsx, /src/pages/digest/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:20:10.335Z] [monitor] [MONITOR] Health check warning: No output for 22s
+[2026-10-20T18:20:20.336Z] [monitor] [MONITOR] Health check warning: No output for 32s
+[2026-10-20T18:20:30.336Z] [monitor] [MONITOR] Health check warning: No output for 42s
+[2026-10-20T18:20:40.341Z] [monitor] [MONITOR] Health check warning: No output for 52s
+[2026-10-20T18:20:50.342Z] [monitor] [MONITOR] Health check warning: No output for 62s
+[2026-10-20T18:21:00.353Z] [monitor] [MONITOR] Health check warning: No output for 72s
+[2026-10-20T18:21:10.353Z] [monitor] [MONITOR] Health check warning: No output for 82s
+[2026-10-20T18:21:20.350Z] [monitor] [MONITOR] Health check warning: No output for 92s
+[2026-10-20T18:21:30.346Z] [monitor] [MONITOR] Health check warning: No output for 102s
+[2026-10-20T18:21:40.357Z] [monitor] [MONITOR] Health check warning: No output for 112s
+[2026-10-20T18:21:50.352Z] [monitor] [MONITOR] Health check warning: No output for 122s
+[2026-10-20T18:22:00.347Z] [monitor] [MONITOR] Health check warning: No output for 132s
+[2026-10-20T18:22:10.350Z] [monitor] [MONITOR] Health check warning: No output for 142s
+[2026-10-20T18:22:20.348Z] [monitor] [MONITOR] Health check warning: No output for 152s
+[2026-10-20T18:22:30.354Z] [monitor] [MONITOR] Health check warning: No output for 162s
+[2026-10-20T18:22:40.346Z] [monitor] [MONITOR] Health check warning: No output for 172s
+[2026-10-20T18:22:50.346Z] [monitor] [MONITOR] Health check warning: No output for 182s
+[2026-10-20T18:23:00.347Z] [monitor] [MONITOR] Health check warning: No output for 192s
+[2026-10-20T18:23:10.350Z] [monitor] [MONITOR] Health check warning: No output for 202s
+[2026-10-20T18:23:20.351Z] [monitor] [MONITOR] Health check warning: No output for 212s
+[2026-10-20T18:23:30.350Z] [monitor] [MONITOR] Health check warning: No output for 222s
+[2026-10-20T18:23:40.353Z] [monitor] [MONITOR] Health check warning: No output for 232s
+[2026-10-20T18:23:50.349Z] [monitor] [MONITOR] Health check warning: No output for 242s
+[2026-10-20T18:24:00.351Z] [monitor] [MONITOR] Health check warning: No output for 252s
+[2026-10-20T18:24:10.350Z] [monitor] [MONITOR] Health check warning: No output for 262s
+[2026-10-20T18:24:20.349Z] [monitor] [MONITOR] Health check warning: No output for 272s
+[2026-10-20T18:24:30.349Z] [monitor] [MONITOR] Health check warning: No output for 282s
+[2026-10-20T18:24:40.351Z] [monitor] [MONITOR] Health check warning: No output for 292s
+[2026-10-20T18:24:50.351Z] [monitor] [MONITOR] Health check warning: No output for 302s
+[2026-10-20T18:25:00.352Z] [monitor] [MONITOR] Health check warning: No output for 312s
+[2026-10-20T18:25:10.352Z] [monitor] [MONITOR] Health check warning: No output for 322s
+[2026-10-20T18:25:20.354Z] [monitor] [MONITOR] Health check warning: No output for 332s
+[2026-10-20T18:25:30.353Z] [monitor] [MONITOR] Health check warning: No output for 342s
+[2026-10-20T18:25:40.356Z] [monitor] [MONITOR] Health check warning: No output for 352s
+[2026-10-20T18:25:50.354Z] [monitor] [MONITOR] Health check warning: No output for 362s
+[2026-10-20T18:26:00.353Z] [monitor] [MONITOR] Health check warning: No output for 372s
+[2026-10-20T18:26:10.353Z] [monitor] [MONITOR] Health check warning: No output for 382s
+[2026-10-20T18:26:20.353Z] [monitor] [MONITOR] Health check warning: No output for 392s
+[2026-10-20T18:26:30.354Z] [monitor] [MONITOR] Health check warning: No output for 402s
+[2026-10-20T18:26:40.354Z] [monitor] [MONITOR] Health check warning: No output for 412s
+[2026-10-20T18:26:50.353Z] [monitor] [MONITOR] Health check warning: No output for 422s
+[2026-10-20T18:27:00.355Z] [monitor] [MONITOR] Health check warning: No output for 432s
+[2026-10-20T18:27:10.354Z] [monitor] [MONITOR] Health check warning: No output for 442s
+[2026-10-20T18:27:20.356Z] [monitor] [MONITOR] Health check warning: No output for 452s
+[2026-10-20T18:27:30.355Z] [monitor] [MONITOR] Health check warning: No output for 462s
+[2026-10-20T18:27:40.355Z] [monitor] [MONITOR] Health check warning: No output for 472s
+[2026-10-20T18:27:50.355Z] [monitor] [MONITOR] Health check warning: No output for 482s
+[2026-10-20T18:28:00.357Z] [monitor] [MONITOR] Health check warning: No output for 492s
+[2026-10-20T18:28:10.356Z] [monitor] [MONITOR] Health check warning: No output for 502s
+[2026-10-20T18:28:20.355Z] [monitor] [MONITOR] Health check warning: No output for 512s
+[2026-10-20T18:28:30.355Z] [monitor] [MONITOR] Health check warning: No output for 522s
+[2026-10-20T18:28:40.358Z] [monitor] [MONITOR] Health check warning: No output for 532s
+[2026-10-20T18:28:50.360Z] [monitor] [MONITOR] Health check warning: No output for 542s
+[2026-10-20T18:29:00.355Z] [monitor] [MONITOR] Health check warning: No output for 552s
+[2026-10-20T18:29:10.356Z] [monitor] [MONITOR] Health check warning: No output for 562s
+[2026-10-20T18:29:20.355Z] [monitor] [MONITOR] Health check warning: No output for 572s
+[2026-10-20T18:29:30.357Z] [monitor] [MONITOR] Health check warning: No output for 582s
+[2026-10-20T18:29:40.357Z] [monitor] [MONITOR] Health check warning: No output for 592s
+[2026-10-20T18:29:50.358Z] [monitor] [MONITOR] Health check warning: No output for 602s
+[2026-10-20T18:30:00.359Z] [monitor] [MONITOR] Health check warning: No output for 612s
+[2026-10-20T18:30:10.359Z] [monitor] [MONITOR] Health check warning: No output for 622s
+[2026-10-20T18:30:20.360Z] [monitor] [MONITOR] Health check warning: No output for 632s
+[2026-10-20T18:30:30.361Z] [monitor] [MONITOR] Health check warning: No output for 642s
+[2026-10-20T18:30:40.358Z] [monitor] [MONITOR] Health check warning: No output for 652s
+[2026-10-20T18:30:50.360Z] [monitor] [MONITOR] Health check warning: No output for 662s
+[2026-10-20T18:31:00.358Z] [monitor] [MONITOR] Health check warning: No output for 672s
+[2026-10-20T18:31:10.358Z] [monitor] [MONITOR] Health check warning: No output for 682s
+[2026-10-20T18:31:20.358Z] [monitor] [MONITOR] Health check warning: No output for 692s
+[2026-10-20T18:31:30.358Z] [monitor] [MONITOR] Health check warning: No output for 702s
+[2026-10-20T18:31:40.358Z] [monitor] [MONITOR] Health check warning: No output for 712s
+[2026-10-20T18:31:50.357Z] [monitor] [MONITOR] Health check warning: No output for 722s
+[2026-10-20T18:32:00.360Z] [monitor] [MONITOR] Health check warning: No output for 732s
+[2026-10-20T18:32:10.361Z] [monitor] [MONITOR] Health check warning: No output for 742s
+[2026-10-20T18:32:20.362Z] [monitor] [MONITOR] Health check warning: No output for 752s
+[2026-10-20T18:32:30.361Z] [monitor] [MONITOR] Health check warning: No output for 762s
+[2026-10-20T18:32:40.360Z] [monitor] [MONITOR] Health check warning: No output for 772s
+[2026-10-20T18:32:50.361Z] [monitor] [MONITOR] Health check warning: No output for 782s
+[2026-10-20T18:32:53.331Z] [stdout] 6:32:53 PM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/components/search/SearchPanel.tsx
+[2026-10-20T18:32:54.631Z] [stdout] 6:32:54 PM [vite] (client) hmr invalidate /src/components/search/SearchPanel.tsx Could not Fast Refresh ("countActiveFilters" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-20T18:32:54.631Z] [stdout] 6:32:54 PM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx
+[2026-10-20T18:32:57.217Z] [stdout] 6:32:57 PM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/components/search/SearchPanel.tsx
+[2026-10-20T18:32:57.456Z] [stderr] 195|      XEOF
+[2026-10-20T18:32:57.456Z] [stderr] 198|      grep -n "enrich(" src/lib/capture.ts; sed -n 140,340p src/lib/capture.ts
+[2026-10-20T18:32:57.456Z] [stderr] 197|      sed -n 1,12p src/lib/api.ts
+[2026-10-20T18:32:57.456Z] [stderr] |             ^
+[2026-10-20T18:32:57.456Z] [stderr] 196|      sed -i 's/^  EnrichResult,$/  EnrichResult,\n  GeminiTags,/' src/lib/api.ts
+[2026-10-20T18:32:57.456Z] [stderr] File: /workspace/i-f46173b6-713f-40b9-ac14-58c8013d7eac/src/lib/types.ts:196:11
+[2026-10-20T18:32:57.456Z] [stderr] 194|      };
+[2026-10-20T18:32:57.456Z] [stderr] Expected ";" but found "'s/^  EnrichResult,$/  EnrichResult,\\n  GeminiTags,/'"
+[2026-10-20T18:32:57.456Z] [stderr] Plugin: vite:esbuild
+[2026-10-20T18:32:57.456Z] [stderr] /workspace/i-f46173b6-713f-40b9-ac14-58c8013d7eac/src/lib/types.ts:196:11: ERROR: Expected ";" but found "'s/^  EnrichResult,$/  EnrichResult,\\n  GeminiTags,/'"
+[2026-10-20T18:32:57.456Z] [stderr] 6:32:57 PM [vite] (client) Pre-transform error: Transform failed with 1 error:
+[2026-10-20T18:32:57.463Z] [stderr] 6:32:57 PM [vite] (client) Pre-transform error: Transform failed with 1 error:
+[2026-10-20T18:32:57.463Z] [stderr] 194|      };
+[2026-10-20T18:32:57.463Z] [stderr] 195|      XEOF
+[2026-10-20T18:32:57.463Z] [stderr] Expected ";" but found "'s/^  EnrichResult,$/  EnrichResult,\\n  GeminiTags,/'"
+[2026-10-20T18:32:57.463Z] [stderr] File: /workspace/i-f46173b6-713f-40b9-ac14-58c8013d7eac/src/lib/types.ts:196:11
+[2026-10-20T18:32:57.463Z] [stderr] 198|      grep -n "enrich(" src/lib/capture.ts; sed -n 140,340p src/lib/capture.ts
+[2026-10-20T18:32:57.463Z] [stderr] Plugin: vite:esbuild
+[2026-10-20T18:32:57.463Z] [stderr] 197|      sed -n 1,12p src/lib/api.ts
+[2026-10-20T18:32:57.463Z] [stderr] /workspace/i-f46173b6-713f-40b9-ac14-58c8013d7eac/src/lib/types.ts:196:11: ERROR: Expected ";" but found "'s/^  EnrichResult,$/  EnrichResult,\\n  GeminiTags,/'"
+[2026-10-20T18:32:57.463Z] [stderr] |             ^
+[2026-10-20T18:32:57.463Z] [stderr] 196|      sed -i 's/^  EnrichResult,$/  EnrichResult,\n  GeminiTags,/' src/lib/api.ts
+[2026-10-20T18:32:57.668Z] [stderr] 6:32:57 PM [vite] Internal server error: Transform failed with 1 error:
+[2026-10-20T18:32:57.668Z] [stderr] at Pipe.onStreamRead (node:internal/stream_base_commons:191:23)
+[2026-10-20T18:32:57.668Z] [stderr] at Readable.push (node:internal/streams/readable:392:5)
+[2026-10-20T18:32:57.668Z] [stderr] 197|      sed -n 1,12p src/lib/api.ts
+[2026-10-20T18:32:57.668Z] [stderr] |             ^
+[2026-10-20T18:32:57.668Z] [stderr] 196|      sed -i 's/^  EnrichResult,$/  EnrichResult,\n  GeminiTags,/' src/lib/api.ts
+[2026-10-20T18:32:57.668Z] [stderr] 195|      XEOF
+[2026-10-20T18:32:57.668Z] [stderr] 198|      grep -n "enrich(" src/lib/capture.ts; sed -n 140,340p src/lib/capture.ts
+[2026-10-20T18:32:57.668Z] [stderr] 194|      };
+[2026-10-20T18:32:57.668Z] [stderr] Expected ";" but found "'s/^  EnrichResult,$/  EnrichResult,\\n  GeminiTags,/'"
+[2026-10-20T18:32:57.668Z] [stderr] File: /workspace/i-f46173b6-713f-40b9-ac14-58c8013d7eac/src/lib/types.ts:196:11
+[2026-10-20T18:32:57.668Z] [stderr] Plugin: vite:esbuild
+[2026-10-20T18:32:57.668Z] [stderr] at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+[2026-10-20T18:32:57.668Z] [stderr] /workspace/i-f46173b6-713f-40b9-ac14-58c8013d7eac/src/lib/types.ts:196:11: ERROR: Expected ";" but found "'s/^  EnrichResult,$/  EnrichResult,\\n  GeminiTags,/'"
+[2026-10-20T18:32:57.668Z] [stderr] at addChunk (node:internal/streams/readable:561:12)
+[2026-10-20T18:32:57.668Z] [stderr] at handleIncomingPacket (/workspace/i-f46173b6-713f-40b9-ac14-58c8013d7eac/node_modules/esbuild/lib/main.js:658:12)
+[2026-10-20T18:32:57.668Z] [stderr] at responseCallbacks.<computed> (/workspace/i-f46173b6-713f-40b9-ac14-58c8013d7eac/node_modules/esbuild/lib/main.js:603:9)
+[2026-10-20T18:32:57.668Z] [stderr] at Socket.emit (node:events:524:28)
+[2026-10-20T18:32:57.668Z] [stderr] at /workspace/i-f46173b6-713f-40b9-ac14-58c8013d7eac/node_modules/esbuild/lib/main.js:736:50
+[2026-10-20T18:32:57.668Z] [stderr] at Socket.readFromStdout (/workspace/i-f46173b6-713f-40b9-ac14-58c8013d7eac/node_modules/esbuild/lib/main.js:581:7)
+[2026-10-20T18:32:57.668Z] [stderr] at failureErrorWithLog (/workspace/i-f46173b6-713f-40b9-ac14-58c8013d7eac/node_modules/esbuild/lib/main.js:1467:15)
+[2026-10-20T18:33:08.295Z] [stdout] 6:33:08 PM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/components/search/SearchPanel.tsx
+[2026-10-20T18:33:09.562Z] [stdout] 6:33:09 PM [vite] (client) hmr invalidate /src/components/search/SearchPanel.tsx Could not Fast Refresh ("countActiveFilters" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-20T18:33:09.562Z] [stdout] 6:33:09 PM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx
+[2026-10-20T18:33:13.766Z] [stdout] 6:33:13 PM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:33:15.378Z] [stdout] 6:33:15 PM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-20T18:33:15.379Z] [stdout] 6:33:15 PM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/item/index.tsx, /src/pages/digest/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:33:16.736Z] [stdout] 6:33:16 PM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:33:22.704Z] [stdout] 6:33:22 PM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:33:23.900Z] [stdout] 6:33:23 PM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-20T18:33:23.901Z] [stdout] 6:33:23 PM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/item/index.tsx, /src/pages/digest/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:33:25.514Z] [stdout] 6:33:25 PM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:33:26.025Z] [stdout] 6:33:26 PM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-20T18:33:26.025Z] [stdout] 6:33:26 PM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/item/index.tsx, /src/pages/digest/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:33:26.372Z] [stdout] 6:33:26 PM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:33:26.970Z] [stdout] 6:33:26 PM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:33:27.389Z] [stdout] 6:33:27 PM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:33:28.860Z] [stdout] 6:33:28 PM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-20T18:33:28.861Z] [stdout] 6:33:28 PM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/item/index.tsx, /src/pages/digest/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx
+[2026-10-20T18:33:45.736Z] [stdout] 6:33:45 PM [vite] (client) hmr update /src/pages/item/index.tsx
+[2026-10-20T18:33:46.898Z] [stdout] 6:33:46 PM [vite] (client) hmr update /src/pages/item/index.tsx
+[2026-10-20T18:33:59.451Z] [stdout] 6:33:59 PM [vite] (client) hmr update /src/pages/item/index.tsx
+[2026-10-20T18:34:00.438Z] [stdout] 6:34:00 PM [vite] (client) hmr update /src/pages/item/index.tsx
+[2026-10-20T18:34:21.835Z] [stdout] 6:34:21 PM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/item/index.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx
+[2026-10-20T18:34:22.883Z] [stdout] 6:34:22 PM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/item/index.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx
+[2026-10-20T18:34:23.258Z] [stdout] 6:34:23 PM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-20T18:34:23.259Z] [stdout] 6:34:23 PM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/item/index.tsx, /src/pages/digest/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/VideoExplainer.tsx
+[2026-10-20T18:34:23.909Z] [stdout] 6:34:23 PM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/item/index.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx
+[2026-10-20T18:34:28.088Z] [stdout] 6:34:28 PM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/item/index.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx
+[2026-10-20T18:34:28.880Z] [stdout] 6:34:28 PM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/item/index.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx
+[2026-10-20T18:34:29.480Z] [stdout] 6:34:29 PM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-10-20T18:34:29.480Z] [stdout] 6:34:29 PM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/item/index.tsx, /src/pages/digest/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/VideoExplainer.tsx

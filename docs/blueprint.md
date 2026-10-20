@@ -70,7 +70,7 @@ Global capture dialog/bar for links, images and notes, supporting multiple at on
 - [x] Wire frontend: api.ts/capture.ts send transcript + save new fields
 - [x] Item page: Transcript section, paste box, re-transcribe, status explanation
 - [x] Index transcript/key points in semantic search
-- [ ] Deploy, typecheck, verify in browser (in progress)
+- [x] Deploy, typecheck, verify in browser
 
 ---
 

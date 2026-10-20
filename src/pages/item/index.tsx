@@ -40,6 +40,7 @@ import {
   Package,
   Save,
   Smile,
+  Sparkles,
   Star,
   Trash2,
   User,
@@ -51,6 +52,7 @@ import { TagChip } from "../../components/ui/TagChip";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ItemCard } from "../../components/items/ItemCard";
 import { TranscriptPanel } from "../../components/items/TranscriptPanel";
+import { VideoExplainer } from "../../components/items/VideoExplainer";
 import { MasonryGrid } from "../../components/items/MasonryGrid";
 import { CONTENT_TYPES, LANGUAGE_NAMES, SENTIMENTS, platformMeta } from "../../lib/platforms";
 import { findRelated } from "../../lib/semantic";
@@ -374,6 +376,12 @@ export const ItemPage = () => {
                   </Typography>
                 ))}
               </Box>
+            </Section>
+          )}
+
+          {item.platform === "youtube" && item.url && (
+            <Section title="Explain this video" icon={<Sparkles size={17} />} action={<Typography variant="caption" color="text.secondary">on demand</Typography>}>
+              <VideoExplainer item={item} />
             </Section>
           )}
 
