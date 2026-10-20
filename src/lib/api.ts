@@ -5,6 +5,7 @@ import type {
   ItemCollectionLink,
   StashCollection,
   StashItem,
+  TranscribeResult,
 } from "./types";
 
 export const BUCKET = "stash-images";
@@ -203,8 +204,53 @@ export const enrich = async (params: {
   kind: "link" | "image" | "note";
   extracted_text?: string;
   image_description?: string;
+  transcript?: string;
+  skip_fetch?: boolean;
+  known_title?: string;
+  known_author?: string;
 }): Promise<EnrichResult> => {
   const raw = await executeFunction<unknown>("stash-enrich", params as Record<string, unknown>);
   const r = raw as { result?: EnrichResult; data?: { result?: EnrichResult } } & EnrichResult;
   return (r?.result ?? r?.data?.result ?? r) as EnrichResult;
 };
+
+/* --------------------------- transcripts -------------------------- */
+
+const unwrapResult = <T>(raw: unknown): T => {
+  const r = raw as { result?: T; data?: { result?: T } } & T;
+  return (r?.result ?? r?.data?.result ?? r) as T;
+};
+
+/** Whether the server has an ElevenLabs key configured (the key itself is never exposed). */
+export const transcriptionStatus = async (): Promise<TranscribeResult> => {
+  try {
+    const raw = await executeFunction<unknown>("stash-transcribe", { action: "status" });
+    return unwrapResult<TranscribeResult>(raw);
+  } catch {
+    return { ok: false, configured: false };
+  }
+};
+
+/** Transcribe a direct audio/video file URL with ElevenLabs Scribe, server-side. */
+export const transcribeMedia = async (mediaUrl: string, language?: string): Promise<TranscribeResult> => {
+  const raw = await executeFunction<unknown>("stash-transcribe", {
+    action: "transcribe",
+    media_url: mediaUrl,
+    ...(language ? { language } : {}),
+  });
+  return unwrapResult<TranscribeResult>(raw);
+};
+
+/** Re-run metadata generation for an existing item, treating its transcript as primary content. */
+export const reanalyzeItem = async (item: StashItem, transcript: string): Promise<EnrichResult> =>
+  enrich({
+    url: item.url ?? undefined,
+    text: item.user_text ?? undefined,
+    kind: item.kind,
+    extracted_text: item.extracted_text ?? undefined,
+    image_description: item.image_description ?? undefined,
+    transcript,
+    skip_fetch: true,
+    known_title: item.title ?? undefined,
+    known_author: item.author ?? undefined,
+  });

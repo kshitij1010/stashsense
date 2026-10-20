@@ -104,6 +104,15 @@ const refineContentType = (r: EnrichResult, text: string): string => {
   return r.content_type || "article";
 };
 
+/** One readable line explaining why the sentiment label was chosen. */
+const sentimentDetail = (r: EnrichResult): string => {
+  const pm = (r.post_meta ?? {}) as { sentiment_reasons?: Array<{ text: string; score: number }>; sentiment_confidence?: number };
+  const conf = typeof pm.sentiment_confidence === "number" ? Math.round(pm.sentiment_confidence * 100) : null;
+  const first = pm.sentiment_reasons?.[0]?.text;
+  const head = `${r.sentiment || "neutral"}${conf !== null ? ` (${conf}% confidence)` : ""}`;
+  return first ? `${head}. Strongest signal: "${first}"` : head;
+};
+
 export interface SaveOptions {
   onProgress: (p: CaptureProgress) => void;
   /** Items already saved. When given, a link that matches one is not saved again. */
@@ -258,6 +267,15 @@ export const captureOne = async (input: CaptureInput, { onProgress, known, allow
       is_favorite: false,
       is_archived: false,
       enrich_status: r ? (loginNeeded ? "limited" : "complete") : "basic",
+      transcript: r?.transcript || null,
+      transcript_status: r?.transcript_status || null,
+      transcript_lang: r?.transcript_lang || null,
+      key_points: (r?.key_points ?? []).slice(0, 6),
+      sentiment_score: typeof r?.sentiment_score === "number" ? r.sentiment_score : null,
+      sentiment_detail: r?.post_meta ? sentimentDetail(r) : null,
+      post_meta: r?.post_meta ? JSON.stringify(r.post_meta) : null,
+      mentions: (r?.mentions ?? []).slice(0, 8),
+      outbound_links: (r?.outbound_links ?? []).slice(0, 8),
     });
 
     emit("done", 100, "Saved");

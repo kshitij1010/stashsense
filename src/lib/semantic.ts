@@ -194,6 +194,9 @@ const FIELDS: FieldDef[] = [
   { key: "image_description", label: "Image description", weight: 1.2, get: (i) => i.image_description ?? "" },
   { key: "user_text", label: "Pasted text", weight: 1.5, get: (i) => i.user_text ?? "" },
   { key: "suggested_tags", label: "Suggested tag", weight: 1.5, get: (i) => (i.suggested_tags ?? []).join(" ") },
+  { key: "key_points", label: "Key point", weight: 2, get: (i) => (i.key_points ?? []).join(" ") },
+  { key: "mentions", label: "Mention", weight: 1.5, get: (i) => (i.mentions ?? []).join(" ") },
+  { key: "transcript", label: "Transcript", weight: 1.3, get: (i) => (i.transcript ?? "").slice(0, 20000) },
 ];
 
 interface IndexedField {
@@ -430,6 +433,8 @@ const itemVector = (it: StashItem): Map<string, number> => {
   add(it.summary ?? "", 1.2);
   add(it.notes ?? "", 1.2);
   add((it.extracted_text ?? "").slice(0, 600), 0.5);
+  add((it.key_points ?? []).join(" "), 0.9);
+  add((it.transcript ?? "").slice(0, 1500), 0.4);
   return v;
 };
 

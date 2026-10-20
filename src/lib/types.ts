@@ -29,8 +29,27 @@ export interface StashItem {
   is_favorite?: boolean | null;
   is_archived?: boolean | null;
   enrich_status?: string | null;
+  transcript?: string | null;
+  transcript_status?: string | null;
+  transcript_lang?: string | null;
+  key_points?: string[] | null;
+  sentiment_score?: number | null;
+  sentiment_detail?: string | null;
+  post_meta?: string | null;
+  mentions?: string[] | null;
+  outbound_links?: string[] | null;
   created_at?: string | null;
   updated_at?: string | null;
+}
+
+export interface TranscribeResult {
+  ok: boolean;
+  status?: string;
+  message?: string;
+  transcript?: string;
+  language?: string;
+  words?: number;
+  configured?: boolean;
 }
 
 export interface StashCollection {
@@ -68,6 +87,15 @@ export interface EnrichResult {
   suggested_tags: string[];
   notes: string[];
   page_text: string;
+  key_points?: string[];
+  transcript?: string;
+  transcript_status?: string;
+  transcript_lang?: string;
+  sentiment_score?: number;
+  sentiment_confidence?: number;
+  mentions?: string[];
+  outbound_links?: string[];
+  post_meta?: Record<string, unknown>;
 }
 
 export interface SearchFilters {

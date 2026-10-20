@@ -25,6 +25,7 @@ import { Link as RouterLink, useNavigate, useParams } from "react-router";
 import {
   Archive,
   ArchiveRestore,
+  AudioLines,
   Building2,
   Calendar,
   ChevronRight,
@@ -34,6 +35,7 @@ import {
   Globe,
   Hash,
   Languages,
+  ListChecks,
   MapPin,
   Package,
   Save,
@@ -48,6 +50,7 @@ import { PlatformBadge } from "../../components/ui/PlatformBadge";
 import { TagChip } from "../../components/ui/TagChip";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ItemCard } from "../../components/items/ItemCard";
+import { TranscriptPanel } from "../../components/items/TranscriptPanel";
 import { MasonryGrid } from "../../components/items/MasonryGrid";
 import { CONTENT_TYPES, LANGUAGE_NAMES, SENTIMENTS, platformMeta } from "../../lib/platforms";
 import { findRelated } from "../../lib/semantic";
@@ -362,6 +365,24 @@ export const ItemPage = () => {
             />
           </Section>
 
+          {(item.key_points ?? []).length > 0 && (
+            <Section title="Key points" icon={<ListChecks size={17} />}>
+              <Box component="ul" sx={{ m: 0, pl: 2.4, display: "grid", gap: 0.8 }}>
+                {(item.key_points ?? []).map((p, i) => (
+                  <Typography component="li" key={i} sx={{ fontSize: 14, lineHeight: 1.55 }}>
+                    {p}
+                  </Typography>
+                ))}
+              </Box>
+            </Section>
+          )}
+
+          {(item.platform === "youtube" || item.transcript) && (
+            <Section title="Transcript" icon={<AudioLines size={17} />} action={<Typography variant="caption" color="text.secondary">searchable</Typography>}>
+              <TranscriptPanel item={item} />
+            </Section>
+          )}
+
           {(item.kind === "image" || item.extracted_text || draft.extracted_text) && (
             <Section title="Extracted text" icon={<Hash size={17} />}>
               {item.image_description && (
@@ -433,7 +454,14 @@ export const ItemPage = () => {
                   onInputChange={(_, v) => set("content_type", v)}
                   renderInput={(p) => <TextField {...p} label="Content type" />}
                 />
-                <TextField select label="Sentiment" value={draft.sentiment ?? "neutral"} onChange={(e) => set("sentiment", e.target.value)} slotProps={{ input: { startAdornment: <Smile size={16} style={{ marginRight: 8, opacity: 0.6 }} /> } }}>
+                <TextField
+                  select
+                  label="Sentiment"
+                  value={draft.sentiment ?? "neutral"}
+                  onChange={(e) => set("sentiment", e.target.value)}
+                  helperText={item.sentiment_detail || undefined}
+                  slotProps={{ input: { startAdornment: <Smile size={16} style={{ marginRight: 8, opacity: 0.6 }} /> } }}
+                >
                   {SENTIMENTS.map((s) => (
                     <MenuItem key={s} value={s} sx={{ textTransform: "capitalize" }}>
                       {s}
