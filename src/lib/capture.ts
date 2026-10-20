@@ -120,7 +120,7 @@ const refineContentType = (r: EnrichResult, text: string): string => {
 };
 
 /** One readable line explaining why the sentiment label was chosen. */
-const sentimentDetail = (r: EnrichResult): string => {
+export const sentimentDetail = (r: EnrichResult): string => {
   const pm = (r.post_meta ?? {}) as { sentiment_reasons?: Array<{ text: string; score: number }>; sentiment_confidence?: number };
   const conf = typeof pm.sentiment_confidence === "number" ? Math.round(pm.sentiment_confidence * 100) : null;
   const first = pm.sentiment_reasons?.[0]?.text;

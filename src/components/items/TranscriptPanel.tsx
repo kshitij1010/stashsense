@@ -10,7 +10,7 @@ import Typography from "@mui/material/Typography";
 import { useNotification } from "@refinedev/core";
 import { AudioLines, ChevronDown, ChevronUp, ClipboardPaste, Sparkles, Wand2 } from "lucide-react";
 import { reanalyzeItem, transcribeMedia, transcriptionStatus } from "../../lib/api";
-import { cleanEntities } from "../../lib/capture";
+import { cleanEntities, sentimentDetail } from "../../lib/capture";
 import { useLibrary } from "../../contexts/library";
 import type { StashItem } from "../../lib/types";
 
@@ -78,6 +78,7 @@ export const TranscriptPanel: React.FC<{ item: StashItem }> = ({ item }) => {
         key_points: r.key_points ?? [],
         sentiment: r.sentiment || item.sentiment,
         sentiment_score: typeof r.sentiment_score === "number" ? r.sentiment_score : null,
+        sentiment_detail: sentimentDetail(r),
         language: r.language || item.language,
         suggested_tags: r.suggested_tags?.length ? r.suggested_tags : item.suggested_tags,
         entities: r.entities?.length ? cleanEntities(r.entities) : item.entities,
