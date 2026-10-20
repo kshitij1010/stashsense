@@ -8,8 +8,8 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { useNotification } from "@refinedev/core";
 import { BookOpenText, CircleAlert, Lightbulb, RefreshCw, Tags } from "lucide-react";
-import { geminiExplain, geminiStatus, geminiTags } from "../../lib/api";
-import { cleanEntities } from "../../lib/capture";
+import { geminiExplain, geminiStatus } from "../../lib/api";
+import { retagPatch } from "../../lib/capture";
 import { useLibrary } from "../../contexts/library";
 import type { StashItem, VideoExplanation } from "../../lib/types";
 
@@ -65,23 +65,12 @@ export const VideoExplainer: React.FC<{ item: StashItem }> = ({ item }) => {
     setError("");
     setBusy("tags");
     try {
-      const g = await geminiTags(url);
-      if (!g.ok) {
-        setError(g.message || "Gemini did not return any tags.");
+      const { patch, reason } = await retagPatch(item);
+      if (!patch) {
+        setError(reason || "Gemini did not return any tags.");
         return;
       }
-      await patchItem(item.id, {
-        summary: g.summary || item.summary,
-        topics: g.topics?.length ? g.topics : item.topics,
-        suggested_tags: g.tags?.length ? g.tags : item.suggested_tags,
-        hashtags: g.hashtags?.length ? g.hashtags : item.hashtags,
-        entities: g.entities?.length ? cleanEntities(g.entities) : item.entities,
-        content_type: g.content_type && g.content_type !== "other" ? g.content_type : item.content_type,
-        sentiment: g.sentiment || item.sentiment,
-        language: g.language || item.language,
-        ai_status: "tagged",
-        ai_model: g.model ?? null,
-      });
+      await patchItem(item.id, patch);
       open?.({ type: "success", message: "Tags refreshed", description: "Gemini watched the whole video and updated the metadata." });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not refresh tags.");

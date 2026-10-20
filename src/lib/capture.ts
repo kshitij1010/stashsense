@@ -1,5 +1,5 @@
 import { analyzeImage } from "./imageAnalysis";
-import { createItem, enrich, geminiTags, uploadImage } from "./api";
+import { createItem, enrich, geminiAnalyze, geminiTags, uploadImage } from "./api";
 import { detectPlatformFromUrl } from "./platforms";
 import { metaOEmbed, type MetaOEmbed } from "./meta";
 import { canonicalKey, type DuplicateIndex } from "./dedupe";
@@ -205,6 +205,73 @@ export const mergeGemini = (base: EnrichResult, g: GeminiTags): EnrichResult => 
   key_points: [],
 });
 
+/** Text Gemini can analyse for an item that is not a watchable video. */
+export const analysableText = (i: {
+  title?: string | null;
+  summary?: string | null;
+  user_text?: string | null;
+  extracted_text?: string | null;
+  image_description?: string | null;
+  transcript?: string | null;
+  notes?: string | null;
+  key_points?: string[] | null;
+  author?: string | null;
+}): string =>
+  [
+    i.title,
+    i.author ? `By ${i.author}` : "",
+    i.summary,
+    i.user_text,
+    i.transcript,
+    i.extracted_text,
+    i.image_description,
+    ...(i.key_points ?? []),
+    i.notes,
+  ]
+    .filter((s): s is string => !!s && s.trim().length > 0)
+    .join("\n")
+    .slice(0, 14000);
+
+const MIN_ANALYSE = 60;
+
+/** True when an item has enough text for Gemini to say something useful about it. */
+export const canAnalyse = (i: Parameters<typeof analysableText>[0]): boolean => analysableText(i).length >= MIN_ANALYSE;
+
+/**
+ * Fields to write back after Gemini re-tags an existing item. YouTube links are
+ * watched end to end; everything else is read from its saved text. Returns null
+ * with a reason when there is nothing to send or Gemini declines.
+ */
+export const retagPatch = async (
+  item: StashItem
+): Promise<{ patch: Partial<StashItem> | null; reason?: string; notConfigured?: boolean }> => {
+  const isVideo = item.platform === "youtube" && !!item.url;
+  let g: GeminiTags;
+  if (isVideo) {
+    g = await geminiTags(item.url as string);
+  } else {
+    const text = analysableText(item);
+    if (text.length < MIN_ANALYSE) return { patch: null, reason: "Not enough text to analyse" };
+    g = await geminiAnalyze({ text, platform: item.platform, url: item.url ?? undefined });
+  }
+  if (!g.ok) return { patch: null, reason: g.message || "Gemini did not return tags", notConfigured: g.status === "not-configured" };
+  return {
+    patch: {
+      summary: g.summary || item.summary,
+      topics: g.topics?.length ? g.topics : item.topics,
+      suggested_tags: g.tags?.length ? g.tags : item.suggested_tags,
+      hashtags: g.hashtags?.length ? uniq([...g.hashtags, ...(item.hashtags ?? [])]).slice(0, 10) : item.hashtags,
+      entities: g.entities?.length ? cleanEntities(g.entities) : item.entities,
+      content_type:
+        item.kind === "image" ? item.content_type : g.content_type && g.content_type !== "other" ? g.content_type : item.content_type,
+      sentiment: g.sentiment || item.sentiment,
+      language: g.language || item.language,
+      ai_status: "tagged",
+      ai_model: g.model ?? null,
+    },
+  };
+};
+
 /** Runs the whole capture pipeline for one input and stores the item. */
 export const captureOne = async (input: CaptureInput, { onProgress, known, allowDuplicates }: SaveOptions): Promise<StashItem> => {
   const emit = (stage: CaptureStage, pct: number, label: string) => onProgress({ stage, pct, label });
@@ -251,7 +318,37 @@ export const captureOne = async (input: CaptureInput, { onProgress, known, allow
     ]);
 
     let r: EnrichResult | null = enrichRes.status === "fulfilled" ? enrichRes.value : null;
-    const gem = gemRes.status === "fulfilled" && gemRes.value?.ok ? gemRes.value : null;
+    let gem = gemRes.status === "fulfilled" && gemRes.value?.ok ? gemRes.value : null;
+
+    // Everything that is not a watchable video: let Gemini read the text we gathered
+    // (caption, page text, transcript, OCR, note). Failures fall back to the rule-based tags.
+    if (!gem && !isYouTube) {
+      const text = analysableText({
+        title: r?.title,
+        author: r?.author,
+        summary: r?.summary,
+        user_text: userText,
+        extracted_text: extracted,
+        image_description: imageDesc,
+        transcript: r?.transcript,
+        key_points: r?.key_points,
+      });
+      const pageText = (r?.page_text ?? "").slice(0, 6000);
+      const full = [text, pageText].filter(Boolean).join("\n").slice(0, 14000);
+      if (full.length >= MIN_ANALYSE) {
+        emit("enriching", 82, "Tagging with Gemini");
+        try {
+          const a = await geminiAnalyze({
+            text: full,
+            platform: input.kind === "link" ? r?.platform ?? detectPlatformFromUrl(input.url) : input.kind,
+            url,
+          });
+          if (a.ok) gem = a;
+        } catch (e) {
+          console.warn("[StashSense] Gemini text analysis skipped", e);
+        }
+      }
+    }
     if (gem && r) r = mergeGemini(r, gem);
     else if (gem) r = mergeGemini(EMPTY_ENRICH, gem);
     if (enrichRes.status === "rejected") console.warn("[StashSense] enrich failed, saving with basics only", enrichRes.reason);

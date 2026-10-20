@@ -3,7 +3,8 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Skeleton from "@mui/material/Skeleton";
 import { useSearchParams } from "react-router";
-import { Plus } from "lucide-react";
+import { Plus, Sparkles } from "lucide-react";
+import { BulkRetagDialog } from "./BulkRetagDialog";
 import { useLibrary } from "../../contexts/library";
 import { SearchPanel, type SearchState } from "../search/SearchPanel";
 import { ItemCard } from "./ItemCard";
@@ -36,6 +37,7 @@ const LoadingGrid = () => (
 export const ItemBrowser: React.FC<Props> = ({ scope, emptyKind, emptyTitle, emptyBody, header, showAddCta }) => {
   const { items, loading, error, openQuickAdd, refresh } = useLibrary();
   const [params, setParams] = useSearchParams();
+  const [retagOpen, setRetagOpen] = useState(false);
   const [state, setState] = useState<SearchState>(() => ({
     query: params.get("q") ?? "",
     filters: {
@@ -121,7 +123,10 @@ export const ItemBrowser: React.FC<Props> = ({ scope, emptyKind, emptyTitle, emp
         />
       ) : (
         <>
-        <Box sx={{ display: "flex", justifyContent: "flex-end", mb: 1.2 }}>
+        <Box sx={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 1, mb: 1.2 }}>
+          <Button size="small" color="inherit" startIcon={<Sparkles size={15} />} onClick={() => setRetagOpen(true)}>
+            Retag {isFiltered ? "results" : "all"} with Gemini
+          </Button>
           <ExportMenu
             items={hits.map((h) => h.item)}
             filtered={isFiltered}
@@ -147,6 +152,12 @@ export const ItemBrowser: React.FC<Props> = ({ scope, emptyKind, emptyTitle, emp
         </MasonryGrid>
         </>
       )}
+      <BulkRetagDialog
+        open={retagOpen}
+        onClose={() => setRetagOpen(false)}
+        items={hits.map((h) => h.item)}
+        scopeLabel={isFiltered ? "these results" : "your library"}
+      />
     </Box>
   );
 };

@@ -158,6 +158,7 @@ export interface GeminiTags {
   sentiment?: string;
   language?: string;
   explanation?: string;
+  answer?: string;
 }
 
 export interface VideoExplanation {

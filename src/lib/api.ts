@@ -274,6 +274,22 @@ export const geminiTags = async (url: string): Promise<GeminiTags> => {
   return unwrapResult<GeminiTags>(raw);
 };
 
+/** Gemini reads an item's text (caption, page text, transcript, OCR, note) and returns the same compact tags. */
+export const geminiAnalyze = async (args: { text: string; platform?: string; url?: string }): Promise<GeminiTags> => {
+  const raw = await executeFunction<unknown>("stash-gemini", { action: "analyze", ...args });
+  return unwrapResult<GeminiTags>(raw);
+};
+
+/** Ask a question about a YouTube video; prior turns keep follow-ups in context. */
+export const geminiChat = async (
+  url: string,
+  question: string,
+  history: Array<{ role: "user" | "assistant"; text: string }>
+): Promise<GeminiTags> => {
+  const raw = await executeFunction<unknown>("stash-gemini", { action: "chat", url, question, history });
+  return unwrapResult<GeminiTags>(raw);
+};
+
 /** Gemini watches the whole YouTube video and writes a NotebookLM-style explanation. */
 export const geminiExplain = async (url: string): Promise<GeminiTags> => {
   const raw = await executeFunction<unknown>("stash-gemini", { action: "explain", url });

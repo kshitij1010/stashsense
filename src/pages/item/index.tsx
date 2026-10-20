@@ -37,6 +37,7 @@ import {
   Languages,
   ListChecks,
   MapPin,
+  MessageCircle,
   Package,
   Save,
   Smile,
@@ -53,6 +54,8 @@ import { EmptyState } from "../../components/ui/EmptyState";
 import { ItemCard } from "../../components/items/ItemCard";
 import { TranscriptPanel } from "../../components/items/TranscriptPanel";
 import { VideoExplainer } from "../../components/items/VideoExplainer";
+import { VideoChat } from "../../components/items/VideoChat";
+import { ItemRetag } from "../../components/items/ItemRetag";
 import { MasonryGrid } from "../../components/items/MasonryGrid";
 import { CONTENT_TYPES, LANGUAGE_NAMES, SENTIMENTS, platformMeta } from "../../lib/platforms";
 import { findRelated } from "../../lib/semantic";
@@ -382,6 +385,18 @@ export const ItemPage = () => {
           {item.platform === "youtube" && item.url && (
             <Section title="Explain this video" icon={<Sparkles size={17} />} action={<Typography variant="caption" color="text.secondary">on demand</Typography>}>
               <VideoExplainer item={item} />
+            </Section>
+          )}
+
+          {item.platform === "youtube" && item.url && (
+            <Section title="Chat with this video" icon={<MessageCircle size={17} />} action={<Typography variant="caption" color="text.secondary">ask follow-ups</Typography>}>
+              <VideoChat item={item} />
+            </Section>
+          )}
+
+          {item.platform !== "youtube" && (
+            <Section title="Smart tags" icon={<Sparkles size={17} />} action={<Typography variant="caption" color="text.secondary">Gemini</Typography>}>
+              <ItemRetag item={item} />
             </Section>
           )}
 
