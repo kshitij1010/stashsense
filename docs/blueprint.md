@@ -45,11 +45,11 @@ Recently added, top tags, platforms and topic cloud.
 - [x] Create sharing tables and add collection type
 - [x] Write stash-share function with role checks
 - [x] Collections API client and live polling
-- [ ] Collection types, create dialog and Shared with me (in progress)
+- [x] Collection types, create dialog and Shared with me
 - [x] Share dialog with invite by email and roles
 - [x] Typed layouts: trip, recipes, shopping, learning, general
 - [x] Entry panel: comments, reactions, votes, assignee, added by
-- [ ] Deploy, test as two users, typecheck
+- [ ] Deploy, test as two users, typecheck (in progress)
 
 ---
 
