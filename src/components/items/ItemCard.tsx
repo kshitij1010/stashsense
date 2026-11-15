@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
 import IconButton from "@mui/material/IconButton";
@@ -10,6 +10,7 @@ import { PlatformBadge } from "../ui/PlatformBadge";
 import { TagChip, hashIndex } from "../ui/TagChip";
 import { highlightSegments } from "../../lib/semantic";
 import { itemImage } from "../../lib/itemImage";
+import { parseStructured } from "../../lib/api";
 import { platformMeta } from "../../lib/platforms";
 import { useLibrary } from "../../contexts/library";
 import type { MatchReason, StashItem } from "../../lib/types";
@@ -69,6 +70,7 @@ export const ItemCard: React.FC<Props> = ({ item, index = 0, reasons, highlight 
   const showImg = !!img && !imgFailed;
   const meta = platformMeta(item.platform);
   const tags = (item.tags?.length ? item.tags : item.suggested_tags ?? []).slice(0, 4);
+  const rec = useMemo(() => parseStructured(item.structured), [item.structured]);
   const cover = COVERS[hashIndex(item.id, COVERS.length)];
   const Icon = meta.icon;
   const date = item.created_at ? new Date(item.created_at) : null;
@@ -224,6 +226,30 @@ export const ItemCard: React.FC<Props> = ({ item, index = 0, reasons, highlight 
           >
             <Highlighted text={item.summary} terms={highlight} />
           </Typography>
+        )}
+
+        {rec && (rec.category || rec.confidence === "low" || rec.key_points[0]) && (
+          <Box sx={{ mt: 0.9 }}>
+            {rec.key_points[0] && item.kind !== "note" && (
+              <Typography
+                variant="caption"
+                sx={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", color: "text.secondary", lineHeight: 1.4 }}
+              >
+                <b>Key point:</b> {rec.key_points[0]}
+              </Typography>
+            )}
+            <Box sx={{ display: "flex", alignItems: "center", gap: 0.7, mt: 0.6, flexWrap: "wrap" }}>
+              {rec.category && (
+                <Typography variant="caption" sx={{ fontWeight: 800, color: "primary.main" }}>{rec.category}</Typography>
+              )}
+              {rec.metrics?.likes && (
+                <Typography variant="caption" color="text.secondary">{rec.metrics.likes} likes</Typography>
+              )}
+              {rec.confidence === "low" && (
+                <Typography variant="caption" sx={{ fontWeight: 700, color: "warning.main" }}>Limited read</Typography>
+              )}
+            </Box>
+          </Box>
         )}
 
         {tags.length > 0 && (

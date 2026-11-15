@@ -41,6 +41,15 @@ export interface StashItem {
   ai_explanation?: string | null;
   ai_status?: string | null;
   ai_model?: string | null;
+  /** JSON string of a StructuredRecord: the one consistent reading of this item */
+  structured?: string | null;
+  /** structured | fallback | failed */
+  structured_status?: string | null;
+  /** how it was read: instagram+cover, youtube+video, web, image, text ... */
+  structured_source?: string | null;
+  structured_at?: string | null;
+  /** JSON string of public counts such as likes and comments */
+  metrics?: string | null;
   created_at?: string | null;
   updated_at?: string | null;
 }
@@ -58,6 +67,55 @@ export interface TranscribeResult {
 export type CollectionKind = "general" | "trip" | "recipes" | "shopping" | "learning";
 
 /** Fields the library API may write on a collection. */
+
+/**
+ * The single structured reading of any saved item, produced by the stash-structure
+ * function from a link, a screenshot, a YouTube Short, an Instagram Reel or a note.
+ * Every field is optional in practice: empty means "not known", never a guess.
+ */
+export interface StructuredRecord {
+  kind: string;
+  headline: string;
+  summary: string;
+  key_points: string[];
+  action_items: string[];
+  category: string;
+  topics: string[];
+  tags: string[];
+  hashtags: string[];
+  mentions: string[];
+  people: string[];
+  companies: string[];
+  products: string[];
+  places: string[];
+  creator: string;
+  creator_handle: string;
+  posted_date: string;
+  content_type: string;
+  sentiment: string;
+  language: string;
+  audio: string;
+  on_screen_text: string;
+  price: string;
+  recipe_ingredients: string[];
+  recipe_steps: string[];
+  links: string[];
+  /** high = full media or text, medium = caption or description only, low = little more than a URL */
+  confidence: "high" | "medium" | "low" | string;
+  /** one sentence on what could not be seen, shown to the user as-is */
+  missing: string;
+  source: string;
+  metrics: { likes?: string; comments?: string; views?: string };
+  thumbnail_url: string;
+  embed_html: string;
+}
+
+export interface StructureResult {
+  ok: boolean;
+  status?: "structured" | "fallback" | string;
+  message?: string;
+  record?: StructuredRecord;
+}
 
 export interface StashCollection {
   id: string;

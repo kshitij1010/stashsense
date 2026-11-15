@@ -51,10 +51,16 @@ Recently added, top tags, platforms and topic cloud.
 - [x] Entry panel: comments, reactions, votes, assignee, added by
 - [x] Deploy, test as two users, typecheck
 - [x] Add travel link extraction (stash-travel) and wire it into trip entries
-- [ ] Trip layout grouped by type with structured cards per type (in progress)
-- [ ] Entry panel details, re-read button, and AddEntry link-first flow
+- [x] Trip layout grouped by type with structured cards per type
+- [x] Entry panel details, re-read button, and AddEntry link-first flow
 - [ ] Move the two existing Miami links into the trip as sorted entries
 - [ ] Deploy, verify as user, typecheck
+- [x] Deploy trip fix and move Miami links into sorted entries
+- [x] PRIORITY: structured extraction for every item (URL, screenshot, YouTube Short, Instagram Reel)
+- [x] Instagram Reels extraction chain and structured card
+- [x] Structured card UI on item detail and masonry card
+- [ ] Re-extract existing items and verify (in progress)
+- [x] Wire structured record into capture pipeline and API client
 
 ---
 

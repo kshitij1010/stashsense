@@ -282,3 +282,428 @@
 [2026-11-15T03:11:58.478Z] [monitor] [MONITOR] Health check warning: No output for 27s
 [2026-11-15T03:12:08.477Z] [monitor] [MONITOR] Health check warning: No output for 37s
 [2026-11-15T03:12:18.488Z] [monitor] [MONITOR] Health check warning: No output for 47s
+[2026-11-15T03:12:28.482Z] [monitor] [MONITOR] Health check warning: No output for 57s
+[2026-11-15T03:12:38.479Z] [monitor] [MONITOR] Health check warning: No output for 67s
+[2026-11-15T03:12:48.487Z] [monitor] [MONITOR] Health check warning: No output for 77s
+[2026-11-15T03:12:58.487Z] [monitor] [MONITOR] Health check warning: No output for 87s
+[2026-11-15T03:13:08.489Z] [monitor] [MONITOR] Health check warning: No output for 97s
+[2026-11-15T03:13:18.488Z] [monitor] [MONITOR] Health check warning: No output for 107s
+[2026-11-15T03:13:28.492Z] [monitor] [MONITOR] Health check warning: No output for 117s
+[2026-11-15T03:13:38.490Z] [monitor] [MONITOR] Health check warning: No output for 127s
+[2026-11-15T03:13:48.495Z] [monitor] [MONITOR] Health check warning: No output for 137s
+[2026-11-15T03:13:58.497Z] [monitor] [MONITOR] Health check warning: No output for 147s
+[2026-11-15T03:14:08.497Z] [monitor] [MONITOR] Health check warning: No output for 157s
+[2026-11-15T03:14:18.497Z] [monitor] [MONITOR] Health check warning: No output for 167s
+[2026-11-15T03:14:28.498Z] [monitor] [MONITOR] Health check warning: No output for 177s
+[2026-11-15T03:14:38.497Z] [monitor] [MONITOR] Health check warning: No output for 187s
+[2026-11-15T03:14:48.505Z] [monitor] [MONITOR] Health check warning: No output for 197s
+[2026-11-15T03:14:58.506Z] [monitor] [MONITOR] Health check warning: No output for 207s
+[2026-11-15T03:15:08.506Z] [monitor] [MONITOR] Health check warning: No output for 217s
+[2026-11-15T03:15:18.507Z] [monitor] [MONITOR] Health check warning: No output for 227s
+[2026-11-15T03:15:28.507Z] [monitor] [MONITOR] Health check warning: No output for 237s
+[2026-11-15T03:15:38.507Z] [monitor] [MONITOR] Health check warning: No output for 247s
+[2026-11-15T03:15:48.513Z] [monitor] [MONITOR] Health check warning: No output for 257s
+[2026-11-15T03:15:58.513Z] [monitor] [MONITOR] Health check warning: No output for 267s
+[2026-11-15T03:16:08.516Z] [monitor] [MONITOR] Health check warning: No output for 277s
+[2026-11-15T03:16:18.514Z] [monitor] [MONITOR] Health check warning: No output for 287s
+[2026-11-15T03:16:28.514Z] [monitor] [MONITOR] Health check warning: No output for 297s
+[2026-11-15T03:16:38.514Z] [monitor] [MONITOR] Health check warning: No output for 307s
+[2026-11-15T03:16:48.515Z] [monitor] [MONITOR] Health check warning: No output for 317s
+[2026-11-15T03:16:58.515Z] [monitor] [MONITOR] Health check warning: No output for 327s
+[2026-11-15T03:17:08.516Z] [monitor] [MONITOR] Health check warning: No output for 337s
+[2026-11-15T03:17:18.516Z] [monitor] [MONITOR] Health check warning: No output for 347s
+[2026-11-15T03:17:28.514Z] [monitor] [MONITOR] Health check warning: No output for 357s
+[2026-11-15T03:17:38.515Z] [monitor] [MONITOR] Health check warning: No output for 367s
+[2026-11-15T03:17:48.515Z] [monitor] [MONITOR] Health check warning: No output for 377s
+[2026-11-15T03:17:58.515Z] [monitor] [MONITOR] Health check warning: No output for 387s
+[2026-11-15T03:18:08.517Z] [monitor] [MONITOR] Health check warning: No output for 397s
+[2026-11-15T03:18:18.516Z] [monitor] [MONITOR] Health check warning: No output for 407s
+[2026-11-15T03:18:28.517Z] [monitor] [MONITOR] Health check warning: No output for 417s
+[2026-11-15T03:18:38.516Z] [monitor] [MONITOR] Health check warning: No output for 427s
+[2026-11-15T03:18:48.515Z] [monitor] [MONITOR] Health check warning: No output for 437s
+[2026-11-15T03:18:58.519Z] [monitor] [MONITOR] Health check warning: No output for 447s
+[2026-11-15T03:19:08.517Z] [monitor] [MONITOR] Health check warning: No output for 457s
+[2026-11-15T03:19:18.518Z] [monitor] [MONITOR] Health check warning: No output for 467s
+[2026-11-15T03:19:28.517Z] [monitor] [MONITOR] Health check warning: No output for 477s
+[2026-11-15T03:19:38.517Z] [monitor] [MONITOR] Health check warning: No output for 487s
+[2026-11-15T03:19:48.519Z] [monitor] [MONITOR] Health check warning: No output for 497s
+[2026-11-15T03:19:58.518Z] [monitor] [MONITOR] Health check warning: No output for 507s
+[2026-11-15T03:20:08.518Z] [monitor] [MONITOR] Health check warning: No output for 517s
+[2026-11-15T03:20:18.518Z] [monitor] [MONITOR] Health check warning: No output for 527s
+[2026-11-15T03:20:28.519Z] [monitor] [MONITOR] Health check warning: No output for 537s
+[2026-11-15T03:20:38.519Z] [monitor] [MONITOR] Health check warning: No output for 547s
+[2026-11-15T03:20:48.519Z] [monitor] [MONITOR] Health check warning: No output for 557s
+[2026-11-15T03:20:58.519Z] [monitor] [MONITOR] Health check warning: No output for 567s
+[2026-11-15T03:21:08.520Z] [monitor] [MONITOR] Health check warning: No output for 577s
+[2026-11-15T03:21:18.520Z] [monitor] [MONITOR] Health check warning: No output for 587s
+[2026-11-15T03:21:28.519Z] [monitor] [MONITOR] Health check warning: No output for 597s
+[2026-11-15T03:21:38.520Z] [monitor] [MONITOR] Health check warning: No output for 607s
+[2026-11-15T03:21:48.520Z] [monitor] [MONITOR] Health check warning: No output for 617s
+[2026-11-15T03:21:58.520Z] [monitor] [MONITOR] Health check warning: No output for 627s
+[2026-11-15T03:22:08.520Z] [monitor] [MONITOR] Health check warning: No output for 637s
+[2026-11-15T03:22:18.520Z] [monitor] [MONITOR] Health check warning: No output for 647s
+[2026-11-15T03:22:28.521Z] [monitor] [MONITOR] Health check warning: No output for 657s
+[2026-11-15T03:22:38.521Z] [monitor] [MONITOR] Health check warning: No output for 667s
+[2026-11-15T03:22:48.521Z] [monitor] [MONITOR] Health check warning: No output for 677s
+[2026-11-15T03:22:58.521Z] [monitor] [MONITOR] Health check warning: No output for 687s
+[2026-11-15T03:23:08.521Z] [monitor] [MONITOR] Health check warning: No output for 697s
+[2026-11-15T03:23:18.522Z] [monitor] [MONITOR] Health check warning: No output for 707s
+[2026-11-15T03:23:28.522Z] [monitor] [MONITOR] Health check warning: No output for 717s
+[2026-11-15T03:23:38.522Z] [monitor] [MONITOR] Health check warning: No output for 727s
+[2026-11-15T03:23:48.522Z] [monitor] [MONITOR] Health check warning: No output for 737s
+[2026-11-15T03:23:58.522Z] [monitor] [MONITOR] Health check warning: No output for 747s
+[2026-11-15T03:24:08.524Z] [monitor] [MONITOR] Health check warning: No output for 757s
+[2026-11-15T03:24:18.522Z] [monitor] [MONITOR] Health check warning: No output for 767s
+[2026-11-15T03:24:28.523Z] [monitor] [MONITOR] Health check warning: No output for 777s
+[2026-11-15T03:24:38.523Z] [monitor] [MONITOR] Health check warning: No output for 787s
+[2026-11-15T03:24:48.524Z] [monitor] [MONITOR] Health check warning: No output for 797s
+[2026-11-15T03:24:58.523Z] [monitor] [MONITOR] Health check warning: No output for 807s
+[2026-11-15T03:25:08.524Z] [monitor] [MONITOR] Health check warning: No output for 817s
+[2026-11-15T03:25:18.524Z] [monitor] [MONITOR] Health check warning: No output for 827s
+[2026-11-15T03:25:28.524Z] [monitor] [MONITOR] Health check warning: No output for 837s
+[2026-11-15T03:25:38.524Z] [monitor] [MONITOR] Health check warning: No output for 847s
+[2026-11-15T03:25:48.524Z] [monitor] [MONITOR] Health check warning: No output for 857s
+[2026-11-15T03:25:58.523Z] [monitor] [MONITOR] Health check warning: No output for 867s
+[2026-11-15T03:26:08.525Z] [monitor] [MONITOR] Health check warning: No output for 877s
+[2026-11-15T03:26:18.525Z] [monitor] [MONITOR] Health check warning: No output for 887s
+[2026-11-15T03:26:28.524Z] [monitor] [MONITOR] Health check warning: No output for 897s
+[2026-11-15T03:26:38.525Z] [monitor] [MONITOR] Health check warning: No output for 907s
+[2026-11-15T03:26:48.525Z] [monitor] [MONITOR] Health check warning: No output for 917s
+[2026-11-15T03:26:58.525Z] [monitor] [MONITOR] Health check warning: No output for 927s
+[2026-11-15T03:27:08.525Z] [monitor] [MONITOR] Health check warning: No output for 937s
+[2026-11-15T03:27:18.527Z] [monitor] [MONITOR] Health check warning: No output for 947s
+[2026-11-15T03:27:28.527Z] [monitor] [MONITOR] Health check warning: No output for 957s
+[2026-11-15T03:27:38.526Z] [monitor] [MONITOR] Health check warning: No output for 967s
+[2026-11-15T03:27:48.526Z] [monitor] [MONITOR] Health check warning: No output for 977s
+[2026-11-15T03:27:58.526Z] [monitor] [MONITOR] Health check warning: No output for 987s
+[2026-11-15T03:28:08.526Z] [monitor] [MONITOR] Health check warning: No output for 997s
+[2026-11-15T03:28:18.528Z] [monitor] [MONITOR] Health check warning: No output for 1007s
+[2026-11-15T03:28:28.527Z] [monitor] [MONITOR] Health check warning: No output for 1017s
+[2026-11-15T03:28:38.525Z] [monitor] [MONITOR] Health check warning: No output for 1027s
+[2026-11-15T03:28:48.525Z] [monitor] [MONITOR] Health check warning: No output for 1037s
+[2026-11-15T03:28:58.526Z] [monitor] [MONITOR] Health check warning: No output for 1047s
+[2026-11-15T03:29:08.526Z] [monitor] [MONITOR] Health check warning: No output for 1057s
+[2026-11-15T03:29:18.528Z] [monitor] [MONITOR] Health check warning: No output for 1067s
+[2026-11-15T03:29:28.526Z] [monitor] [MONITOR] Health check warning: No output for 1077s
+[2026-11-15T03:29:38.528Z] [monitor] [MONITOR] Health check warning: No output for 1087s
+[2026-11-15T03:29:48.527Z] [monitor] [MONITOR] Health check warning: No output for 1097s
+[2026-11-15T03:29:58.528Z] [monitor] [MONITOR] Health check warning: No output for 1107s
+[2026-11-15T03:30:08.528Z] [monitor] [MONITOR] Health check warning: No output for 1117s
+[2026-11-15T03:30:18.529Z] [monitor] [MONITOR] Health check warning: No output for 1127s
+[2026-11-15T03:30:28.530Z] [monitor] [MONITOR] Health check warning: No output for 1137s
+[2026-11-15T03:30:38.528Z] [monitor] [MONITOR] Health check warning: No output for 1147s
+[2026-11-15T03:30:48.529Z] [monitor] [MONITOR] Health check warning: No output for 1157s
+[2026-11-15T03:30:58.529Z] [monitor] [MONITOR] Health check warning: No output for 1167s
+[2026-11-15T03:31:08.529Z] [monitor] [MONITOR] Health check warning: No output for 1177s
+[2026-11-15T03:31:18.530Z] [monitor] [MONITOR] Health check warning: No output for 1187s
+[2026-11-15T03:31:28.530Z] [monitor] [MONITOR] Health check warning: No output for 1197s
+[2026-11-15T03:31:38.529Z] [monitor] [MONITOR] Health check warning: No output for 1207s
+[2026-11-15T03:31:48.530Z] [monitor] [MONITOR] Health check warning: No output for 1217s
+[2026-11-15T03:31:58.530Z] [monitor] [MONITOR] Health check warning: No output for 1227s
+[2026-11-15T03:32:08.531Z] [monitor] [MONITOR] Health check warning: No output for 1237s
+[2026-11-15T03:32:18.531Z] [monitor] [MONITOR] Health check warning: No output for 1247s
+[2026-11-15T03:32:28.530Z] [monitor] [MONITOR] Health check warning: No output for 1257s
+[2026-11-15T03:32:38.531Z] [monitor] [MONITOR] Health check warning: No output for 1267s
+[2026-11-15T03:32:48.532Z] [monitor] [MONITOR] Health check warning: No output for 1277s
+[2026-11-15T03:32:58.531Z] [monitor] [MONITOR] Health check warning: No output for 1287s
+[2026-11-15T03:33:08.532Z] [monitor] [MONITOR] Health check warning: No output for 1297s
+[2026-11-15T03:33:18.531Z] [monitor] [MONITOR] Health check warning: No output for 1307s
+[2026-11-15T03:33:28.532Z] [monitor] [MONITOR] Health check warning: No output for 1317s
+[2026-11-15T03:33:38.532Z] [monitor] [MONITOR] Health check warning: No output for 1327s
+[2026-11-15T03:33:48.531Z] [monitor] [MONITOR] Health check warning: No output for 1337s
+[2026-11-15T03:33:58.532Z] [monitor] [MONITOR] Health check warning: No output for 1347s
+[2026-11-15T03:34:08.532Z] [monitor] [MONITOR] Health check warning: No output for 1357s
+[2026-11-15T03:34:18.533Z] [monitor] [MONITOR] Health check warning: No output for 1367s
+[2026-11-15T03:34:28.532Z] [monitor] [MONITOR] Health check warning: No output for 1377s
+[2026-11-15T03:34:38.533Z] [monitor] [MONITOR] Health check warning: No output for 1387s
+[2026-11-15T03:34:48.534Z] [monitor] [MONITOR] Health check warning: No output for 1397s
+[2026-11-15T03:34:58.533Z] [monitor] [MONITOR] Health check warning: No output for 1407s
+[2026-11-15T03:35:08.533Z] [monitor] [MONITOR] Health check warning: No output for 1417s
+[2026-11-15T03:35:18.534Z] [monitor] [MONITOR] Health check warning: No output for 1427s
+[2026-11-15T03:35:28.534Z] [monitor] [MONITOR] Health check warning: No output for 1437s
+[2026-11-15T03:35:38.534Z] [monitor] [MONITOR] Health check warning: No output for 1447s
+[2026-11-15T03:35:48.534Z] [monitor] [MONITOR] Health check warning: No output for 1457s
+[2026-11-15T03:35:58.535Z] [monitor] [MONITOR] Health check warning: No output for 1467s
+[2026-11-15T03:36:08.535Z] [monitor] [MONITOR] Health check warning: No output for 1477s
+[2026-11-15T03:36:18.535Z] [monitor] [MONITOR] Health check warning: No output for 1487s
+[2026-11-15T03:36:28.535Z] [monitor] [MONITOR] Health check warning: No output for 1497s
+[2026-11-15T03:36:38.539Z] [monitor] [MONITOR] Health check warning: No output for 1507s
+[2026-11-15T03:36:48.536Z] [monitor] [MONITOR] Health check warning: No output for 1517s
+[2026-11-15T03:36:58.536Z] [monitor] [MONITOR] Health check warning: No output for 1527s
+[2026-11-15T03:37:08.537Z] [monitor] [MONITOR] Health check warning: No output for 1537s
+[2026-11-15T03:37:18.537Z] [monitor] [MONITOR] Health check warning: No output for 1547s
+[2026-11-15T03:37:26.144Z] [stdout] 3:37:26 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/components/search/SearchPanel.tsx
+[2026-11-15T03:37:27.478Z] [stdout] 3:37:27 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/components/search/SearchPanel.tsx
+[2026-11-15T03:37:27.900Z] [stdout] 3:37:27 AM [vite] (client) hmr invalidate /src/components/search/SearchPanel.tsx Could not Fast Refresh ("countActiveFilters" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-11-15T03:37:27.900Z] [stdout] 3:37:27 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx
+[2026-11-15T03:37:28.331Z] [stdout] 3:37:28 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/components/search/SearchPanel.tsx
+[2026-11-15T03:37:29.466Z] [stdout] 3:37:29 AM [vite] (client) hmr invalidate /src/components/search/SearchPanel.tsx Could not Fast Refresh ("countActiveFilters" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-11-15T03:37:29.466Z] [stdout] 3:37:29 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx
+[2026-11-15T03:37:30.749Z] [stdout] 3:37:30 AM [vite] (client) hmr update /src/pages/collections/index.tsx, /src/components/share/ShareDialog.tsx, /src/pages/shared/index.tsx, /src/components/share/EntryPanel.tsx, /src/components/share/layouts/ShoppingLayout.tsx, /src/components/share/layouts/LearningLayout.tsx, /src/components/share/AddEntryDialog.tsx, /src/components/share/EntryBits.tsx
+[2026-11-15T03:37:39.503Z] [stdout] 3:37:39 AM [vite] (client) hmr update /src/pages/collections/index.tsx, /src/pages/shared/index.tsx, /src/components/share/layouts/ShoppingLayout.tsx, /src/components/share/layouts/TripLayout.tsx, /src/components/share/layouts/LearningLayout.tsx, /src/components/share/AddEntryDialog.tsx
+[2026-11-15T03:38:08.539Z] [monitor] [MONITOR] Health check warning: No output for 29s
+[2026-11-15T03:38:18.538Z] [monitor] [MONITOR] Health check warning: No output for 39s
+[2026-11-15T03:38:25.834Z] [stdout] 3:38:25 AM [vite] (client) hmr update /src/components/share/layouts/TripLayout.tsx
+[2026-11-15T03:38:35.734Z] [stdout] 3:38:35 AM [vite] (client) hmr update /src/components/share/AddEntryDialog.tsx
+[2026-11-15T03:38:36.603Z] [stdout] 3:38:36 AM [vite] (client) hmr update /src/components/share/AddEntryDialog.tsx
+[2026-11-15T03:38:40.368Z] [stdout] 3:38:40 AM [vite] (client) hmr update /src/components/share/AddEntryDialog.tsx
+[2026-11-15T03:38:42.257Z] [stdout] 3:38:42 AM [vite] (client) hmr update /src/components/share/AddEntryDialog.tsx
+[2026-11-15T03:38:47.972Z] [stdout] 3:38:47 AM [vite] (client) hmr update /src/components/share/AddEntryDialog.tsx
+[2026-11-15T03:38:55.793Z] [stdout] 3:38:55 AM [vite] (client) hmr update /src/components/share/AddEntryDialog.tsx
+[2026-11-15T03:39:14.807Z] [stdout] 3:39:14 AM [vite] (client) hmr update /src/components/share/EntryPanel.tsx
+[2026-11-15T03:39:15.655Z] [stdout] 3:39:15 AM [vite] (client) hmr update /src/components/share/EntryPanel.tsx
+[2026-11-15T03:39:27.057Z] [stdout] 3:39:27 AM [vite] (client) hmr update /src/components/share/EntryPanel.tsx
+[2026-11-15T03:39:48.543Z] [monitor] [MONITOR] Health check warning: No output for 21s
+[2026-11-15T03:39:58.544Z] [monitor] [MONITOR] Health check warning: No output for 31s
+[2026-11-15T03:40:08.544Z] [monitor] [MONITOR] Health check warning: No output for 41s
+[2026-11-15T03:40:18.544Z] [monitor] [MONITOR] Health check warning: No output for 51s
+[2026-11-15T03:40:28.543Z] [monitor] [MONITOR] Health check warning: No output for 61s
+[2026-11-15T03:40:38.544Z] [monitor] [MONITOR] Health check warning: No output for 71s
+[2026-11-15T03:40:48.544Z] [monitor] [MONITOR] Health check warning: No output for 81s
+[2026-11-15T03:40:58.544Z] [monitor] [MONITOR] Health check warning: No output for 91s
+[2026-11-15T03:41:08.545Z] [monitor] [MONITOR] Health check warning: No output for 101s
+[2026-11-15T03:41:18.545Z] [monitor] [MONITOR] Health check warning: No output for 111s
+[2026-11-15T03:41:28.545Z] [monitor] [MONITOR] Health check warning: No output for 121s
+[2026-11-15T03:41:38.545Z] [monitor] [MONITOR] Health check warning: No output for 131s
+[2026-11-15T03:41:48.547Z] [monitor] [MONITOR] Health check warning: No output for 141s
+[2026-11-15T03:41:58.547Z] [monitor] [MONITOR] Health check warning: No output for 151s
+[2026-11-15T03:42:08.548Z] [monitor] [MONITOR] Health check warning: No output for 161s
+[2026-11-15T03:42:18.546Z] [monitor] [MONITOR] Health check warning: No output for 171s
+[2026-11-15T03:42:28.546Z] [monitor] [MONITOR] Health check warning: No output for 181s
+[2026-11-15T03:42:38.546Z] [monitor] [MONITOR] Health check warning: No output for 191s
+[2026-11-15T03:42:48.546Z] [monitor] [MONITOR] Health check warning: No output for 201s
+[2026-11-15T03:42:58.547Z] [monitor] [MONITOR] Health check warning: No output for 211s
+[2026-11-15T03:43:08.547Z] [monitor] [MONITOR] Health check warning: No output for 221s
+[2026-11-15T03:43:18.549Z] [monitor] [MONITOR] Health check warning: No output for 231s
+[2026-11-15T03:43:28.549Z] [monitor] [MONITOR] Health check warning: No output for 241s
+[2026-11-15T03:43:38.548Z] [monitor] [MONITOR] Health check warning: No output for 251s
+[2026-11-15T03:43:48.548Z] [monitor] [MONITOR] Health check warning: No output for 261s
+[2026-11-15T03:43:58.549Z] [monitor] [MONITOR] Health check warning: No output for 271s
+[2026-11-15T03:44:08.550Z] [monitor] [MONITOR] Health check warning: No output for 281s
+[2026-11-15T03:44:18.550Z] [monitor] [MONITOR] Health check warning: No output for 291s
+[2026-11-15T03:44:28.549Z] [monitor] [MONITOR] Health check warning: No output for 301s
+[2026-11-15T03:44:38.550Z] [monitor] [MONITOR] Health check warning: No output for 311s
+[2026-11-15T03:44:48.549Z] [monitor] [MONITOR] Health check warning: No output for 321s
+[2026-11-15T03:44:58.552Z] [monitor] [MONITOR] Health check warning: No output for 331s
+[2026-11-15T03:45:08.551Z] [monitor] [MONITOR] Health check warning: No output for 341s
+[2026-11-15T03:45:18.552Z] [monitor] [MONITOR] Health check warning: No output for 351s
+[2026-11-15T03:45:28.551Z] [monitor] [MONITOR] Health check warning: No output for 361s
+[2026-11-15T03:45:38.551Z] [monitor] [MONITOR] Health check warning: No output for 371s
+[2026-11-15T03:45:46.048Z] [stdout] 3:45:46 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/components/search/SearchPanel.tsx
+[2026-11-15T03:45:49.159Z] [stdout] 3:45:49 AM [vite] (client) hmr invalidate /src/components/search/SearchPanel.tsx Could not Fast Refresh ("countActiveFilters" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-11-15T03:45:49.159Z] [stdout] 3:45:49 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx
+[2026-11-15T03:45:49.993Z] [stdout] 3:45:49 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx, /src/components/search/SearchPanel.tsx
+[2026-11-15T03:45:50.803Z] [stdout] 3:45:50 AM [vite] (client) hmr invalidate /src/components/search/SearchPanel.tsx Could not Fast Refresh ("countActiveFilters" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-11-15T03:45:50.803Z] [stdout] 3:45:50 AM [vite] (client) hmr update /src/components/items/ItemBrowser.tsx
+[2026-11-15T03:45:54.541Z] [stdout] 3:45:54 AM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx, /src/components/items/VideoChat.tsx
+[2026-11-15T03:45:57.535Z] [stdout] 3:45:57 AM [vite] (client) hmr update /src/contexts/library/index.tsx, /src/pages/save/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx, /src/components/items/VideoChat.tsx
+[2026-11-15T03:45:58.766Z] [stdout] 3:45:58 AM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-11-15T03:45:58.766Z] [stdout] 3:45:58 AM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/save/index.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/digest/index.tsx, /src/pages/item/index.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx, /src/pages/shared/index.tsx, /src/components/share/AddEntryDialog.tsx
+[2026-11-15T03:45:58.767Z] [stdout] 3:45:58 AM [vite] (client) hmr invalidate /src/components/items/VideoChat.tsx Could not Fast Refresh ("formatChatNote" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-11-15T03:45:58.767Z] [stdout] 3:45:58 AM [vite] (client) hmr update /src/pages/item/index.tsx
+[2026-11-15T03:46:02.013Z] [stdout] 3:46:02 AM [vite] (client) hmr update /src/pages/save/index.tsx, /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx
+[2026-11-15T03:46:07.778Z] [stdout] 3:46:07 AM [vite] (client) hmr update /src/pages/save/index.tsx, /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx
+[2026-11-15T03:46:11.901Z] [stdout] 3:46:11 AM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-11-15T03:46:11.902Z] [stdout] 3:46:11 AM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/save/index.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/digest/index.tsx, /src/pages/item/index.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx, /src/pages/shared/index.tsx, /src/components/share/AddEntryDialog.tsx
+[2026-11-15T03:46:22.803Z] [stdout] 3:46:22 AM [vite] (client) hmr update /src/pages/save/index.tsx, /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx
+[2026-11-15T03:46:25.013Z] [stdout] 3:46:25 AM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-11-15T03:46:25.014Z] [stdout] 3:46:25 AM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/save/index.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/digest/index.tsx, /src/pages/item/index.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx, /src/pages/shared/index.tsx, /src/components/share/AddEntryDialog.tsx
+[2026-11-15T03:46:26.478Z] [stdout] 3:46:26 AM [vite] (client) hmr update /src/pages/save/index.tsx, /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx
+[2026-11-15T03:46:29.457Z] [stdout] 3:46:29 AM [vite] (client) hmr update /src/pages/save/index.tsx, /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx
+[2026-11-15T03:46:29.668Z] [stderr] 579|        ai_model: gem?.model ?? null,
+[2026-11-15T03:46:29.668Z] [stderr] 580|      });
+[2026-11-15T03:46:29.668Z] [stderr] |       ^
+[2026-11-15T03:46:29.668Z] [stderr] 582|      emit("done", 100, "Saved");
+[2026-11-15T03:46:29.668Z] [stderr] 581|
+[2026-11-15T03:46:29.668Z] [stderr] Plugin: vite:esbuild
+[2026-11-15T03:46:29.668Z] [stderr] Expected ";" but found ")"
+[2026-11-15T03:46:29.668Z] [stderr] File: /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5
+[2026-11-15T03:46:29.668Z] [stderr] /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5: ERROR: Expected ";" but found ")"
+[2026-11-15T03:46:29.667Z] [stderr] 3:46:29 AM [vite] (client) Pre-transform error: Transform failed with 1 error:
+[2026-11-15T03:46:29.668Z] [stderr] 3:46:29 AM [vite] (client) Pre-transform error: Transform failed with 1 error:
+[2026-11-15T03:46:29.668Z] [stderr] 578|        ai_status: gem ? "tagged" : null,
+[2026-11-15T03:46:29.668Z] [stderr] Expected ";" but found ")"
+[2026-11-15T03:46:29.668Z] [stderr] File: /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5
+[2026-11-15T03:46:29.668Z] [stderr] Plugin: vite:esbuild
+[2026-11-15T03:46:29.668Z] [stderr] /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5: ERROR: Expected ";" but found ")"
+[2026-11-15T03:46:29.668Z] [stderr] 579|        ai_model: gem?.model ?? null,
+[2026-11-15T03:46:29.668Z] [stderr] Expected ";" but found ")"
+[2026-11-15T03:46:29.668Z] [stderr] File: /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5
+[2026-11-15T03:46:29.668Z] [stderr] Plugin: vite:esbuild
+[2026-11-15T03:46:29.668Z] [stderr] /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5: ERROR: Expected ";" but found ")"
+[2026-11-15T03:46:29.668Z] [stderr] 3:46:29 AM [vite] (client) Pre-transform error: Transform failed with 1 error:
+[2026-11-15T03:46:29.668Z] [stderr] 582|      emit("done", 100, "Saved");
+[2026-11-15T03:46:29.668Z] [stderr] 581|
+[2026-11-15T03:46:29.668Z] [stderr] |       ^
+[2026-11-15T03:46:29.668Z] [stderr] 580|      });
+[2026-11-15T03:46:29.668Z] [stderr] 578|        ai_status: gem ? "tagged" : null,
+[2026-11-15T03:46:29.668Z] [stderr] 579|        ai_model: gem?.model ?? null,
+[2026-11-15T03:46:29.668Z] [stderr] 580|      });
+[2026-11-15T03:46:29.668Z] [stderr] 581|
+[2026-11-15T03:46:29.668Z] [stderr] |       ^
+[2026-11-15T03:46:29.668Z] [stderr] 582|      emit("done", 100, "Saved");
+[2026-11-15T03:46:29.668Z] [stderr] 578|        ai_status: gem ? "tagged" : null,
+[2026-11-15T03:46:29.813Z] [stderr] Plugin: vite:esbuild
+[2026-11-15T03:46:29.813Z] [stderr] /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5: ERROR: Expected ";" but found ")"
+[2026-11-15T03:46:29.813Z] [stderr] 3:46:29 AM [vite] (client) Pre-transform error: Transform failed with 1 error:
+[2026-11-15T03:46:29.813Z] [stderr] File: /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5
+[2026-11-15T03:46:29.813Z] [stderr] 582|      emit("done", 100, "Saved");
+[2026-11-15T03:46:29.813Z] [stderr] 581|
+[2026-11-15T03:46:29.813Z] [stderr] |       ^
+[2026-11-15T03:46:29.813Z] [stderr] 580|      });
+[2026-11-15T03:46:29.813Z] [stderr] 579|        ai_model: gem?.model ?? null,
+[2026-11-15T03:46:29.813Z] [stderr] 578|        ai_status: gem ? "tagged" : null,
+[2026-11-15T03:46:29.813Z] [stderr] Expected ";" but found ")"
+[2026-11-15T03:46:29.815Z] [stderr] 3:46:29 AM [vite] Internal server error: Transform failed with 1 error:
+[2026-11-15T03:46:29.815Z] [stderr] /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5: ERROR: Expected ";" but found ")"
+[2026-11-15T03:46:29.815Z] [stderr] 579|        ai_model: gem?.model ?? null,
+[2026-11-15T03:46:29.815Z] [stderr] 580|      });
+[2026-11-15T03:46:29.815Z] [stderr] |       ^
+[2026-11-15T03:46:29.815Z] [stderr] at Socket.emit (node:events:524:28)
+[2026-11-15T03:46:29.815Z] [stderr] at Socket.readFromStdout (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:581:7)
+[2026-11-15T03:46:29.815Z] [stderr] at handleIncomingPacket (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:658:12)
+[2026-11-15T03:46:29.815Z] [stderr] at responseCallbacks.<computed> (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:603:9)
+[2026-11-15T03:46:29.815Z] [stderr] at /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:736:50
+[2026-11-15T03:46:29.815Z] [stderr] at failureErrorWithLog (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:1467:15)
+[2026-11-15T03:46:29.815Z] [stderr] 582|      emit("done", 100, "Saved");
+[2026-11-15T03:46:29.815Z] [stderr] 581|
+[2026-11-15T03:46:29.815Z] [stderr] at addChunk (node:internal/streams/readable:561:12)
+[2026-11-15T03:46:29.815Z] [stderr] at Pipe.onStreamRead (node:internal/stream_base_commons:191:23)
+[2026-11-15T03:46:29.815Z] [stderr] at Readable.push (node:internal/streams/readable:392:5)
+[2026-11-15T03:46:29.815Z] [stderr] at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+[2026-11-15T03:46:29.815Z] [stderr] File: /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5
+[2026-11-15T03:46:29.815Z] [stderr] Expected ";" but found ")"
+[2026-11-15T03:46:29.815Z] [stderr] Plugin: vite:esbuild
+[2026-11-15T03:46:29.815Z] [stderr] 578|        ai_status: gem ? "tagged" : null,
+[2026-11-15T03:46:30.097Z] [stderr] 3:46:30 AM [vite] Internal server error: Transform failed with 1 error:
+[2026-11-15T03:46:30.098Z] [stderr] /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5: ERROR: Expected ";" but found ")"
+[2026-11-15T03:46:30.098Z] [stderr] Expected ";" but found ")"
+[2026-11-15T03:46:30.098Z] [stderr] 579|        ai_model: gem?.model ?? null,
+[2026-11-15T03:46:30.098Z] [stderr] 578|        ai_status: gem ? "tagged" : null,
+[2026-11-15T03:46:30.098Z] [stderr] File: /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5
+[2026-11-15T03:46:30.098Z] [stderr] Plugin: vite:esbuild
+[2026-11-15T03:46:30.098Z] [stderr] 580|      });
+[2026-11-15T03:46:30.098Z] [stderr] 582|      emit("done", 100, "Saved");
+[2026-11-15T03:46:30.098Z] [stderr] 581|
+[2026-11-15T03:46:30.098Z] [stderr] at failureErrorWithLog (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:1467:15)
+[2026-11-15T03:46:30.098Z] [stderr] |       ^
+[2026-11-15T03:46:30.098Z] [stderr] at /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:736:50
+[2026-11-15T03:46:30.098Z] [stderr] at responseCallbacks.<computed> (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:603:9)
+[2026-11-15T03:46:30.098Z] [stderr] at handleIncomingPacket (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:658:12)
+[2026-11-15T03:46:30.098Z] [stderr] at Socket.readFromStdout (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:581:7)
+[2026-11-15T03:46:30.098Z] [stderr] at Socket.emit (node:events:524:28)
+[2026-11-15T03:46:30.098Z] [stderr] at addChunk (node:internal/streams/readable:561:12)
+[2026-11-15T03:46:30.098Z] [stderr] at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+[2026-11-15T03:46:30.098Z] [stderr] at Readable.push (node:internal/streams/readable:392:5)
+[2026-11-15T03:46:30.098Z] [stderr] at Pipe.onStreamRead (node:internal/stream_base_commons:191:23)
+[2026-11-15T03:46:30.360Z] [stderr] File: /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5
+[2026-11-15T03:46:30.360Z] [stderr] Expected ";" but found ")"
+[2026-11-15T03:46:30.360Z] [stderr] Plugin: vite:esbuild
+[2026-11-15T03:46:30.360Z] [stderr] /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5: ERROR: Expected ";" but found ")"
+[2026-11-15T03:46:30.360Z] [stderr] 3:46:30 AM [vite] (client) Pre-transform error: Transform failed with 1 error:
+[2026-11-15T03:46:30.360Z] [stderr] 578|        ai_status: gem ? "tagged" : null,
+[2026-11-15T03:46:30.361Z] [stderr] |       ^
+[2026-11-15T03:46:30.361Z] [stderr] 580|      });
+[2026-11-15T03:46:30.361Z] [stderr] 582|      emit("done", 100, "Saved");
+[2026-11-15T03:46:30.361Z] [stderr] 579|        ai_model: gem?.model ?? null,
+[2026-11-15T03:46:30.361Z] [stderr] 581|
+[2026-11-15T03:46:30.490Z] [stderr] 3:46:30 AM [vite] (client) Pre-transform error: Transform failed with 1 error:
+[2026-11-15T03:46:30.491Z] [stderr] 579|        ai_model: gem?.model ?? null,
+[2026-11-15T03:46:30.491Z] [stderr] 578|        ai_status: gem ? "tagged" : null,
+[2026-11-15T03:46:30.491Z] [stderr] Expected ";" but found ")"
+[2026-11-15T03:46:30.491Z] [stderr] File: /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5
+[2026-11-15T03:46:30.491Z] [stderr] 582|      emit("done", 100, "Saved");
+[2026-11-15T03:46:30.491Z] [stderr] Plugin: vite:esbuild
+[2026-11-15T03:46:30.491Z] [stderr] 581|
+[2026-11-15T03:46:30.491Z] [stderr] /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5: ERROR: Expected ";" but found ")"
+[2026-11-15T03:46:30.491Z] [stderr] |       ^
+[2026-11-15T03:46:30.491Z] [stderr] 580|      });
+[2026-11-15T03:46:30.683Z] [stderr] File: /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5
+[2026-11-15T03:46:30.683Z] [stderr] Expected ";" but found ")"
+[2026-11-15T03:46:30.683Z] [stderr] 579|        ai_model: gem?.model ?? null,
+[2026-11-15T03:46:30.683Z] [stderr] Plugin: vite:esbuild
+[2026-11-15T03:46:30.683Z] [stderr] 578|        ai_status: gem ? "tagged" : null,
+[2026-11-15T03:46:30.683Z] [stderr] /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5: ERROR: Expected ";" but found ")"
+[2026-11-15T03:46:30.683Z] [stderr] 3:46:30 AM [vite] (client) Pre-transform error: Transform failed with 1 error:
+[2026-11-15T03:46:30.683Z] [stderr] 580|      });
+[2026-11-15T03:46:30.683Z] [stderr] 581|
+[2026-11-15T03:46:30.683Z] [stderr] |       ^
+[2026-11-15T03:46:30.683Z] [stderr] 582|      emit("done", 100, "Saved");
+[2026-11-15T03:46:30.828Z] [stderr] File: /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5
+[2026-11-15T03:46:30.828Z] [stderr] Expected ";" but found ")"
+[2026-11-15T03:46:30.828Z] [stderr] Plugin: vite:esbuild
+[2026-11-15T03:46:30.828Z] [stderr] 580|      });
+[2026-11-15T03:46:30.828Z] [stderr] /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5: ERROR: Expected ";" but found ")"
+[2026-11-15T03:46:30.828Z] [stderr] 579|        ai_model: gem?.model ?? null,
+[2026-11-15T03:46:30.828Z] [stderr] 578|        ai_status: gem ? "tagged" : null,
+[2026-11-15T03:46:30.828Z] [stderr] 3:46:30 AM [vite] (client) Pre-transform error: Transform failed with 1 error:
+[2026-11-15T03:46:30.828Z] [stderr] |       ^
+[2026-11-15T03:46:30.828Z] [stderr] 581|
+[2026-11-15T03:46:30.828Z] [stderr] 582|      emit("done", 100, "Saved");
+[2026-11-15T03:46:30.833Z] [stderr] 578|        ai_status: gem ? "tagged" : null,
+[2026-11-15T03:46:30.833Z] [stderr] 579|        ai_model: gem?.model ?? null,
+[2026-11-15T03:46:30.833Z] [stderr] Expected ";" but found ")"
+[2026-11-15T03:46:30.833Z] [stderr] 581|
+[2026-11-15T03:46:30.833Z] [stderr] File: /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5
+[2026-11-15T03:46:30.833Z] [stderr] |       ^
+[2026-11-15T03:46:30.833Z] [stderr] Plugin: vite:esbuild
+[2026-11-15T03:46:30.833Z] [stderr] 580|      });
+[2026-11-15T03:46:30.833Z] [stderr] /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5: ERROR: Expected ";" but found ")"
+[2026-11-15T03:46:30.833Z] [stderr] 3:46:30 AM [vite] (client) Pre-transform error: Transform failed with 1 error:
+[2026-11-15T03:46:30.833Z] [stderr] 582|      emit("done", 100, "Saved");
+[2026-11-15T03:46:31.007Z] [stderr] Expected ";" but found ")"
+[2026-11-15T03:46:31.007Z] [stderr] 580|      });
+[2026-11-15T03:46:31.007Z] [stderr] 579|        ai_model: gem?.model ?? null,
+[2026-11-15T03:46:31.007Z] [stderr] 578|        ai_status: gem ? "tagged" : null,
+[2026-11-15T03:46:31.007Z] [stderr] |       ^
+[2026-11-15T03:46:31.007Z] [stderr] at Pipe.onStreamRead (node:internal/stream_base_commons:191:23)
+[2026-11-15T03:46:31.007Z] [stderr] at Readable.push (node:internal/streams/readable:392:5)
+[2026-11-15T03:46:31.007Z] [stderr] at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+[2026-11-15T03:46:31.007Z] [stderr] at addChunk (node:internal/streams/readable:561:12)
+[2026-11-15T03:46:31.007Z] [stderr] at Socket.emit (node:events:524:28)
+[2026-11-15T03:46:31.007Z] [stderr] at Socket.readFromStdout (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:581:7)
+[2026-11-15T03:46:31.007Z] [stderr] at handleIncomingPacket (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:658:12)
+[2026-11-15T03:46:31.007Z] [stderr] at responseCallbacks.<computed> (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:603:9)
+[2026-11-15T03:46:31.007Z] [stderr] at /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:736:50
+[2026-11-15T03:46:31.007Z] [stderr] at failureErrorWithLog (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:1467:15)
+[2026-11-15T03:46:31.007Z] [stderr] 582|      emit("done", 100, "Saved");
+[2026-11-15T03:46:31.007Z] [stderr] 581|
+[2026-11-15T03:46:31.007Z] [stderr] /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5: ERROR: Expected ";" but found ")"
+[2026-11-15T03:46:31.007Z] [stderr] Plugin: vite:esbuild
+[2026-11-15T03:46:31.007Z] [stderr] 3:46:31 AM [vite] Internal server error: Transform failed with 1 error:
+[2026-11-15T03:46:31.007Z] [stderr] File: /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5
+[2026-11-15T03:46:31.195Z] [stderr] 3:46:31 AM [vite] Internal server error: Transform failed with 1 error:
+[2026-11-15T03:46:31.195Z] [stderr] at Pipe.onStreamRead (node:internal/stream_base_commons:191:23)
+[2026-11-15T03:46:31.195Z] [stderr] at Readable.push (node:internal/streams/readable:392:5)
+[2026-11-15T03:46:31.195Z] [stderr] at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+[2026-11-15T03:46:31.195Z] [stderr] at addChunk (node:internal/streams/readable:561:12)
+[2026-11-15T03:46:31.195Z] [stderr] at Socket.emit (node:events:524:28)
+[2026-11-15T03:46:31.195Z] [stderr] at Socket.readFromStdout (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:581:7)
+[2026-11-15T03:46:31.195Z] [stderr] at handleIncomingPacket (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:658:12)
+[2026-11-15T03:46:31.195Z] [stderr] at responseCallbacks.<computed> (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:603:9)
+[2026-11-15T03:46:31.195Z] [stderr] at /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:736:50
+[2026-11-15T03:46:31.195Z] [stderr] at failureErrorWithLog (/workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/node_modules/esbuild/lib/main.js:1467:15)
+[2026-11-15T03:46:31.195Z] [stderr] 582|      emit("done", 100, "Saved");
+[2026-11-15T03:46:31.195Z] [stderr] 581|
+[2026-11-15T03:46:31.195Z] [stderr] |       ^
+[2026-11-15T03:46:31.195Z] [stderr] 580|      });
+[2026-11-15T03:46:31.195Z] [stderr] 579|        ai_model: gem?.model ?? null,
+[2026-11-15T03:46:31.195Z] [stderr] 578|        ai_status: gem ? "tagged" : null,
+[2026-11-15T03:46:31.195Z] [stderr] Expected ";" but found ")"
+[2026-11-15T03:46:31.195Z] [stderr] File: /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5
+[2026-11-15T03:46:31.195Z] [stderr] Plugin: vite:esbuild
+[2026-11-15T03:46:31.195Z] [stderr] /workspace/i-de3ce4fe-9d33-47cf-a9fe-17b103436af5/src/lib/capture.ts:580:5: ERROR: Expected ";" but found ")"
+[2026-11-15T03:46:58.563Z] [monitor] [MONITOR] Health check warning: No output for 27s
+[2026-11-15T03:47:08.306Z] [stdout] 3:47:08 AM [vite] (client) hmr update /src/pages/save/index.tsx, /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx
+[2026-11-15T03:47:11.372Z] [stdout] 3:47:11 AM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-11-15T03:47:11.372Z] [stdout] 3:47:11 AM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/save/index.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/digest/index.tsx, /src/pages/item/index.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx, /src/pages/shared/index.tsx, /src/components/share/AddEntryDialog.tsx
+[2026-11-15T03:47:26.428Z] [stdout] 3:47:26 AM [vite] (client) hmr update /src/pages/save/index.tsx, /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx
+[2026-11-15T03:47:28.428Z] [stdout] 3:47:28 AM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-11-15T03:47:28.428Z] [stdout] 3:47:28 AM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/save/index.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/digest/index.tsx, /src/pages/item/index.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx, /src/pages/shared/index.tsx, /src/components/share/AddEntryDialog.tsx
+[2026-11-15T03:47:45.266Z] [stdout] 3:47:45 AM [vite] (client) hmr update /src/pages/save/index.tsx, /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx
+[2026-11-15T03:47:47.003Z] [stdout] 3:47:47 AM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-11-15T03:47:47.004Z] [stdout] 3:47:47 AM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/save/index.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/digest/index.tsx, /src/pages/item/index.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx, /src/pages/shared/index.tsx, /src/components/share/AddEntryDialog.tsx
+[2026-11-15T03:47:47.620Z] [stdout] 3:47:47 AM [vite] (client) hmr update /src/pages/save/index.tsx, /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx
+[2026-11-15T03:47:48.861Z] [stdout] 3:47:48 AM [vite] (client) hmr update /src/pages/save/index.tsx, /src/contexts/library/index.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx
+[2026-11-15T03:47:54.139Z] [stdout] 3:47:54 AM [vite] (client) hmr invalidate /src/contexts/library/index.tsx Could not Fast Refresh ("useLibrary" export is incompatible). Learn more at https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#consistent-components-exports
+[2026-11-15T03:47:54.139Z] [stdout] 3:47:54 AM [vite] (client) hmr update /src/App.tsx, /src/components/layout/AppShell.tsx, /src/pages/save/index.tsx, /src/pages/collections/index.tsx, /src/pages/dashboard/index.tsx, /src/pages/settings/index.tsx, /src/pages/digest/index.tsx, /src/pages/item/index.tsx, /src/components/capture/CaptureTray.tsx, /src/components/capture/QuickAddDialog.tsx, /src/components/capture/CaptureToolsCard.tsx, /src/components/items/ItemBrowser.tsx, /src/components/items/ItemCard.tsx, /src/components/items/VideoExplainer.tsx, /src/components/items/TranscriptPanel.tsx, /src/components/items/ItemRetag.tsx, /src/components/items/BulkRetagDialog.tsx, /src/components/capture/BulkImportDialog.tsx, /src/components/items/AutoRetagToggle.tsx, /src/pages/shared/index.tsx, /src/components/share/AddEntryDialog.tsx

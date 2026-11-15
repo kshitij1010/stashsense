@@ -1,9 +1,56 @@
 import { analyzeImage, prepareForVision } from "./imageAnalysis";
-import { createItem, enrich, geminiAnalyze, geminiImage, geminiTags, uploadImage } from "./api";
+import { createItem, enrich, geminiAnalyze, geminiImage, geminiTags, structureItem, uploadImage } from "./api";
 import { detectPlatformFromUrl } from "./platforms";
 import { metaOEmbed, type MetaOEmbed } from "./meta";
 import { canonicalKey, type DuplicateIndex } from "./dedupe";
-import type { EnrichResult, GeminiTags, StashItem } from "./types";
+import type { EnrichResult, GeminiTags, StashItem, StructuredRecord } from "./types";
+
+/** `person:Name` style entries from the structured people, companies, products and places lists. */
+export const entitiesFromRecord = (r: StructuredRecord): string[] => [
+  ...r.people.map((n) => `person:${n}`),
+  ...r.companies.map((n) => `company:${n}`),
+  ...r.products.map((n) => `product:${n}`),
+  ...r.places.map((n) => `place:${n}`),
+];
+
+/**
+ * The fields of a StashItem that come from a structured record. Used both when saving a
+ * new item and when re-reading an old one, so both always agree. Empty values are left
+ * out so a thin read never wipes out something the user already corrected by hand.
+ */
+export const patchFromRecord = (
+  r: StructuredRecord,
+  status: string,
+  options: { keepTitle?: boolean } = {}
+): Partial<StashItem> => {
+  const patch: Partial<StashItem> = {
+    structured: JSON.stringify(r),
+    structured_status: status,
+    structured_source: r.source,
+    structured_at: new Date().toISOString(),
+    metrics: r.metrics && Object.keys(r.metrics).length ? JSON.stringify(r.metrics) : null,
+  };
+  if (!options.keepTitle && r.headline) patch.title = r.headline.slice(0, 480);
+  if (r.summary) patch.summary = r.summary;
+  if (r.topics.length) patch.topics = r.topics;
+  if (r.tags.length) patch.suggested_tags = r.tags.slice(0, 8);
+  if (r.hashtags.length) patch.hashtags = r.hashtags;
+  const ents = entitiesFromRecord(r);
+  if (ents.length) patch.entities = ents.slice(0, 14);
+  if (r.mentions.length) patch.mentions = r.mentions.map((m) => (m.startsWith("@") ? m : `@${m}`)).slice(0, 10);
+  if (r.links.length) patch.outbound_links = r.links.slice(0, 8);
+  if (r.key_points.length) patch.key_points = r.key_points.slice(0, 6);
+  if (r.content_type && r.content_type !== "other") patch.content_type = r.content_type;
+  if (r.sentiment) patch.sentiment = r.sentiment;
+  if (r.language) patch.language = r.language;
+  const who = [r.creator, r.creator_handle && !r.creator.includes(r.creator_handle) ? `(${r.creator_handle})` : ""].filter(Boolean).join(" ");
+  if (who) patch.author = who;
+  if (/^20\d{2}-\d{2}-\d{2}$/.test(r.posted_date)) patch.posted_at = `${r.posted_date}T12:00:00`;
+  if (r.thumbnail_url) patch.thumbnail_url = r.thumbnail_url;
+  if (r.embed_html) patch.embed_html = r.embed_html;
+  if (r.on_screen_text) patch.extracted_text = r.on_screen_text;
+  return patch;
+};
 
 export type CaptureInput =
   | { id: string; kind: "link"; url: string; text?: string }
@@ -376,20 +423,53 @@ export const captureOne = async (input: CaptureInput, { onProgress, known, allow
 
     const isYouTube = !!url && detectPlatformFromUrl(url) === "youtube";
 
-    const [enrichRes, igRes, gemRes] = await Promise.allSettled([
+    // The structured read is the primary source. It runs alongside the older rule-based
+    // enrich, which stays as the safety net (thumbnail, embed, transcript, dates) and as the
+    // fallback when the structured call cannot run (no Gemini key, rate limit, timeout).
+    const structuredPromise: Promise<{ rec: StructuredRecord | null; status: string }> = (async () => {
+      try {
+        let res;
+        if (input.kind === "image") {
+          const { base64, mimeType } = await prepareForVision(input.file);
+          res = await structureItem({ base64, mimeType, hint: input.text });
+        } else if (input.kind === "link" && url) {
+          res = await structureItem({ url, hint: userText });
+        } else if (input.kind === "note") {
+          res = await structureItem({ text: input.text });
+        } else {
+          return { rec: null, status: "skipped" };
+        }
+        if (res.ok && res.record) return { rec: res.record, status: res.status ?? "structured" };
+        return { rec: null, status: "failed" };
+      } catch {
+        return { rec: null, status: "failed" };
+      }
+    })();
+
+    const [enrichRes, igRes, structuredRes] = await Promise.allSettled([
       enrich({ url, text: userText, kind: input.kind, extracted_text: extracted, image_description: imageDesc }),
       isInstagram && url ? metaOEmbed(url) : Promise.resolve(null),
-      isYouTube && url ? geminiTags(url) : Promise.resolve(null),
+      structuredPromise,
     ]);
+    const structured = structuredRes.status === "fulfilled" ? structuredRes.value : { rec: null, status: "failed" };
 
     let r: EnrichResult | null = enrichRes.status === "fulfilled" ? enrichRes.value : null;
-    let gem = gemRes.status === "fulfilled" && gemRes.value?.ok ? gemRes.value : null;
+    let gem: GeminiTags | null = null;
     // a screenshot Gemini already looked at is tagged; no second text pass needed
     if (!gem && visionTags) gem = visionTags;
+    // The structured read normally covers YouTube. Only if it failed, use the older tag call.
+    if (!gem && !structured.rec && isYouTube && url) {
+      try {
+        const t = await geminiTags(url);
+        if (t.ok) gem = t;
+      } catch (e) {
+        console.warn("[StashSense] Gemini video tagging skipped", e);
+      }
+    }
 
     // Everything that is not a watchable video: let Gemini read the text we gathered
     // (caption, page text, transcript, OCR, note). Failures fall back to the rule-based tags.
-    if (!gem && !isYouTube) {
+    if (!gem && !isYouTube && !structured.rec) {
       const text = analysableText({
         title: r?.title,
         author: r?.author,
@@ -438,7 +518,10 @@ export const captureOne = async (input: CaptureInput, { onProgress, known, allow
     const igLimited = isInstagram && !!ig && (!ig.caption || ig.login_required);
     const loginNeeded = (r?.notes?.includes("login-required") && !r?.title) || (isInstagram && igLimited && !userText);
 
-    const item = await createItem({
+    // Fields from the structured record win over the rule-based ones, but only when it said something.
+    const fromRecord: Partial<StashItem> = structured.rec ? patchFromRecord(structured.rec, structured.status) : {};
+
+    const legacy: Partial<StashItem> = {
       kind: input.kind,
       url: url ?? null,
       platform,
@@ -450,28 +533,19 @@ export const captureOne = async (input: CaptureInput, { onProgress, known, allow
         (loginNeeded
           ? "This post needs a login, so only the public preview was saved. Add your own notes to make it easier to find."
           : userText || extracted.slice(0, 280) || imageDesc || ""),
-      content_type:
-        input.kind === "image"
-          ? "screenshot"
-          : refineContentType(r ?? ({} as EnrichResult), combinedText),
+      content_type: input.kind === "image" ? "screenshot" : refineContentType(r ?? ({} as EnrichResult), combinedText),
       sentiment: r?.sentiment || "neutral",
       language: r?.language || "en",
       thumbnail_url: r?.thumbnail_url || null,
-      image_path: imagePath,
-      image_url: imageUrl,
       embed_html: r?.embed_html || null,
       extracted_text: extracted || null,
       image_description: imageDesc || null,
-      user_text: userText || null,
       notes: "",
       topics: cleanTopics(r?.topics),
       entities: cleanEntities(r?.entities),
       hashtags: r?.hashtags ?? [],
       tags: [],
       suggested_tags: (r?.suggested_tags ?? []).slice(0, 8),
-      is_favorite: false,
-      is_archived: false,
-      enrich_status: r ? (loginNeeded ? "limited" : "complete") : "basic",
       transcript: r?.transcript || null,
       transcript_status: r?.transcript_status || null,
       transcript_lang: r?.transcript_lang || null,
@@ -481,8 +555,31 @@ export const captureOne = async (input: CaptureInput, { onProgress, known, allow
       post_meta: r?.post_meta ? JSON.stringify(r.post_meta) : null,
       mentions: (r?.mentions ?? []).slice(0, 8),
       outbound_links: (r?.outbound_links ?? []).slice(0, 8),
-      ai_status: gem ? "tagged" : null,
       ai_model: gem?.model ?? null,
+    };
+
+    const item = await createItem({
+      ...legacy,
+      ...fromRecord,
+      // keep the preview assets and the user's own inputs whichever side supplied them
+      thumbnail_url: fromRecord.thumbnail_url || r?.thumbnail_url || null,
+      embed_html: fromRecord.embed_html || r?.embed_html || null,
+      extracted_text: fromRecord.extracted_text || extracted || null,
+      image_path: imagePath,
+      image_url: imageUrl,
+      user_text: userText || null,
+      is_favorite: false,
+      is_archived: false,
+      enrich_status: structured.rec
+        ? structured.rec.confidence === "low"
+          ? "limited"
+          : "complete"
+        : r
+          ? loginNeeded
+            ? "limited"
+            : "complete"
+          : "basic",
+      ai_status: structured.rec || gem ? "tagged" : null,
     });
 
     emit("done", 100, "Saved");

@@ -56,6 +56,7 @@ import { TranscriptPanel } from "../../components/items/TranscriptPanel";
 import { VideoExplainer } from "../../components/items/VideoExplainer";
 import { VideoChat } from "../../components/items/VideoChat";
 import { ItemRetag } from "../../components/items/ItemRetag";
+import { StructuredCard } from "../../components/items/StructuredCard";
 import { MasonryGrid } from "../../components/items/MasonryGrid";
 import { CONTENT_TYPES, LANGUAGE_NAMES, SENTIMENTS, platformMeta } from "../../lib/platforms";
 import { findRelated } from "../../lib/semantic";
@@ -370,6 +371,8 @@ export const ItemPage = () => {
               </Typography>
             </Card>
           )}
+
+          <StructuredCard item={item} />
 
           <Section title="Summary" icon={<Globe size={17} />}>
             <TextField

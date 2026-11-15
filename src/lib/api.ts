@@ -6,6 +6,8 @@ import type {
   ItemCollectionLink,
   StashCollection,
   StashItem,
+  StructureResult,
+  StructuredRecord,
   TranscribeResult,
 } from "./types";
 
@@ -255,6 +257,44 @@ export const reanalyzeItem = async (item: StashItem, transcript: string): Promis
     known_title: item.title ?? undefined,
     known_author: item.author ?? undefined,
   });
+
+/* --------------------------- structured read --------------------------- */
+
+/**
+ * Ask the server to read one item (a link, a screenshot or some text) and return the
+ * single structured record. Never throws: a failure comes back as { ok: false, message }.
+ */
+export const structureItem = async (args: {
+  url?: string;
+  text?: string;
+  hint?: string;
+  base64?: string;
+  mimeType?: string;
+}): Promise<StructureResult> => {
+  try {
+    const raw = await executeFunction<unknown>("stash-structure", {
+      ...(args.url ? { url: args.url } : {}),
+      ...(args.text ? { text: args.text } : {}),
+      ...(args.hint ? { hint: args.hint } : {}),
+      ...(args.base64 ? { image_base64: args.base64, mime_type: args.mimeType ?? "image/jpeg" } : {}),
+    });
+    const r = raw as { result?: StructureResult; data?: { result?: StructureResult } } & StructureResult;
+    return (r?.result ?? r?.data?.result ?? r) as StructureResult;
+  } catch (e) {
+    return { ok: false, message: e instanceof Error ? e.message : "Could not read this item." };
+  }
+};
+
+/** Parse the stored JSON string back into a record, or null when there is none or it is damaged. */
+export const parseStructured = (raw: string | null | undefined): StructuredRecord | null => {
+  if (!raw) return null;
+  try {
+    const v = JSON.parse(raw) as StructuredRecord;
+    return v && typeof v === "object" && typeof v.headline === "string" ? v : null;
+  } catch {
+    return null;
+  }
+};
 
 /* ----------------------------- gemini ----------------------------- */
 
