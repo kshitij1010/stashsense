@@ -138,6 +138,14 @@ export interface CollectionEntry {
   minutes?: number | null;
   note?: string | null;
   position?: number | null;
+  /** ISO dates read from a link or typed by hand: check-in/out, departure/return, event date */
+  start_date?: string | null;
+  end_date?: string | null;
+  /** type-specific facts: provider, rating, origin, destination, airline, guests, amenities ... */
+  details?: EntryDetails | null;
+  /** done = read from the page, partial = inferred, failed = could not read */
+  extract_status?: "done" | "partial" | "failed" | string | null;
+  extract_note?: string | null;
   added_by?: string | null;
   added_by_name: string;
   claimed_by?: string | null;
@@ -153,6 +161,24 @@ export interface CollectionEntry {
   votes_down: number;
   my_vote: "" | "up" | "down";
   score: number;
+}
+
+export interface EntryDetails {
+  city?: string;
+  provider?: string;
+  price_note?: string;
+  rating?: string;
+  origin?: string;
+  destination?: string;
+  airline?: string;
+  flight_number?: string;
+  depart_time?: string;
+  arrive_time?: string;
+  guests?: number;
+  bedrooms?: number;
+  amenities?: string[];
+  cuisine?: string;
+  duration?: string;
 }
 
 export interface EntryComment {
@@ -180,7 +206,7 @@ export type EntryFields = Partial<
     CollectionEntry,
     | "title" | "url" | "platform" | "author" | "summary" | "thumbnail_url" | "tags" | "topics" | "entities"
     | "category" | "day" | "place" | "price" | "currency" | "status" | "ingredients" | "steps" | "cuisine"
-    | "servings" | "minutes" | "note" | "position"
+    | "servings" | "minutes" | "note" | "position" | "start_date" | "end_date" | "details"
   >
 >;
 

@@ -40,7 +40,11 @@ export const AddEntryDialog: React.FC<Props> = ({ open, collectionId, kind, onCl
   const meta = kindMeta(kind);
   const { items } = useLibrary();
   const { open: notify } = useNotification();
-  const [tab, setTab] = useState<"library" | "new">("library");
+  const [tab, setTab] = useState<"link" | "library" | "new">(kind === "trip" ? "link" : "library");
+  const [linkText, setLinkText] = useState("");
+  const [linkNote, setLinkNote] = useState("");
+  const [linkBusy, setLinkBusy] = useState(false);
+  const [linkResults, setLinkResults] = useState<Array<{ url: string; ok: boolean; category?: string; message?: string }>>([]);
   const [q, setQ] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
 
@@ -63,13 +67,48 @@ export const AddEntryDialog: React.FC<Props> = ({ open, collectionId, kind, onCl
 
   useEffect(() => {
     if (!open) return;
-    setTab("library");
+    setTab(kind === "trip" ? "link" : "library");
+    setLinkText("");
+    setLinkNote("");
+    setLinkResults([]);
     setQ("");
     setTitle(""); setUrl(""); setNote(""); setPlace(""); setDay(""); setPrice(""); setCuisine("");
     setServings(""); setMinutes(""); setIngredients(""); setSteps(""); setTopics("");
-    setCategory("Place");
+    setCategory("Activity");
     setStatus(kind === "shopping" ? "wanted" : "to-read");
   }, [open, kind]);
+
+  const pastedUrls = useMemo(() => {
+    const found = linkText.match(/https?:\/\/[^\s<>"')]+/gi) ?? [];
+    return Array.from(new Set(found.map((u) => u.replace(/[.,;]+$/, ""))));
+  }, [linkText]);
+
+  /** Sends each pasted link to the server one at a time so a slow site never blocks the rest. */
+  const saveLinks = async () => {
+    if (pastedUrls.length === 0) return;
+    setLinkBusy(true);
+    setLinkResults([]);
+    const results: Array<{ url: string; ok: boolean; category?: string; message?: string }> = [];
+    for (const url of pastedUrls) {
+      try {
+        const res = await addEntry(collectionId, { fields: { url }, hint: linkNote.trim() || undefined });
+        results.push({ url, ok: true, category: res.category });
+      } catch (e) {
+        results.push({ url, ok: false, message: e instanceof ShareError ? e.message : e instanceof Error ? e.message : "Could not add it." });
+      }
+      setLinkResults([...results]);
+    }
+    setLinkBusy(false);
+    const good = results.filter((r) => r.ok).length;
+    if (good > 0) {
+      notify?.({ type: "success", message: good === 1 ? "Link added and sorted" : `${good} links added and sorted` });
+      onAdded();
+    }
+    if (good === results.length) {
+      setLinkText("");
+      setLinkNote("");
+    }
+  };
 
   const results = useMemo(() => {
     const live = items.filter((i) => !i.is_archived);
@@ -151,13 +190,60 @@ export const AddEntryDialog: React.FC<Props> = ({ open, collectionId, kind, onCl
         <Typography sx={{ flex: 1, fontFamily: "'Quicksand'", fontWeight: 700, fontSize: 19 }}>Add a {meta.noun}</Typography>
         <IconButton onClick={onClose} aria-label="Close"><X size={18} /></IconButton>
       </DialogTitle>
-      <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ px: 2, minHeight: 40 }}>
+      <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ px: 2, minHeight: 40 }} variant="scrollable" scrollButtons={false}>
+        {kind === "trip" && <Tab value="link" label="Paste links" sx={{ minHeight: 40 }} />}
         <Tab value="library" label="From my library" sx={{ minHeight: 40 }} />
         <Tab value="new" label={`New ${meta.noun}`} sx={{ minHeight: 40 }} />
       </Tabs>
 
       <DialogContent sx={{ pt: 2, minHeight: 320 }}>
-        {tab === "library" ? (
+        {tab === "link" ? (
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
+            <Typography variant="body2" color="text.secondary">
+              Paste flight, hotel, Airbnb, activity or restaurant links, one per line. Each one is read and sorted into Flights, Stays, Getting around, Activities or Food.
+            </Typography>
+            <TextField
+              multiline
+              minRows={4}
+              maxRows={9}
+              autoFocus
+              fullWidth
+              placeholder={"https://www.airbnb.com/rooms/...\nhttps://www.kayak.com/flights/JFK-MIA/..."}
+              value={linkText}
+              onChange={(e) => setLinkText(e.target.value)}
+              disabled={linkBusy}
+              inputProps={{ "aria-label": "Links to add" }}
+            />
+            <TextField
+              size="small"
+              fullWidth
+              label="Note for the group (optional)"
+              placeholder="Why this one? Anything the link cannot tell us."
+              value={linkNote}
+              onChange={(e) => setLinkNote(e.target.value)}
+              disabled={linkBusy}
+            />
+            {pastedUrls.length > 0 && linkResults.length === 0 && (
+              <Typography variant="caption" color="text.secondary">
+                {pastedUrls.length} {pastedUrls.length === 1 ? "link" : "links"} found
+              </Typography>
+            )}
+            {linkResults.length > 0 && (
+              <Box sx={{ display: "flex", flexDirection: "column", gap: 0.6 }}>
+                {linkResults.map((r) => (
+                  <Box key={r.url} sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                    <Box sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: r.ok ? "success.main" : "error.main", flexShrink: 0 }} />
+                    <Typography variant="body2" noWrap sx={{ flex: 1, minWidth: 0 }}>{r.url.replace(/^https?:\/\/(www\.)?/, "")}</Typography>
+                    <Typography variant="caption" sx={{ fontWeight: 700, color: r.ok ? "success.main" : "error.main", flexShrink: 0 }}>
+                      {r.ok ? `Added as ${(r.category ?? "Other").toLowerCase()}` : r.message}
+                    </Typography>
+                  </Box>
+                ))}
+                {linkBusy && <Typography variant="caption" color="text.secondary">Reading the next link</Typography>}
+              </Box>
+            )}
+          </Box>
+        ) : tab === "library" ? (
           <>
             <TextField
               size="small"
@@ -253,6 +339,11 @@ export const AddEntryDialog: React.FC<Props> = ({ open, collectionId, kind, onCl
 
       <DialogActions sx={{ p: 2 }}>
         <Button color="inherit" onClick={onClose}>Close</Button>
+        {tab === "link" && (
+          <Button variant="contained" disabled={pastedUrls.length === 0 || linkBusy} onClick={() => void saveLinks()}>
+            {linkBusy ? "Reading links" : pastedUrls.length > 1 ? `Add ${pastedUrls.length} links` : "Add link"}
+          </Button>
+        )}
         {tab === "new" && (
           <Button variant="contained" disabled={!title.trim() || saving} onClick={() => void save()}>
             {saving ? "Adding" : `Add ${meta.noun}`}

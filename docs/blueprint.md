@@ -49,7 +49,12 @@ Recently added, top tags, platforms and topic cloud.
 - [x] Share dialog with invite by email and roles
 - [x] Typed layouts: trip, recipes, shopping, learning, general
 - [x] Entry panel: comments, reactions, votes, assignee, added by
-- [ ] Deploy, test as two users, typecheck (in progress)
+- [x] Deploy, test as two users, typecheck
+- [x] Add travel link extraction (stash-travel) and wire it into trip entries
+- [ ] Trip layout grouped by type with structured cards per type (in progress)
+- [ ] Entry panel details, re-read button, and AddEntry link-first flow
+- [ ] Move the two existing Miami links into the trip as sorted entries
+- [ ] Deploy, verify as user, typecheck
 
 ---
 

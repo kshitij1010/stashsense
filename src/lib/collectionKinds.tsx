@@ -63,7 +63,52 @@ export const KINDS: KindMeta[] = [
 
 export const kindMeta = (kind?: string | null): KindMeta => KINDS.find((k) => k.value === kind) ?? KINDS[0];
 
-export const TRIP_CATEGORIES = ["Place", "Stay", "Food", "Activity", "Transport", "Other"];
+/** Trip sections in the order they appear: how you get there, where you sleep, what you do. */
+export const TRIP_CATEGORIES = ["Flight", "Stay", "Transport", "Activity", "Food", "Place", "Other"];
+
+/** Short label for a category when there is more than one ("Flights", "Stays"). */
+export const TRIP_CATEGORY_PLURAL: Record<string, string> = {
+  Flight: "Flights",
+  Stay: "Stays",
+  Transport: "Getting around",
+  Activity: "Activities",
+  Food: "Food and drink",
+  Place: "Places",
+  Other: "Other",
+};
+
+export const TRIP_CATEGORY_COLOR: Record<string, string> = {
+  Flight: "#0EA5E9",
+  Stay: "#7C3AED",
+  Transport: "#64748B",
+  Activity: "#10B981",
+  Food: "#F59E0B",
+  Place: "#EC4899",
+  Other: "#94A3B8",
+};
+
+/** "2026-11-14" to "Nov 14", or "Nov 14, 2027" when it is not the current year. */
+export const prettyDate = (iso?: string | null): string => {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return "";
+  const d = new Date(`${iso.slice(0, 10)}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return "";
+  const sameYear = d.getFullYear() === new Date().getFullYear();
+  return d.toLocaleDateString(undefined, { month: "short", day: "numeric", ...(sameYear ? {} : { year: "numeric" }) });
+};
+
+/** "Nov 14 to Nov 15 (1 night)" for stays, "Nov 14 to Nov 18" for everything else. */
+export const dateRange = (start?: string | null, end?: string | null, nights = false): string => {
+  const a = prettyDate(start);
+  const b = prettyDate(end);
+  if (!a) return "";
+  if (!b || a === b) return a;
+  let text = `${a} to ${b}`;
+  if (nights && start && end) {
+    const diff = Math.round((new Date(`${end.slice(0, 10)}T12:00:00`).getTime() - new Date(`${start.slice(0, 10)}T12:00:00`).getTime()) / 86400000);
+    if (diff > 0) text += ` (${diff} ${diff === 1 ? "night" : "nights"})`;
+  }
+  return text;
+};
 export const LEARNING_STATUSES: Array<{ value: string; label: string }> = [
   { value: "to-read", label: "To read" },
   { value: "reading", label: "In progress" },

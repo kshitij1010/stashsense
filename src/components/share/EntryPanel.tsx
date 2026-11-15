@@ -11,7 +11,8 @@ import Typography from "@mui/material/Typography";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { useTheme } from "@mui/material/styles";
 import { useNotification } from "@refinedev/core";
-import { ExternalLink, HandHeart, MessageCircle, Send, ThumbsDown, ThumbsUp, Trash2, UserRound, X } from "lucide-react";
+import { AlertCircle, ExternalLink, HandHeart, MessageCircle, RefreshCw, Send, ThumbsDown, ThumbsUp, Trash2, UserRound, X } from "lucide-react";
+import { TRIP_CATEGORIES, TRIP_CATEGORY_COLOR, dateRange, money } from "../../lib/collectionKinds";
 import { PersonAvatar } from "./ShareDialog";
 import { PlatformBadge } from "../ui/PlatformBadge";
 import { TagChip } from "../ui/TagChip";
@@ -26,6 +27,8 @@ import {
   deleteComment,
   listComments,
   reactToEntry,
+  reextractEntry,
+  updateEntry,
   voteOnEntry,
 } from "../../lib/share";
 import type { CollectionEntry, EntryComment, MyRole, Person } from "../../lib/types";
@@ -192,6 +195,80 @@ export const EntryPanel: React.FC<Props> = ({ entry, role, me, people, showDay, 
 
             {entry.summary && (
               <Typography variant="body2" color="text.secondary" sx={{ mb: 2, lineHeight: 1.6 }}>{entry.summary}</Typography>
+            )}
+
+            {showDay && (
+              <Box sx={{ mb: 2.2, p: 1.5, borderRadius: "14px", border: 1, borderColor: "divider" }}>
+                <Typography variant="overline" sx={{ fontWeight: 800, letterSpacing: 1, color: "text.secondary" }}>Trip details</Typography>
+                <Box sx={{ display: "flex", flexDirection: "column", gap: 0.9, mt: 0.6 }}>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+                    <Typography variant="body2" sx={{ width: 84, color: "text.secondary" }}>Type</Typography>
+                    <Select
+                      size="small"
+                      fullWidth
+                      value={entry.category && TRIP_CATEGORIES.includes(entry.category) ? entry.category : "Other"}
+                      disabled={!editor || busy}
+                      onChange={(ev) => void run("Could not change the type", () => updateEntry(entry.id, { category: ev.target.value as string }))}
+                      inputProps={{ "aria-label": "Entry type" }}
+                      sx={{ "& .MuiSelect-select": { color: TRIP_CATEGORY_COLOR[entry.category ?? "Other"], fontWeight: 700 } }}
+                    >
+                      {TRIP_CATEGORIES.map((c) => <MenuItem key={c} value={c}>{c}</MenuItem>)}
+                    </Select>
+                  </Box>
+                  {dateRange(entry.start_date, entry.end_date, entry.category === "Stay") && (
+                    <Box sx={{ display: "flex", gap: 1 }}>
+                      <Typography variant="body2" sx={{ width: 84, color: "text.secondary" }}>Dates</Typography>
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>{dateRange(entry.start_date, entry.end_date, entry.category === "Stay")}</Typography>
+                    </Box>
+                  )}
+                  {entry.place && (
+                    <Box sx={{ display: "flex", gap: 1 }}>
+                      <Typography variant="body2" sx={{ width: 84, color: "text.secondary" }}>Where</Typography>
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>{entry.place}</Typography>
+                    </Box>
+                  )}
+                  {entry.price !== null && entry.price !== undefined && (
+                    <Box sx={{ display: "flex", gap: 1 }}>
+                      <Typography variant="body2" sx={{ width: 84, color: "text.secondary" }}>Price</Typography>
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                        {money(entry.price, entry.currency)}{entry.details?.price_note ? ` (${entry.details.price_note})` : ""}
+                      </Typography>
+                    </Box>
+                  )}
+                  {Object.entries(entry.details ?? {})
+                    .filter(([k, v]) => !["price_note", "amenities"].includes(k) && v !== null && v !== undefined && v !== "")
+                    .map(([k, v]) => (
+                      <Box key={k} sx={{ display: "flex", gap: 1 }}>
+                        <Typography variant="body2" sx={{ width: 84, color: "text.secondary", textTransform: "capitalize" }}>{k.replace(/_/g, " ")}</Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 0, wordBreak: "break-word" }}>{String(v)}</Typography>
+                      </Box>
+                    ))}
+                  {entry.details?.amenities && entry.details.amenities.length > 0 && (
+                    <Box sx={{ display: "flex", gap: 1 }}>
+                      <Typography variant="body2" sx={{ width: 84, color: "text.secondary" }}>Amenities</Typography>
+                      <Typography variant="body2" sx={{ fontWeight: 600 }}>{entry.details.amenities.join(", ")}</Typography>
+                    </Box>
+                  )}
+                </Box>
+
+                {entry.extract_note && entry.extract_status !== "done" && (
+                  <Box sx={{ display: "flex", gap: 0.8, mt: 1.2, color: entry.extract_status === "failed" ? "error.main" : "warning.main" }}>
+                    <AlertCircle size={15} style={{ flexShrink: 0, marginTop: 2 }} />
+                    <Typography variant="caption" sx={{ lineHeight: 1.45 }}>{entry.extract_note}</Typography>
+                  </Box>
+                )}
+                {editor && entry.url && (
+                  <Button
+                    size="small"
+                    sx={{ mt: 1 }}
+                    startIcon={busy ? <CircularProgress size={13} /> : <RefreshCw size={13} />}
+                    disabled={busy}
+                    onClick={() => void run("Could not read the link again", () => reextractEntry(entry.id))}
+                  >
+                    Read this link again
+                  </Button>
+                )}
+              </Box>
             )}
             {entry.tags && entry.tags.length > 0 && (
               <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.6, mb: 2 }}>

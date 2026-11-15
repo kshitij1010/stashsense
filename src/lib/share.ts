@@ -109,12 +109,17 @@ export const setCollectionKind = (collectionId: string, kind: CollectionKind) =>
 
 export const stopSharing = (collectionId: string) => call("stop_sharing", { collection_id: collectionId });
 
-export const addEntry = (collectionId: string, args: { itemId?: string; fields?: EntryFields }) =>
-  call<Reply & { entry_id: string; duplicate?: boolean }>("add_entry", {
+export const addEntry = (collectionId: string, args: { itemId?: string; fields?: EntryFields; hint?: string }) =>
+  call<Reply & { entry_id: string; duplicate?: boolean; extracted?: boolean; category?: string }>("add_entry", {
     collection_id: collectionId,
     ...(args.itemId ? { item_id: args.itemId } : {}),
+    ...(args.hint ? { hint: args.hint } : {}),
     fields: args.fields ?? {},
   });
+
+/** Re-read an entry's link and re-sort it (Flight, Stay, Activity, Food, Transport). */
+export const reextractEntry = (entryId: string, hint?: string) =>
+  call<Reply & { category?: string; status?: string }>("reextract", { entry_id: entryId, ...(hint ? { hint } : {}) });
 
 export const updateEntry = (entryId: string, fields: EntryFields) => call("update_entry", { entry_id: entryId, fields });
 
