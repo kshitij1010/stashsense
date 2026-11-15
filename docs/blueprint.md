@@ -1,6 +1,6 @@
 # StashSense
 
-StashSense is a smart personal content library for saving links (YouTube Shorts, Instagram, LinkedIn, X, any web page), screenshots/images and plain notes. Every capture is enriched automatically with metadata (platform, author, date, title, summary, topics, entities, hashtags, content type, sentiment, language, suggested tags) via a TaruviBase function that reads public Open Graph/oEmbed preview data, plus in-browser OCR and image description for uploads. A single semantic search box finds items by meaning across all fields and explains each match; collections, auto-suggested collections, favorites, archive, related items and a live dashboard keep everything organised. Data is stored in TaruviBase datatables and uploaded images in TaruviBase storage.
+StashSense is a smart personal content library for saving links (YouTube Shorts, Instagram, LinkedIn, X, any web page), screenshots and notes, with automatic metadata, semantic search, collections, favorites, archive and a dashboard. This round adds shared, collaborative collections: invite people by email with a chosen role (viewer, commenter, editor), see who added each item, comment, react and vote, assign items to days or people, and get live updates. Collections have types (Trip, Recipes, Shopping, Learning, General) and each type renders its own layout. All sharing runs through a TaruviBase function that checks membership and role server-side.
 
 ## Frameworks
 
@@ -8,69 +8,48 @@ StashSense is a smart personal content library for saving links (YouTube Shorts,
 - Refine v5
 - MUI v7
 - TaruviBase
-- tesseract.js
+- lucide-react
 
 ## Views
 
-### Sign in
-
-Polished branded sign-in screen with the StashSense logo.
-
 ### Library
 
-Masonry card grid with big thumbnails, platform badges, tag chips, big semantic search bar, animated filter chips and sort.
+Masonry grid with semantic search, filters and sort.
 
 ### Item detail
 
-Embedded preview or image, full editable metadata, extracted text, notes, collections and related items.
+Embedded preview, editable metadata, notes, related items.
 
 ### Collections
 
-Folders with item counts plus auto-suggested collections from recurring topics.
+My collections plus Shared with me, typed with icons, member avatars and invites.
 
-### Favorites & Archive
+### Collection detail (by type)
 
-Filtered views of starred and archived items.
+Trip: days and categories with map-style list. Recipes: ingredients and steps. Shopping: prices and who claimed what. Learning: reading list with status. General: masonry grid.
+
+### Share dialog
+
+Invite by email, choose Viewer, Commenter or Editor, manage members and roles.
+
+### Entry panel
+
+Comments, reactions, votes, assignee and added-by for each collection entry.
 
 ### Dashboard
 
-Recently added, most-used tags, items per platform and topic cloud from live data.
-
-### Quick add
-
-Global capture dialog/bar for links, images and notes, supporting multiple at once.
+Recently added, top tags, platforms and topic cloud.
 
 ## Build plan
 
-- [x] Create datatables and storage bucket
-- [x] Write stash-enrich function (OG/oEmbed fetch + NLP)
-- [x] Build theme, logo, layout shell with quick-add
-- [x] Capture pipeline (links, images+OCR, notes, batch)
-- [x] Library grid + semantic search + filters
-- [x] Item detail page with edit and related items
-- [x] Collections, favorites, archive, dashboard
-- [ ] Deploy, verify, typecheck (in progress)
-- [x] Round 3: stash-meta function (credentials, Instagram oEmbed, import reels, digest)
-- [x] Round 3: meta API client + duplicate detection + capture wiring
-- [ ] Round 3: Settings page (credentials, never displayed), Import reels, bookmarklet (in progress)
-- [ ] Round 3: Save-from-anywhere route, bulk import, digest, CSV/Markdown export
-- [ ] Round 3: deploy, typecheck, end-to-end test as QA user, requirement checklist
-- [x] Settings page: per-user credentials (write-only) + secret-wins status + Test + Import my reels
-- [x] Bulk import dialog (paste/CSV/Markdown/file) with duplicate preview
-- [x] Export CSV and Markdown (library, filtered)
-- [x] Save-from-anywhere page /save + bookmarklet
-- [x] Weekly digest page
-- [ ] Wire routes/nav, deploy, typecheck, QA-user end-to-end test, checklist (in progress)
-- [x] Probe transcript sources; add schema fields (transcript, key_points, sentiment detail, post meta)
-- [ ] Rewrite stash-enrich: YouTube description/keywords/chapters, transcript analysis, richer LinkedIn/X metadata, accurate sentiment (in progress)
-- [ ] Frontend: pass transcript, store new fields, Transcript section + re-analyze on item page
-- [ ] Index transcript/key points/mentions in semantic search
-- [ ] Deploy, test sentiment and enrichment with real inputs, typecheck
-- [x] Add ElevenLabs Scribe transcript path to stash-enrich (secret ELEVENLABS_API_KEY)
-- [x] Wire frontend: api.ts/capture.ts send transcript + save new fields
-- [x] Item page: Transcript section, paste box, re-transcribe, status explanation
-- [x] Index transcript/key points in semantic search
-- [x] Deploy, typecheck, verify in browser
+- [x] Create sharing tables and add collection type
+- [x] Write stash-share function with role checks
+- [x] Collections API client and live polling
+- [ ] Collection types, create dialog and Shared with me (in progress)
+- [x] Share dialog with invite by email and roles
+- [x] Typed layouts: trip, recipes, shopping, learning, general
+- [x] Entry panel: comments, reactions, votes, assignee, added by
+- [ ] Deploy, test as two users, typecheck
 
 ---
 

@@ -55,6 +55,10 @@ export interface TranscribeResult {
   configured?: boolean;
 }
 
+export type CollectionKind = "general" | "trip" | "recipes" | "shopping" | "learning";
+
+/** Fields the library API may write on a collection. */
+
 export interface StashCollection {
   id: string;
   owner_user_id?: string | null;
@@ -62,8 +66,123 @@ export interface StashCollection {
   description?: string | null;
   color?: string | null;
   emoji?: string | null;
+  kind?: CollectionKind | null;
+  is_shared?: boolean | null;
   created_at?: string | null;
 }
+
+/* ------------------------- sharing / collaboration ------------------------- */
+
+export type ShareRole = "viewer" | "commenter" | "editor";
+export type MyRole = ShareRole | "owner";
+
+export interface SharedCollection {
+  id: string;
+  name: string;
+  description: string;
+  color: string;
+  emoji: string;
+  kind: CollectionKind;
+  owner_user_id: string;
+  is_shared: boolean;
+  /** caller's role; "pending:<role>" while an invite is unanswered */
+  role: string;
+  member_count: number;
+  created_at?: string | null;
+  updated_at?: string | null;
+  owner?: { id: string; name: string };
+  invite_id?: string;
+}
+
+export interface Member {
+  id: string;
+  user_id: string;
+  email: string;
+  name: string;
+  role: MyRole;
+  status: "active" | "pending" | "removed";
+  is_owner?: boolean;
+  joined_at?: string | null;
+}
+
+export interface Person {
+  user_id: string;
+  name: string;
+  role: string;
+  status: string;
+}
+
+export interface CollectionEntry {
+  id: string;
+  collection_id: string;
+  item_id?: string | null;
+  title?: string | null;
+  url?: string | null;
+  platform?: string | null;
+  author?: string | null;
+  summary?: string | null;
+  thumbnail_url?: string | null;
+  tags?: string[] | null;
+  topics?: string[] | null;
+  entities?: string[] | null;
+  category?: string | null;
+  day?: number | null;
+  place?: string | null;
+  price?: number | null;
+  currency?: string | null;
+  status?: string | null;
+  ingredients?: string[] | null;
+  steps?: string[] | null;
+  cuisine?: string | null;
+  servings?: number | null;
+  minutes?: number | null;
+  note?: string | null;
+  position?: number | null;
+  added_by?: string | null;
+  added_by_name: string;
+  claimed_by?: string | null;
+  claimed_by_name?: string | null;
+  assignee?: string | null;
+  assignee_name?: string | null;
+  created_at?: string | null;
+  updated_at?: string | null;
+  comment_count: number;
+  reactions: Record<string, number>;
+  my_reactions: string[];
+  votes_up: number;
+  votes_down: number;
+  my_vote: "" | "up" | "down";
+  score: number;
+}
+
+export interface EntryComment {
+  id: string;
+  user_id: string;
+  user_name: string;
+  body: string;
+  created_at: string;
+}
+
+export interface SharedCollectionView {
+  ok: boolean;
+  error?: string;
+  message?: string;
+  collection: SharedCollection;
+  entries: CollectionEntry[];
+  people: Person[];
+  role: MyRole;
+  me: { id: string; name: string };
+  version: string;
+}
+
+export type EntryFields = Partial<
+  Pick<
+    CollectionEntry,
+    | "title" | "url" | "platform" | "author" | "summary" | "thumbnail_url" | "tags" | "topics" | "entities"
+    | "category" | "day" | "place" | "price" | "currency" | "status" | "ingredients" | "steps" | "cuisine"
+    | "servings" | "minutes" | "note" | "position"
+  >
+>;
 
 export interface ItemCollectionLink {
   id: string;

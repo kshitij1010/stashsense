@@ -22,6 +22,7 @@ import { Login } from "./pages/login";
 import { LibraryPage, FavoritesPage, ArchivePage } from "./pages/library";
 import { ItemPage } from "./pages/item";
 import { CollectionsPage, CollectionDetailPage } from "./pages/collections";
+import { SharedCollectionPage } from "./pages/shared";
 import { DashboardPage } from "./pages/dashboard";
 import { SettingsPage } from "./pages/settings";
 import { DigestPage } from "./pages/digest";
@@ -88,6 +89,7 @@ const AppContent = () => (
           <Route path="/archive" element={<ArchivePage />} />
           <Route path="/collections" element={<CollectionsPage />} />
           <Route path="/collections/:id" element={<CollectionDetailPage />} />
+          <Route path="/shared/:id" element={<SharedCollectionPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/digest" element={<DigestPage />} />
           <Route path="/settings" element={<SettingsPage />} />

@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
+import Chip from "@mui/material/Chip";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
@@ -15,7 +16,7 @@ import Breadcrumbs from "@mui/material/Breadcrumbs";
 import Link from "@mui/material/Link";
 import { useNotification } from "@refinedev/core";
 import { Link as RouterLink, useNavigate, useParams } from "react-router";
-import { ChevronRight, FolderPlus, Pencil, Plus, Sparkles, Trash2, Wand2, X } from "lucide-react";
+import { Check, ChevronRight, FolderPlus, Mail, Pencil, Plus, Share2, Sparkles, Trash2, Users, Wand2, X } from "lucide-react";
 import { useLibrary } from "../../contexts/library";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { ItemCard } from "../../components/items/ItemCard";
@@ -23,7 +24,10 @@ import { itemImage } from "../../lib/itemImage";
 import { MasonryGrid } from "../../components/items/MasonryGrid";
 import { hashIndex } from "../../components/ui/TagChip";
 import { suggestCollections } from "../../lib/semantic";
-import type { StashCollection } from "../../lib/types";
+import { KINDS, kindMeta } from "../../lib/collectionKinds";
+import { listShared, respondToInvite, roleLabel } from "../../lib/share";
+import { PersonAvatar } from "../../components/share/ShareDialog";
+import type { CollectionKind, SharedCollection, StashCollection } from "../../lib/types";
 
 const COLORS = ["#7C3AED", "#C026D3", "#F59E0B", "#0EA5E9", "#10B981", "#EF4444", "#EC4899"];
 const EMOJIS = ["", "💡", "📚", "🎬", "🍳", "💼", "🚀", "🎨", "🧠", "✈️"];
@@ -32,8 +36,9 @@ const CollectionDialog: React.FC<{
   open: boolean;
   initial?: StashCollection | null;
   onClose: () => void;
-  onSave: (v: { name: string; description: string; color: string; emoji: string }) => Promise<void>;
+  onSave: (v: { name: string; description: string; color: string; emoji: string; kind: CollectionKind }) => Promise<void>;
 }> = ({ open, initial, onClose, onSave }) => {
+  const [kind, setKind] = useState<CollectionKind>((initial?.kind as CollectionKind) ?? "general");
   const [name, setName] = useState(initial?.name ?? "");
   const [description, setDescription] = useState(initial?.description ?? "");
   const [color, setColor] = useState(initial?.color ?? COLORS[0]);
@@ -42,10 +47,36 @@ const CollectionDialog: React.FC<{
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="xs" TransitionProps={{ onEnter: () => {
-      setName(initial?.name ?? ""); setDescription(initial?.description ?? ""); setColor(initial?.color ?? COLORS[0]); setEmoji(initial?.emoji ?? "");
+      setName(initial?.name ?? ""); setDescription(initial?.description ?? ""); setColor(initial?.color ?? COLORS[0]); setEmoji(initial?.emoji ?? ""); setKind((initial?.kind as CollectionKind) ?? "general");
     } }}>
       <DialogTitle>{initial ? "Edit collection" : "New collection"}</DialogTitle>
       <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2, pt: "8px !important" }}>
+        <Box>
+          <Typography variant="caption" sx={{ fontWeight: 700 }}>TYPE</Typography>
+          <Box sx={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 1, mt: 0.8 }}>
+            {KINDS.map((k) => {
+              const Icon = k.icon;
+              const on = kind === k.value;
+              return (
+                <Box
+                  key={k.value}
+                  role="radio"
+                  aria-checked={on}
+                  tabIndex={0}
+                  onClick={() => setKind(k.value)}
+                  onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setKind(k.value)}
+                  sx={{ p: 1.2, borderRadius: "14px", cursor: "pointer", border: 2, borderColor: on ? k.color : "divider", bgcolor: on ? `${k.color}14` : "transparent", transition: "all .18s ease", "&:hover": { borderColor: k.color } }}
+                >
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.8 }}>
+                    <Icon size={16} color={k.color} />
+                    <Typography sx={{ fontWeight: 700, fontSize: 14 }}>{k.label}</Typography>
+                  </Box>
+                  <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.3, lineHeight: 1.3 }}>{k.blurb}</Typography>
+                </Box>
+              );
+            })}
+          </Box>
+        </Box>
         <TextField label="Name" value={name} onChange={(e) => setName(e.target.value)} autoFocus required fullWidth />
         <TextField label="Description" value={description} onChange={(e) => setDescription(e.target.value)} multiline minRows={2} fullWidth />
         <Box>
@@ -83,7 +114,7 @@ const CollectionDialog: React.FC<{
           onClick={async () => {
             setSaving(true);
             try {
-              await onSave({ name: name.trim(), description: description.trim(), color, emoji });
+              await onSave({ name: name.trim(), description: description.trim(), color, emoji, kind });
               onClose();
             } finally {
               setSaving(false);
@@ -103,6 +134,46 @@ export const CollectionsPage = () => {
   const { open } = useNotification();
   const [dialog, setDialog] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
+  const [shared, setShared] = useState<SharedCollection[]>([]);
+  const [invites, setInvites] = useState<SharedCollection[]>([]);
+  const [sharedError, setSharedError] = useState<string | null>(null);
+  const [answering, setAnswering] = useState<string | null>(null);
+
+  const loadShared = useCallback(async () => {
+    try {
+      const r = await listShared();
+      setShared(r.collections);
+      setInvites(r.invites);
+      setSharedError(null);
+    } catch (e) {
+      setSharedError(e instanceof Error ? e.message : "Could not load shared collections.");
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadShared();
+    // pick up new invites while the page stays open
+    const t = window.setInterval(() => { if (!document.hidden) void loadShared(); }, 15000);
+    return () => window.clearInterval(t);
+  }, [loadShared]);
+
+  const sharedIds = useMemo(() => new Set(shared.map((s) => s.id)), [shared]);
+  const withMe = useMemo(() => shared.filter((s) => s.role !== "owner"), [shared]);
+
+  const answer = async (inv: SharedCollection, accept: boolean) => {
+    if (!inv.invite_id) return;
+    setAnswering(inv.invite_id);
+    try {
+      await respondToInvite(inv.invite_id, accept);
+      open?.({ type: "success", message: accept ? `Joined "${inv.name}"` : "Invite declined" });
+      await loadShared();
+      if (accept) navigate(`/shared/${inv.id}`);
+    } catch (e) {
+      open?.({ type: "error", message: "Could not answer the invite", description: e instanceof Error ? e.message : undefined });
+    } finally {
+      setAnswering(null);
+    }
+  };
 
   const live = useMemo(() => items.filter((i) => !i.is_archived), [items]);
   const suggestions = useMemo(
@@ -144,6 +215,34 @@ export const CollectionsPage = () => {
           New collection
         </Button>
       </Box>
+
+      {invites.length > 0 && (
+        <Card className="ss-fade-in" sx={{ p: 2.2, mb: 3, border: 2, borderColor: "primary.main" }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1.4 }}>
+            <Mail size={18} color="#7C3AED" />
+            <Typography variant="h6" sx={{ fontSize: 17 }}>You have {invites.length} {invites.length === 1 ? "invite" : "invites"}</Typography>
+          </Box>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 1.2 }}>
+            {invites.map((inv) => {
+              const meta = kindMeta(inv.kind);
+              const Icon = meta.icon;
+              return (
+                <Box key={inv.id} sx={{ display: "flex", alignItems: "center", gap: 1.4, flexWrap: "wrap" }}>
+                  <Box sx={{ width: 40, height: 40, borderRadius: "12px", display: "grid", placeItems: "center", color: "#fff", bgcolor: meta.color }}><Icon size={18} /></Box>
+                  <Box sx={{ flex: 1, minWidth: 180 }}>
+                    <Typography sx={{ fontWeight: 700 }}>{inv.name}</Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      {inv.owner?.name ? `${inv.owner.name} invited you` : "You were invited"} - {meta.label} - {roleLabel(inv.role).toLowerCase()}
+                    </Typography>
+                  </Box>
+                  <Button size="small" variant="contained" startIcon={<Check size={14} />} disabled={answering === inv.invite_id} onClick={() => void answer(inv, true)}>Accept</Button>
+                  <Button size="small" color="inherit" disabled={answering === inv.invite_id} onClick={() => void answer(inv, false)}>Decline</Button>
+                </Box>
+              );
+            })}
+          </Box>
+        </Card>
+      )}
 
       {suggestions.length > 0 && (
         <Card
@@ -217,7 +316,15 @@ export const CollectionsPage = () => {
                     <Box key={k} component="img" src={src} alt="" sx={{ flex: 1, minWidth: 0, objectFit: "cover", height: "100%" }} />
                   ))}
                   <Box sx={{ position: "absolute", left: 14, bottom: -18, width: 44, height: 44, borderRadius: "14px", bgcolor: c.color || COLORS[0], color: "#fff", display: "grid", placeItems: "center", fontSize: 22, boxShadow: "0 6px 16px rgba(0,0,0,0.2)", border: "3px solid", borderColor: "background.paper" }}>
-                    {c.emoji || <FolderPlus size={20} />}
+                    {c.emoji || (() => { const KI = kindMeta(c.kind).icon; return <KI size={20} />; })()}
+                  </Box>
+                  <Box sx={{ position: "absolute", right: 10, top: 10, display: "flex", gap: 0.6 }}>
+                    {c.kind && c.kind !== "general" && (
+                      <Chip size="small" label={kindMeta(c.kind).label} sx={{ height: 22, fontWeight: 700, bgcolor: "rgba(255,255,255,0.92)", color: "#1F1B2E" }} />
+                    )}
+                    {(c.is_shared || sharedIds.has(c.id)) && (
+                      <Chip size="small" icon={<Users size={12} />} label="Shared" sx={{ height: 22, fontWeight: 700, bgcolor: "rgba(255,255,255,0.92)", color: "#5B21B6", "& .MuiChip-icon": { color: "#5B21B6" } }} />
+                    )}
                   </Box>
                 </Box>
                 <Box sx={{ p: 2, pt: 3 }}>
@@ -230,6 +337,51 @@ export const CollectionsPage = () => {
               </Card>
             );
           })}
+        </Box>
+      )}
+
+      {(withMe.length > 0 || sharedError) && (
+        <Box sx={{ mt: 4.5 }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 0.5 }}>
+            <Users size={19} color="#7C3AED" />
+            <Typography variant="h5">Shared with me</Typography>
+          </Box>
+          <Typography color="text.secondary" variant="body2" sx={{ mb: 2 }}>
+            Collections other people invited you to. Everyone sees changes as they happen.
+          </Typography>
+          {sharedError ? (
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+              <Typography color="error" variant="body2">{sharedError}</Typography>
+              <Button size="small" onClick={() => void loadShared()}>Try again</Button>
+            </Box>
+          ) : (
+            <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2,1fr)", md: "repeat(3,1fr)", lg: "repeat(4,1fr)" }, gap: 2 }}>
+              {withMe.map((c, i) => {
+                const meta = kindMeta(c.kind);
+                const Icon = meta.icon;
+                return (
+                  <Card
+                    key={c.id}
+                    className="ss-fade-in"
+                    onClick={() => navigate(`/shared/${c.id}`)}
+                    sx={{ cursor: "pointer", overflow: "hidden", animationDelay: `${i * 50}ms`, transition: "transform .22s ease, box-shadow .22s ease", "&:hover": { transform: "translateY(-5px)", boxShadow: "0 16px 36px rgba(90,50,200,0.18)" } }}
+                  >
+                    <Box sx={{ height: 90, display: "grid", placeItems: "center", color: "#fff", background: `linear-gradient(135deg,${c.color || meta.color},#F59E0B)`, position: "relative" }}>
+                      {c.emoji ? <Box sx={{ fontSize: 34 }}>{c.emoji}</Box> : <Icon size={34} />}
+                      <Chip size="small" label={meta.label} sx={{ position: "absolute", right: 10, top: 10, height: 22, fontWeight: 700, bgcolor: "rgba(255,255,255,0.92)", color: "#1F1B2E" }} />
+                    </Box>
+                    <Box sx={{ p: 2 }}>
+                      <Typography sx={{ fontFamily: "'Quicksand'", fontWeight: 700, fontSize: 17 }} noWrap>{c.name}</Typography>
+                      <Box sx={{ display: "flex", alignItems: "center", gap: 0.8, mt: 0.6 }}>
+                        <PersonAvatar name={c.owner?.name ?? "Owner"} size={20} />
+                        <Typography variant="caption" color="text.secondary" noWrap>{c.owner?.name ?? "Owner"} - {roleLabel(c.role).toLowerCase()}</Typography>
+                      </Box>
+                    </Box>
+                  </Card>
+                );
+              })}
+            </Box>
+          )}
         </Box>
       )}
 
@@ -260,6 +412,14 @@ export const CollectionDetailPage = () => {
     return items.filter((i) => ids.has(i.id));
   }, [items, links, id]);
 
+  // A collection with a non-general type, or one already shared, is rendered by the
+  // shared view (typed layout, people, comments). Plain private folders stay here.
+  const goesShared = !!coll && (coll.is_shared || (coll.kind && coll.kind !== "general"));
+  useEffect(() => {
+    if (goesShared && id) navigate(`/shared/${id}`, { replace: true });
+  }, [goesShared, id, navigate]);
+
+  if (goesShared) return <Skeleton variant="rounded" height={200} sx={{ borderRadius: "16px" }} />;
   if (loading && !coll) return <Skeleton variant="rounded" height={200} sx={{ borderRadius: "16px" }} />;
   if (!coll) {
     return <EmptyState kind="no-results" title="Collection not found" body="It may have been deleted." action={<Button variant="contained" onClick={() => navigate("/collections")}>All collections</Button>} />;
@@ -279,6 +439,20 @@ export const CollectionDetailPage = () => {
           <Typography variant="h4">{coll.name}</Typography>
           <Typography color="text.secondary">{coll.description || `${members.length} ${members.length === 1 ? "item" : "items"}`}</Typography>
         </Box>
+        <Button
+          variant="contained"
+          startIcon={<Share2 size={15} />}
+          onClick={async () => {
+            try {
+              await renameCollection(coll.id, { is_shared: true });
+              navigate(`/shared/${coll.id}`);
+            } catch (e) {
+              open?.({ type: "error", message: "Could not start sharing", description: e instanceof Error ? e.message : undefined });
+            }
+          }}
+        >
+          Share
+        </Button>
         <Button variant="outlined" color="inherit" startIcon={<Pencil size={15} />} onClick={() => setEditing(true)}>Edit</Button>
         <IconButton color="error" onClick={() => setConfirm(true)} aria-label="Delete collection"><Trash2 size={19} /></IconButton>
       </Box>
