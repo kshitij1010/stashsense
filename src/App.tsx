@@ -28,7 +28,6 @@ import { SettingsPage } from "./pages/settings";
 import { DigestPage } from "./pages/digest";
 import { SavePage } from "./pages/save";
 import { EmptyState } from "./components/ui/EmptyState";
-import "./lib/devHook";
 
 const NotFound = () => (
   <EmptyState kind="no-results" title="Page not found" body="That page doesn't exist. Head back to your library." />
